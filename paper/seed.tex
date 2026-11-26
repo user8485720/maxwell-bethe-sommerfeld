@@ -1,0 +1,357 @@
+\section{A smooth scalar seed with a complete gap}
+\label{sec:physical-seed}
+
+For each $\alpha>0$ there is a smooth real $\Z^3$-periodic
+dielectric $\eps$ satisfying
+\[
+ \tfrac18\leq\eps\leq4,\qquad
+ \sup_x|\eps(x)-1|<\alpha,
+\]
+and a closed interval of positive length in $(0,\infty)$ which lies
+in the resolvent of the solenoidal magnetic Maxwell operator
+$\curl\eps^{-1}\curl$. Every Bloch cell has no nonzero Maxwell pair at
+any squared frequency in that interval. This is
+\texttt{exists\_\allowbreak{}smooth\_\allowbreak{}unit\_\allowbreak{}scalar\_\allowbreak{}seed} in \texttt{Maxwell.ScalarSeed}.
+We first construct a diagonal dielectric at an integer period and then
+transfer its gap to a scalar dielectric.
+
+\subsection{Separation at physical squared frequency}
+
+Write $z=\omega^2>0$. At period $P$, wavevector $k$ corresponds to
+multipliers $\rho_i=e^{\mathrm iPk_i}$ on opposite faces. In periodic gauge
+the curl $C_k=\curl+\mathrm i k\times$ acts in Fourier variables by
+$\mathrm i(2\pi n/P+k)\times$. The cell equations used here are
+$C_kH=BF$ and $C_kF=zH$. In physical Bloch gauge, elimination of the magnetic
+field gives $\curl\curl F=zBF$.
+
+Let $l=(-1,0,1)$, $L=\operatorname{diag}(l)$, and let $V$ be a smooth
+real $P$-periodic function with $|V|\leq v\leq 1/100$. Define the fixed
+dielectric by
+\[
+ \begin{gathered}
+ B_{ii}(x)=1+\sum_j(l_i-l_j)V(x_j),\qquad zB_{ii}(x)=B_0(x)+l_i C(x),\\
+ B_0(x)=z\bigl(1-\sum_j l_jV(x_j)\bigr),\qquad C(x)=z\sum_j V(x_j).
+ \end{gathered}
+\]
+Then $|B_{ii}-1|\leq3v$, $B_0>0$, and
+$\partial_i B_0+l_i\partial_i C=0$. A Fourier-cell eigenmode has a smooth
+electric representative for this positive smooth diagonal coefficient.
+This regularity is part of the passage from the cell equations to the
+necessary separated data in \texttt{ProfileExclusion}
+(\texttt{hill\_\allowbreak{}admission\_\allowbreak{}of\_\allowbreak{}profile\_\allowbreak{}cellMode}).
+
+For a Bloch electric solution put
+$f=B_0^{-1}\operatorname{div}(LF)$. Using
+$\operatorname{div}(zBF)=0$ gives $\operatorname{div}F=-Cf$. The
+calculus identity in \texttt{HiddenSymmetry} makes
+$F\mapsto LF+\nabla f$ an endomorphism of the smooth Maxwell solution
+space. In the real cell inner product weighted by $zB$, it is the
+compression of $L$. Indeed, in this inner product the gradient term
+pairs to zero against all solutions. Integration by parts uses
+$\operatorname{div}(zBG)=0$ for the other solution $G$, and the conjugate
+Bloch multipliers cancel in the boundary terms. Thus a nonzero solution
+space, which is finite dimensional, has an eigenvector of this
+endomorphism with real eigenvalue $t\in[-1,1]$. Its components satisfy
+\[
+ d_i F_i=\partial_i f,\qquad d_i=t-l_i.
+\]
+The compression and the resulting eigenvector are checked in
+\texttt{HiddenSymmetry}. The underlying differential identity in
+\texttt{Separation} follows from
+$\curl\curl=\nabla\operatorname{div}-\Delta$. In fact,
+\begin{align*}
+ \curl\curl(LF+\nabla f)
+ &= L\curl\curl F+\nabla(B_0f)+L\nabla(Cf)\\
+ &= zB(LF+\nabla f).
+\end{align*}
+The last equality uses $\partial_iB_0+l_i\partial_i C=0$.
+
+Set $A_i=-\partial_i^2-z d_i V(x_i)$. If every $d_i$ is nonzero,
+$f\ne0$ and the two scalar relations are
+\[
+ \sum_i A_i f=zf,\qquad \sum_i d_i^{-1} A_i f=0.
+\]
+At $t=l_m$, one has $\partial_m f=0$. In this case there is a nonzero
+$g$, chosen from $f$ and $F_m$, with $\partial_m g=0$,
+$A_m g=0$ and $\sum_{i\ne m} A_i g=zg$.
+The axial operators preserve the finite-dimensional smooth Bloch space
+defined by the sum equation. They commute and are symmetric in the
+real cell $L^2$ inner product. The symmetry follows by one-dimensional
+integration by parts, using the same Bloch phase on functions and their
+first derivatives. A joint eigenbasis therefore gives a nonzero joint
+component that retains any other linear relations in the $A_i$.
+Taking a nonzero axial restriction of this component gives a
+one-dimensional Bloch solution. In particular, there are real
+$\mu_i$ satisfying
+\begin{equation}
+\label{eq:physical-seed-admission}
+ \begin{gathered}
+ \Delta_{-zd_i V,P}(\mu_i)=2\cos(Pk_i),\qquad \sum_i\mu_i=z,\\
+ \begin{cases}
+  \sum_i\mu_i/d_i=0 & \text{if all }d_i\ne0,\\
+  \mu_m=0 & \text{if }t=l_m .
+ \end{cases}
+ \end{gathered}
+\end{equation}
+Here $\Delta_{U,P}(e)$ is the trace of the period-$P$ transfer matrix
+for $-u''+Uu=eu$. The finite dimension, physical inner product, axial
+symmetry, joint decomposition, and Hill admission are checked in
+\texttt{AxialDimension}, \texttt{BlochInner}, \texttt{AxialGreen},
+\texttt{JointLevels}, and \texttt{ScalarAdmission}, respectively.
+Exclusion of the data in \eqref{eq:physical-seed-admission} suffices to
+exclude the Maxwell eigenmode.
+
+\subsection{Ordered axial levels and thin clipped bands}
+
+For a real bounded continuous $P$-periodic $U$, let
+$\lambda_j(U,P,\theta)$ be the $j$th eigenvalue in nondecreasing order,
+counting multiplicity from $j=0$, at phase $e^{\mathrm i\theta}$.
+One can construct the levels using the compact shifted resolvent of
+the Fourier operator with free eigenvalues
+$((2\pi n+\theta)/P)^2$. The min--max characterization is
+independent of the coercive shift. A number $e$ is some
+$\lambda_j(U,P,\theta)$ exactly when $\Delta_{U,P}(e)=2\cos\theta$.
+Each ordered branch is Lipschitz on $[-\pi,\pi]$, including at crossings.
+The min--max comparison, discriminant equivalence, and phase
+regularity are checked in \texttt{HillBandsPhysical}.
+
+The min--max formula bounds the change at fixed phase and index by
+$\|U-\widetilde U\|_\infty$. It also gives the ratio monotonicity
+used below. For a fixed $z$, if $d=t-l_i$ stays of one sign,
+$\lambda_j(-zdV,P,0)/d$ is nonincreasing in $t$. For
+$d_1<d_2$ of the same sign the identity behind this comparison is
+\[
+ K-zd_2V = (d_2/d_1)(K-zd_1V)+(1-d_2/d_1)K,qquad K=-\partial_i^2\geq0.
+\]
+The factor $d_2/d_1$ is positive, so ordered min--max compares the two
+operators before division by $d_2$. See
+\texttt{physicalBandLevel\_\allowbreak{}scaled\_\allowbreak{}ratio\_\allowbreak{}antitone} in
+\texttt{HillPotentialComparison}.
+For integer $P>0$ and $\|U\|_\infty\leq4v$, every level at most $3$
+at a phase in $[0,\pi]$ has index $j<P+3$. The proof projects its
+min--max subspace into the finite set of Fourier modes where the free
+energy is at most $4$. There are at most $P+3$ such modes, and this
+projection is injective on the subspace. For a datum given by a
+discriminant equation one can choose its phase in $[0,\pi]$.
+This is the count in \texttt{HillIndexCount}.
+
+We use the following grating statement. Given a smooth real profile
+$W$ of positive integer period $T$, a compact coupling range
+$c_0\leq |c|\leq C_*$ with $c_0>0$, an energy window $[-R,R]$, a
+perturbation tolerance $\delta>0$, an integer $d\geq0$, and a target
+$w_*>0$, there are a smooth profile $V$ of integer period $P$ divisible
+by $T$ and a number $w>0$ such that
+\[
+ \|V-W\|_\infty\leq\delta/2,qquad (P+3)^d w<w_* .
+\]
+For every allowed $c$ and every $j$, the function
+\[
+ \theta\longmapsto \max(-R,\min(R,\lambda_j(cV,P,\theta)))
+\]
+has oscillation at most $w$ on $[-\pi,\pi]$.
+In \texttt{ThinGrating} this estimate holds for any Lipschitz
+discriminant branch. Here is the perturbation that produces the long
+hyperbolic blocks. At a parameter $(c,e)$ with $|\Delta_{cW,T}(e)|>2$,
+the original profile already works. Inside a closed band, energies with
+a root-of-unity Floquet multiplier approach $e$ (\sourcefile{HillResonance}).
+Choose one such $e'$ and a nonzero real solution $u$ which repeats after
+an integer number of base periods. Set $W_0=W+(e-e')/c$.
+Then $u''=qu$ with $q=cW_0-e$. For $\kappa>0$ put
+\[
+ y(x)=u(x)\exp\!\left(\kappa\int_0^x u(s)^2\,ds\right),\qquad
+ q_\kappa=q+4\kappa u u'+\kappa^2u^4 .
+\]
+Twice differentiating gives $y''=q_\kappa y$, including at the zeros of $u$.
+Across the superperiod $P'$ the new multiplier is
+$\exp(\kappa\int_0^{P'}u^2)>1$. Its reciprocal is the second multiplier since
+the transfer determinant is one. Thus replacing $W_0$ by
+$W_0+(q_\kappa-q)/c$ opens a strict trace margin. The change in profile
+can be made arbitrarily small by choice of $e'$ and $\kappa$.
+See \sourcefile{HillGapOpening} and \sourcefile{PointwiseGrating}.
+
+Continuity in
+$(c,e)$ and compactness give a finite library and a uniform trace
+margin $\eta>0$. One concatenates profiles with exact slabs of $n$
+native repetitions. For a Bloch solution of norm one, the normalized
+current is bounded in absolute value by
+$H_0\exp[-n\operatorname{arcosh}(1+\eta/2)]$ using the transfer across the
+matching slab and uniform bounds on the states at its endpoints.
+The period is $L(n+4)$ with $L$ a positive integer multiple of $T$. The identity
+$\lambda_j'(\theta)=2J$, with $J$ the normalized current, at
+differentiability points away from real multipliers, controls the
+clipped variation by $4\pi$ times the current bound. This supplies
+the polynomial width budget in \texttt{exists\_\allowbreak{}thin\_\allowbreak{}grating}.
+
+\subsection{The pole and regular covers}
+
+Fix $0<v\leq1/100$. Use the grating statement twice, both times with
+$R=5$. The first application starts at the zero profile and gives
+$\|V_1\|_\infty\leq v/4$ and widths $w_1$ for $1\leq|c|\leq4$.
+Write $b_i=P_i+3$. The choices in
+\texttt{exists\_\allowbreak{}twoStageGrating} are
+\[
+ \begin{gathered}
+ b_1^2w_1 <1/1024,\qquad
+ \tau=1/(8192b_1^2),\qquad \zeta=\min(v/4,\tau),\\
+ w_2<1/12,\qquad 2b_2^3D_* w_2<1/16,\qquad
+ D_*=\frac{6+288v/\tau}{1-3v-144v^2}.
+ \end{gathered}
+\]
+The second application starts at $V_1$ and gives $V_2$ on a multiple
+$P_2$ of $P_1$, with $\|V_2-V_1\|_\infty\leq\zeta$ and widths $w_2$ for
+$\tau\leq |c|\leq4$. The dielectric uses the single profile $V=V_2$ on
+all three axes. On $z\in[1,2]$ the levels admitted by
+\eqref{eq:physical-seed-admission} lie in $[-4v,2+8v]$, by positivity of
+the kinetic energy and $\sum_i\mu_i=z$.
+
+\paragraph{Pole neighborhoods.}
+If $|t-l_m|\leq\tau$, then $|\mu_m|\leq7\tau$. At an exact pole this
+follows from $\mu_m=0$. Away from it, solve the regular relation for
+$\mu_m$ and use $|d_i|\geq3/4$ on the other two axes. Their potentials
+differ from $-z(l_m-l_i)V_1$ by at most
+$\delta_1=2v\tau+4\zeta$. First compare the potentials at the
+superperiod and the same phase by min--max. For the $P_1$-periodic
+potential on the superperiod, unit-modulus spectral multipliers
+unfold to native phases. Indeed its superperiod transfer matrix is
+a power of the native one, and a unit-modulus eigenvalue of the
+power gives a unit-modulus eigenvalue of the matrix. This gives
+a native level within $\delta_1$ of $\mu_i$, with its own native index.
+The bound $2+8v+\delta_1+w_1<3$ and the width bound imply that this
+native level differs by at most $w_1$ from the same native index at
+periodic phase. Each native index is less than $b_1$.
+The unfolding is checked by
+\texttt{exists\_\allowbreak{}native\_\allowbreak{}discriminant\_\allowbreak{}near\_\allowbreak{}of\_\allowbreak{}superperiod\_\allowbreak{}bound}
+in \texttt{HillPeriodComparison}.
+
+For each pole and pair of native indices, let $S_m(z)$ be the sum
+of these periodic-phase reference levels. The same-phase comparison
+gives $\operatorname{Lip} S_m\leq3v$, since the two coupling
+coefficients have absolute slopes summing to at most $3$.
+The admitted energies satisfy $|z-S_m(z)|\leq e_1$ with
+$e_1=2w_1+(7+4v)\tau+8\zeta$. Their diameter for that pair is at most
+$2e_1/(1-3v)$. The $3b_1^2$ pole-and-pair intervals have total
+length less than $1/16$ by the first-stage budget. The reference
+comparison and cover are in \texttt{PoleAdmission} and
+\texttt{BandBounds}.
+
+\paragraph{Regular chambers.}
+The two remaining chambers are
+$[-1+\tau,-\tau]$ and $[\tau,1-\tau]$. For each triple of indices
+$j_i<b_2$, put $\beta_i(t,z)=\lambda_{j_i}(-zd_i V_2,P_2,0)$,
+$S=\sum_i\beta_i$, and $G=\sum_i\beta_i/d_i$. At an admitted point,
+clipped widths and the interior energy margins give
+$|\mu_i-\beta_i|\leq w_2$. Consequently,
+$|z-S|\leq3w_2$ and $|G|\leq3w_2/\tau$. The same-phase
+comparison and $\sum_i|d_i|\leq3$ give
+\[
+ \operatorname{Lip}_t S\leq6v,\qquad
+ \operatorname{Lip}_z S\leq3v,\qquad
+ \operatorname{Lip}_z G\leq3v .
+\]
+In the last estimate each variation is divided by the same $d_i$
+which multiplies it. If a triple occurs, these bounds yield
+$S\geq1-3w_2-9v$ everywhere on its chamber times $[1,2]$.
+
+For fixed $z$ and $t_1<t_2$ in one chamber, set $d_{ir}=t_r-l_i$.
+Combining the ratio monotonicity and the same-phase perturbation
+bound yields
+\[
+ \frac{\beta_i(t_2,z)}{d_{i2}}-\frac{\beta_i(t_1,z)}{d_{i1}}
+ \leq -(t_2-t_1)
+ \frac{\max(0,\beta_i(t_1,z)-zv|d_{i1}|)}{d_{i1}d_{i2}} .
+\]
+Each denominator is positive and at most $4$. The sum of the
+numerators is at least $S-6v>1/2$, yielding a strict secant bound
+$G(t_2,z)-G(t_1,z)\leq-(t_2-t_1)/8$.
+For any two admitted points for this triple and chamber,
+\[
+ |\Delta t|\leq8(6w_2/\tau+3v|\Delta z|),\qquad
+ |\Delta z|\leq6w_2+6v|\Delta t|+3v|\Delta z|.
+\]
+Eliminating $|\Delta t|$ gives $|\Delta z|\leq D_*w_2$. The
+$2b_2^3$ triple-and-chamber intervals therefore have total length
+less than $1/16$. See \texttt{RegularAdmissionPhysical} and
+\texttt{regular\_\allowbreak{}elimination} in \texttt{BandBounds}.
+
+In all, the admitted energies in $[1,2]$ lie in at most
+$N_*=3b_1^2+2b_2^3$ closed intervals of total length less than $1/8$.
+Their complement in $(1,2)$ contains a closed interval
+$[x_*-r_*,x_*+r_*]$ with $r_*=1/(4(N_*+1))$.
+This is the closed-gap conclusion of \texttt{seed\_\allowbreak{}cover\_\allowbreak{}and\_\allowbreak{}gap}.
+By \eqref{eq:physical-seed-admission}, the fixed diagonal dielectric
+has no cell mode on that interval for any $k$.
+
+\subsection{Scalarization and rescaling to the unit cell}
+
+Write $\lambda_i(x)=B_{ii}(x)$ for the diagonal entries just
+constructed, and define
+\[
+\begin{gathered}
+ c=1+6v,\qquad s_i=\lambda_i/c,\qquad h_i=\sqrt{1-s_i^2},\\
+ g_i(x,y_i)=1+h_i(x)\cos(2\pi y_i),\qquad b(x,y)=c\prod_i g_i(x,y_i).
+\end{gathered}
+\]
+Here $0<s_i<1$ and every factor $g_i$ is strictly positive. For any
+positive integer $N$, $\eps_N(x)=b(x,Nx)$ is smooth and $P_2$-periodic.
+The pointwise bounds are $1/8\leq\eps_N\leq4$ and
+$|\eps_N-1|<32\sqrt v$.
+
+The scalar and vector correctors can be given explicitly. Define
+\begin{align*}
+ q_i(x,y_i)&=-\frac1\pi\arctan
+ \frac{h_i(x)\sin(2\pi y_i)}{1+s_i(x)+h_i(x)\cos(2\pi y_i)},\\
+ p_i(x,y_i)&=\frac{h_i(x)\sin(2\pi y_i)}{2\pi}.
+\end{align*}
+Then $\partial_{y_i}q_i=s_i/g_i-1$. For a cyclic ordering $(i,j,m)$ of
+the axes put
+$\Psi_i(x,y)=\lambda_i(x)(p_jg_m e_m-p_m e_j)$.
+Direct differentiation gives
+\[
+ \begin{gathered}
+ \curl_y\Psi_i=\lambda_i(g_jg_m-1)e_i,\\
+ b(e_i+\nabla_y q_i)=\lambda_i e_i+\curl_y\Psi_i.
+ \end{gathered}
+\]
+Let $Q_i^N(x)=q_i(x,Nx_i)/N$ and $\Psi_i^N(x)=\Psi_i(x,Nx)/N$.
+The chain rule gives the exact physical identity
+\begin{align*}
+ \eps_N(e_i+\nabla Q_i^N)&=\lambda_i e_i+\curl\Psi_i^N+r_i^N,\
+ r_i^N(x)&=\frac1N
+ \bigl[b\nabla_x q_i-\curl_x\Psi_i\bigr](x,Nx).
+\end{align*}
+In the last expression the slow derivatives hold $y$ fixed. The
+potentials $Q_i^N,\Psi_i^N$ and residuals $r_i^N$ are uniformly
+$O(N^{-1})$, and the gradients of $Q_i^N$ are uniformly bounded.
+\texttt{ScalarCorrectors} verifies these formulas and bounds. The physical data are assembled by
+\texttt{scalarMaterial\_\allowbreak{}plane\_\allowbreak{}data} in \texttt{ScalarPlaneData}.
+
+These data transfer absence of a cell mode uniformly over a compact
+wavevector domain and a compact positive squared-frequency interval.
+If modes persisted for unbounded $N$, one could normalize their pairs
+by $\|H_N\|_2+\|F_N\|_2=1$. Take a convergent subsequence of wavevectors and energies.
+A bounded change of the curl multiplier reduces the resulting
+approximate equations to the fixed limiting wavevector. Maxwell's
+second equation makes the curl-free part of $H_N$ tend to zero.
+The transverse part is precompact by the Fourier curl estimate,
+so a subsequence has a strong magnetic limit. The two equations,
+the cell Green identity, and coercivity ensure that this limit is
+nonzero. Taking weak limits of the electric field and the flux
+$\eps_N F_N$, the corrector identity identifies the limiting flux
+as $BF$. In this step gradients test against the divergence-free
+part of the flux and small vector potentials move across curl by
+the cell Green identity. The limiting pair satisfies the diagonal
+cell equations, a contradiction on the interval just found.
+See \texttt{PlaneCorrectors} for the bridge to Fourier testing and
+\texttt{CellCorrectors} for the constitutive limit. The exclusion theorem is
+\texttt{eventually\_noCellMode\_of\_correctors} in \texttt{HomogenizedLimit}. Thus for all
+sufficiently large integers $N$ the scalar dielectric excludes that
+entire interval, uniformly in $k$ by reciprocal-lattice reduction.
+
+Finally $x\mapsto\eps_N(P_2 x)$ has unit period. Its excluded
+squared-frequency interval is
+$P_2^2[x_*-r_*,x_*+r_*]$, by the scaling of curl. The exclusions
+give whole-space real resolvent membership for the solenoidal
+magnetic realization. The rescaling and whole-space passage are
+checked in \texttt{UnitCellSeed} and \texttt{FiberExclusion}.
+Taking $s=\min(\alpha/64,1/20)$ and $v=s^2$ gives the required
+strict contrast and completes the seed construction.

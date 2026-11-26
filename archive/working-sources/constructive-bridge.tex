@@ -1,0 +1,26 @@
+\subsection*{Choosing the scalar seed without locating a gap}
+Return to the fixed tensor $B$ in (C), of integer cubic period $P_2$. Apply the transfer estimate on its native cell; the Fourier identities hold for any cubic period. Take $\beta=\sqrt{2}$, $\eta=3v$ and $\delta=1/[64(H_*+2)]$. Form the cover in (C), add the singleton endpoints $1,2$, and take the closed $\delta$-neighborhood of every resulting interval. Call their union $U$ after intersecting with $[1,2]$. It has at most $H_*+2$ components and
+\[
+    |U|<1/8+2\delta(H_*+2)=5/32.
+\]
+Every $z\in[1,2]\setminus U$ is at least $\delta$ from the magnetic spectrum of $B$ in every fiber, including spectral values outside $[1,2]$. The integer $L$ from the transfer estimate depends on $B,\delta,\beta$ and applies simultaneously to all such $z$. Thus the complete spectrum of the \emph{single scalar material} $b_L$ within $[1,2]$ lies in $U$. At least one complement interval has energy length greater than $1/[2(H_*+3)]$. Its position need not be known to choose $L$ or to specify $b_L$.
+
+For clarity about the small-contrast limit, $c=1+6v$, and $\max_i\|h_i\|_\infty\le\sqrt{18v}$. The product formula gives
+$\|b_L-1\|_\infty\le 6v+(1+6v)3(1+\sqrt{18v})^2\sqrt{18v}<32\sqrt v$ for $0<v\le1/100$. To request a seed contrast $t>0$, take $v=(\min(t,1)/64)^2$. The integer $P_2$ and then the integer $L$ are prescribed by the preceding inequalities. All norms in the formula for $L$ involve smooth functions already specified on compact cells; upper bounds can be used in place of exact maxima, and a positive lower bound in place of $m$. Since $P_2$ is integral, $x\mapsto b(x,Lx)$ has period $P_2$. Rescaling this material to period one multiplies frequencies by $P_2$.
+
+\textbf{Scale bounds from the two recipes alone.} To avoid any optimization in the choice of $L$, one can use the following upper bounds. Let
+\[
+    G_0=\sum_{\text{two grating stages}}(8a/b+8\zeta/L_{\rm block}),\qquad
+    D_h=4G_0\big/\sqrt{1-((1+3v)/(1+6v))^2}.
+\]
+Here $b$ is the smoothing radius and $L_{\rm block}=NT$ is one library cell length in (Q1). The normalized bump has sup norm at most $e^{1/3}<2$, by integrating on $[-1/2,1/2]$. Mollification of the step of variation four therefore gives $\|f'\|_\infty\le8/b$. During interpolation, the weight has derivative at most $8/L_{\rm block}$ and the two profiles differ by at most $\zeta$. Hence $\|V'\|_\infty\le G_0$. In the scalarization formulas take
+\[
+ \begin{gathered}
+ m=1/8,\quad M=4,\quad Q=P=3,\quad R=34G_0+26D_h,\\
+ a_-=1/2,\qquad a_+=2,\qquad d=4G_0 .
+ \end{gathered}
+\]
+Indeed $\|\nabla \lambda_i\|\le3G_0$, $|\partial_s\lambda_i|\le2G_0$, $\|\nabla h_i\|\le D_h$, and $1/2\le f_i\le3/2$. The zero-mean periodic primitive on a unit circle has sup norm at most the sup norm of its derivative, by integrating differences from its mean. Applying this also after differentiating in $x$ gives $\|q_i\|_\infty\le3$ and $\|\nabla_xq_i\|_\infty\le6G_0+5D_h$. The two scalar amplitudes defining $\Psi_i$ have gradients with norms summing to at most $10G_0+6D_h$ by the product rule. This bounds its curl and gives the claimed $R$. Finally $\|\partial_s A\|_{\rm op}\le2G_0/(1-3v)^2$, giving $d\le4G_0$. Using these upper bounds in place of exact norms specifies a sufficient scalar oscillation scale entirely from the contrast input.
+
+\textbf{Finite-window stability under smoothing.}
+Suppose $b_n\to b$ in $L^1$ on the unit torus, with common positive lower and upper bounds. Any compact positive frequency interval excluded for $b$ is excluded for all large $n$. Otherwise pick offending modes with $(k_n,\omega_n)\to(k,\omega)$ and magnetic fields $h_n$ of unit $L^2$ norm in periodic gauge. The magnetic energy bounds $\|\curl_{k_n}h_n\|_2$; also $\Div_{k_n}h_n=0$. The Fourier identity and bounded $k_n$ give a uniform $H^1$ bound, so a subsequence converges strongly in $L^2$ to a unit field $h$, with curls converging weakly. For any smooth periodic test $\phi$, $b_n^{-1}\curl_{k_n}\phi\to b^{-1}\curl_k\phi$ strongly in $L^2$ by the common bounds and convergence in measure. The magnetic weak equation (valid for arbitrary tests by the full curl equations) and the divergence condition pass to the limit, yielding a forbidden mode. This supplies both the local $L^1$ smoothing tolerance and the uniform perturbation tolerances used below.

@@ -1,0 +1,144 @@
+\heading{Excluding energies at the three singular parameters}
+Fix \(0<v\le 1/100\), \((l_1,l_2,l_3)=(-1,0,1)\), and initially set
+\(V_i=0\) with common period one. We construct three smooth real potentials
+of a common, finite period \(T\), each with \(\|V_i\|_\infty<v\). For
+\(t\in[-1,1]\), put
+\[
+ H_i(t)=-\partial_i^2-(t-l_i)V_i,\qquad S_i(t)=\sigma(H_i(t))\subset\RR
+\]
+on the line. Call \(E\in[1,2]\) admissible at \(t\) if there are
+\(\lambda_i\in S_i(t)\) satisfying
+\[
+ E=\sum_{i=1}^3\lambda_i,\qquad
+ \sum_{i=1}^3\lambda_i\prod_{j\ne i}(t-l_j)=0.                 \tag{*}
+\]
+This closed polynomial condition includes every candidate from the separation
+argument. At \(t=l_i\) it requires \(\lambda_i=0\), which belongs to the
+free coordinate spectrum. For \(t\ne l_i\) for all \(i\), the second
+condition is equivalent to \(\sum_i\lambda_i/(t-l_i)=0\).
+
+Two facts allow a finite sequence of exclusions. First, all participating
+\(\lambda_i\) lie in \([-2v,2+4v]\), by the lower form bound and the sum
+condition. For any compact set of parameters \(D\subset[-1,1]\), the
+admissible energies arising from \(t\in D\) form a compact set. Indeed the
+whole-line spectral sets are closed and their Hausdorff distance at \(t,t'\)
+is at most \(v|t-t'|\), by the bounded perturbation estimate. Thus the tuples
+in (*) form a compact set after restricting energies to \([1,2]\). Furthermore,
+if a closed energy interval misses this set, the exclusion survives all
+sufficiently small uniform perturbations of the three potentials, including
+ones of larger period. Otherwise take a convergent subsequence of offending
+tuples and use the spectral perturbation bound
+\(|t-l_i|\|\widetilde V_i-V_i\|_\infty\) to obtain an old admissible tuple.
+
+Second, for a given periodic real potential \(W\), a tolerance \(\zeta>0\),
+a window \([-5,5]\), and a compact coupling interval \(J\subset(0,\infty)\),
+one can perturb \(W\) by less than \(\zeta\) at any sufficiently large integer
+multiple \(T\) of its original period so that, simultaneously for all \(c\in J\),
+\[
+ \operatorname{Leb}\big(\sigma(-\partial^2+c\widetilde W)\cap[-5,5]\big)
+       \le e^{-\sqrt T}.
+\]
+This is \href{https://arxiv.org/pdf/1508.04696}{Damanik, Fillman and
+Luki\'c, Lemma 3.1}, taking their \([\Lambda^{-1},\Lambda]\) to contain \(J\).
+Given several potentials of the same period, take the multiple beyond all
+their thresholds. For a negative coupling of fixed sign apply the lemma to
+the negated potential and undo that sign afterward.
+
+We use only the resulting band-width bound. For fixed \(t\) and index \(n\),
+the \(n\)-th ordered eigenvalue \(\lambda_{i,n}(t,k)\) on the period cell
+is continuous in the Bloch phase \(k\). Its range is an interval. If that
+interval meets \([-3,3]\), the measure bound puts its full diameter below
+\(e^{-\sqrt T}\) for large \(T\), since an interval reaching outside
+\([-5,5]\) would violate the bound. Periodically mollify each perturbed
+potential within \(e^{-\sqrt T}/10\), reducing the initial perturbation
+tolerance if needed. Min--max bounds the eigenvalue displacement by
+\(2e^{-\sqrt T}/10\) on both ends of each band. In particular, each smoothed
+band meeting \([-2v,2+4v]\) has diameter at most \(w=2e^{-\sqrt T}\).
+Uniformly in \(t,k\), only \(C(1+T)\) band indices can meet this energy range,
+by comparison with the free eigenvalues \((2\pi n+k)^2/T^2\) for
+\(k\in[-\pi,\pi]\), \(n\in\ZZ\).
+
+Start with an energy interval inside \((1,2)\). At stage \(i=1,2,3\), work
+at the single parameter \(t=l_i\). The other two scalar operators have
+nonzero couplings of fixed signs. Apply the preceding lemma to both, with
+an arbitrarily small tolerance, a common larger period and then smoothing.
+View the third potential on this same enlarged period. The portion of
+\(S_j(l_i)+S_h(l_i)\) in \([1,2]\), for \(\{j,h\}=\{1,2,3\}\setminus\{i\}\),
+is covered by \(C(1+T)^2\) intervals of length at most \(2w\), using the
+participating-energy bounds. Take \(T\) large enough that their total length is
+smaller than the current energy interval. Retain a closed subinterval of
+positive length in its interior avoiding the compact admissible set at this
+pole. At each stage the perturbations can be chosen smaller than \(v/10\)
+and below all earlier stability tolerances. Shrinking the energy intervals
+at each stage preserves all earlier exclusions.
+
+After these three stages a common closed interval of positive length excludes
+all poles. Compactness of the tuple relation (*) now supplies a
+\(\tau\in(0,1/4)\) such that this interval excludes every \(t\) with
+\(\min_i|t-l_i|\le\tau\). Indeed, otherwise a sequence converging to a pole
+would supply a tuple there. Keep this closed parameter region fixed for the
+remaining stages and protect its exclusion by the preceding stability fact.
+
+\heading{Excluding the two intervals of regular parameters}
+The two closed intervals still to treat are
+\([-1+\tau,-\tau]\) and \([\tau,1-\tau]\). Treat each in one stage. On the
+chosen interval \(D\), all three couplings have fixed signs and absolute
+values in \([\tau,2]\). Apply the uniform thinning lemma separately to the
+three potentials, choosing a common enlarged period \(T\). The total changes,
+including subsequent mollification, are each less than \(v/10\) and below
+the tolerances for all protected parameter regions. Take \(T\) sufficiently
+large in the following estimates.
+
+Suppose an index triple admits a tuple at some \(t_*\in D\), with
+\(E\in[1,2]\), for the new potentials. For this triple use the reference
+eigenvalues \(\beta_i(t)=\lambda_{i,n_i}(t,0)\), with periodic boundary
+conditions. Define
+\[
+ S(t)=\sum_i\beta_i(t),\qquad G(t)=\sum_i\frac{\beta_i(t)}{t-l_i}.
+\]
+At every admissible \(t\) for this triple, possibly at different Bloch
+phases for the three coordinates, the band widths give
+\[
+ |S(t)-E|\le 3w,\qquad |G(t)|\le 3w/\tau .
+\]
+The \(\beta_i\) are \(v\)-Lipschitz by min--max. Since \(D\) has length at
+most one, \(S(t)\ge 1-3w-3v\) throughout \(D\) by using \(t_*\).
+At almost every \(t\), Hellmann--Feynman gives
+\(\beta_i'(t)=-\langle u_i,V_i u_i\rangle\) for a normalized periodic
+eigenfunction \(u_i\) with eigenvalue \(\beta_i(t)\). This applies also to
+ordered eigenvalues almost everywhere by local analytic eigenbranches of
+the bounded affine perturbation; at a crossing only differentiability
+almost everywhere is used. Consequently
+\[
+ \frac{d}{dt}\frac{\beta_i(t)}{t-l_i}
+       =-\frac{\|u_i'\|_2^2}{(t-l_i)^2},\qquad
+ \sum_i\|u_i'\|_2^2
+       = S(t)+\sum_i(t-l_i)\langle u_i,V_i u_i\rangle
+       \ge 1-3w-9v\ge\tfrac12 .
+\]
+As \(|t-l_i|\le2\), \(G'\le-1/8\) almost everywhere on \(D\).
+The function \(G\) is absolutely continuous there, so the part of \(D\)
+with \(|G|\le 3w/\tau\) has diameter at most \(48w/\tau\). Hence all
+admissible energies for this triple are contained in one interval of
+length at most \(6w+144vw/\tau\), using the \(3v\)-Lipschitz bound on \(S\).
+
+There are at most \(C(1+T)^3\) relevant triples. Their total covering length
+tends to zero as \(T\to\infty\) for the already fixed \(\tau\). Choose \(T\)
+so the cover cannot exhaust the current interval, retain a closed subinterval
+of positive length avoiding all admissible tuples on \(D\), and protect it
+at the next stage. After the second regular stage all of \([-1,1]\) is
+covered by protected parameter sets. The five finite perturbations have kept
+all three smooth scalar potentials within \(v\) of zero.
+
+Choose a single \(E_*\) in the final interval and freeze it. The separation
+argument excludes every Bloch mode at this energy for the diagonal
+permittivity
+\[
+ \varepsilon_{ii}(x)
+       =1+E_*^{-1}\sum_j(l_i-l_j)V_j(x_j).
+\]
+The tensor is positive and \(O(v)\)-close to the identity. All potentials
+have the same finite period, so this is one periodic tensor. At fixed
+\(\varepsilon\), openness of the resolvent set gives a nonempty complete
+gap about \(E_*\). This last inference uses only the one frozen dielectric
+and the exclusion at \(E_*\).

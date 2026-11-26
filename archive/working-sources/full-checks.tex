@@ -1,0 +1,61 @@
+\appendix
+\heading{Checks on the scale and the separation identity}
+\textbf{A necessary scale for a weak gap.}
+Normalize the cubic period to one. If \(\|\varepsilon-1\|_\infty\le\delta<1\)
+and a positive frequency \(R\) is excluded, then
+\[
+        R\sqrt{1-\delta}\ge4 \quad\Longrightarrow\quad
+                  \delta R^2\ge 3/32 .
+\]
+In particular the large periods allowed in the thinning step are significant.
+To see the estimate, write
+\(N_r(k)=\#\{n\in\ZZ^3:|2\pi n+k|<r\}\). On the punctured Brillouin torus,
+the number \(m\) of positive Maxwell frequencies below \(R\) is constant.
+Indeed the free solenoidal fiber is bounded away from zero locally there,
+so the min--max comparison gives the same local separation in the dielectric,
+and continuity of the first-order fibers makes the count locally constant.
+The punctured three-torus is connected. Put \(A=R\sqrt{1-\delta}\) and
+\(B=R\sqrt{1+\delta}\). Magnetic min--max and the two free polarizations yield
+\(N_A(k)\le m/2\le N_B(k)\) almost everywhere.
+
+With normalized Brillouin-zone measure, the mean of \(N_r\) is
+\(r^3/(6\pi^2)\). Unfolding its Fourier integral to the ball of radius \(r\)
+gives, for \(j=1,2\),
+\[
+ \widehat N_r(je_1)=
+    \frac{\sin(jr)-jr\cos(jr)}{2\pi^2j^3}.
+\]
+Since \(\max(|\cos r|,|\cos 2r|)\ge1/2\), at least one of these coefficients
+has modulus at least \(r/(32\pi^2)\) for \(r\ge4\). The absolute value of
+each Fourier coefficient of a nonnegative function is at most its mean.
+Apply this to \(m/2-N_A\) and \(N_B-m/2\), using the harmonic for each
+radius separately. Adding gives
+\(B^3-A^3\ge (3/16)(B+A)\). Since
+\((B^3-A^3)/(B+A)\le B^2-A^2=2\delta R^2\), the bound follows.
+
+\textbf{A reproducible finite-dimensional check.}
+The accompanying Python script uses three nonidentical real trigonometric
+potentials and Fourier modes \(-n,\ldots,n\) on each axis of a cube of
+period \(2\pi\). It directly diagonalizes the matrix for the auxiliary
+equation \((\curl\curl-\operatorname{diag}\sum_j(l_i-l_j)V_j)F=EF\).
+Separately it solves the secular equation in each of the two regular
+parameter intervals for every triple of one-dimensional Galerkin eigenvalue
+indices. It compares the ordered energies with multiplicity.
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Comparison & Energies checked & Largest absolute difference\\
+\hline
+\(n=1\), three generic Bloch vectors & 162 & \(9.77\,10^{-15}\)\\
+\(n=2\), the same three vectors & 750 & \(5.68\,10^{-14}\)\\
+\(n=2\), embedded two-coordinate modes at the three poles & 75 &
+\(2.13\,10^{-14}\)\\
+\hline
+\end{tabular}
+\end{center}
+The calculation checks the algebra of separation for the auxiliary pencil.
+The continuum gap, the choice of a fixed material at one energy, and the
+infinite-scale limit use the arguments in the main text. The script uses
+NumPy and SciPy and requires no external data.
+\end{document}

@@ -1,0 +1,81 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=0.85in,top=0.78in,bottom=0.87in,footskip=0.4in]{geometry}
+\usepackage{xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!62!black,linkcolor=teal!62!black]{hyperref}
+\hypersetup{pdftitle={A proposed counterexample to the three-dimensional Maxwell Bethe--Sommerfeld conjecture},pdfsubject={Continuous scalar periodic dielectrics and complete spectral gaps}}
+\definecolor{ink}{HTML}{183E48}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\small\color{ink}Maxwell gaps for continuous scalar dielectrics}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 0.5pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\curl}{curl}\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\heading}[1]{\section{\color{ink}#1}}
+\begin{document}
+{\small\color{ink} RESEARCH DRAFT \hfill 26 November 2026}
+
+\vspace{5pt}
+{\LARGE\bfseries A proposed counterexample to the three-dimensional Maxwell Bethe--Sommerfeld conjecture\par}
+
+\vspace{6pt}
+For a positive continuous scalar dielectric of period one in each spatial
+coordinate, with constant magnetic permeability \(\mu=1\), the conjecture
+predicts that all sufficiently high frequencies belong to the spectrum. This
+note gives an argument for a negative answer. The proposed counterexample is
+an existence construction. Its scales are chosen through qualitative spectral
+estimates. It has yet to receive independent specialist review.
+
+\textbf{Claim.} For every \(\eta>0\) there is a real
+\(\varepsilon\in C(\TT^3)\), \(\inf\varepsilon>0\) and
+\(\|\varepsilon-1\|_\infty<\eta\), such that the operator
+\[
+ \mathcal M_\varepsilon H=\curl(\varepsilon^{-1}\curl H),\qquad
+ \Div H=0\quad\text{on }\RR^3
+\]
+has infinitely many complete gaps tending to infinity. A gap excludes every
+Bloch wavevector and both electromagnetic polarizations. Energy and frequency
+are related by \(E=\omega^2\) in units with vacuum wave speed one.
+
+\textbf{Construction.} The first step produces a smooth periodic diagonal
+dielectric arbitrarily close to \(I\) with a complete gap. A symmetry of
+the vector equation gives two simultaneous scalar constraints on its modes.
+One-dimensional spectral thinning and a monotonicity identity exclude all
+solutions of these constraints at a common energy. The tensor is then
+realized to spectral accuracy by a scalar dielectric. Finally, insertion of
+increasingly weak, gapped materials into progressively smaller neighborhoods
+of the cell boundary preserves both continuity and all earlier gaps.
+
+The continuity conjecture and the planar thin-layer method are due in this
+form to \href{https://arxiv.org/html/2611.20188v1}{Ammari, Gao and Qiu,
+\S\S1.3 and 3}. The external one-dimensional input is the uniform estimate
+in \href{https://doi.org/10.4171/JST/186}{Damanik, Fillman and Luki\'c,
+Lemma 3.1}. The steps linking these results for full vector Maxwell are
+derived below.
+
+\textbf{Bloch convention.} For a scalar or matrix permittivity \(b\) with
+\(0<mI\le b\le MI\), the ambient first-order fiber has electric and magnetic
+fields \((F,H)\), energy norm \(\int (F^*bF+|H|^2)\), and action
+\(\mathcal D_b(F,H)=(i b^{-1}\curl H,-i\curl F)\).
+On the quasiperiodic \(H(\curl)\) domains it is self-adjoint by the curl
+adjoint-pair construction. At positive frequencies the divergence constraints
+follow from its equations. In periodic gauge the change in wavevector is a
+bounded additive perturbation. Each magnetic fiber has compact resolvent on
+its solenoidal subspace by the Fourier curl--div identity and the cell
+compact embedding. Thus its positive spectrum comprises eigenvalues. By
+Bloch decomposition, compactness of the Brillouin zone, and first-order
+fiber continuity, exclusion of one positive frequency in every fiber gives
+an open gap for the fixed medium.
+\newpage

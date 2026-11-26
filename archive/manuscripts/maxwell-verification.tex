@@ -1,0 +1,255 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[margin=0.85in,top=0.78in,bottom=0.87in,footskip=0.4in]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal!60!black,linkcolor=teal!60!black]{hyperref}
+\hypersetup{pdftitle={Checking the proposed continuous Maxwell counterexample}}
+\definecolor{ink}{HTML}{183E48}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[L]{\small\color{ink}Continuous Maxwell dielectrics \enspace / \enspace Verification supplement}
+\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 1pt}\setlength{\belowdisplayskip}{6pt plus 1pt}}
+\raggedbottom
+\DeclareMathOperator{\curl}{curl}\DeclareMathOperator{\diver}{div}\DeclareMathOperator{\dist}{dist}
+\newcommand{\TT}{\mathbb T}\newcommand{\RR}{\mathbb R}\newcommand{\ZZ}{\mathbb Z}
+\begin{document}
+{\small\color{ink} RESEARCH DRAFT \hfill 26 November 2026}
+
+{\LARGE\bfseries Checking the proposed continuous Maxwell counterexample\par}
+
+For a positive, real, continuous periodic scalar dielectric $\varepsilon$ in three dimensions, with $\mu=1$, the question is whether the magnetic operator
+\[
+ M_\varepsilon H=\curl(\varepsilon^{-1}\curl H),\qquad \diver H=0,
+\]
+always has a half-line in its spectrum. Write $S_\varepsilon$ for the positive frequency spectrum, so that the corresponding magnetic energies are $\omega^2$. A complete gap is an open interval disjoint from $S_\varepsilon$ for every Bloch wavevector. The continuous scalar conjecture is stated by \href{https://arxiv.org/html/2611.20188v1#S1.SS3}{Ammari, Gao and Qiu, \S1.3(ii)}.
+
+\textbf{What can be checked directly.} For the special diagonal tensors in the companion proposal the separated scalar equations are equivalent to existence of a Bloch wave. At the singular parameters a polarization can be written down explicitly. Using it, we prove that every energy in $[1,2]$ propagates for the trigonometric profiles used in the earlier Galerkin calculation, for every choice of reference energy in $[1,2]$. The agreement between those finite matrices is a check on separation. This example cannot supply the complete gap.
+
+\textbf{What still depends on the research argument.} The companion draft proposes the following weak-seed assertion:
+\[
+\tag{H}
+\begin{gathered}
+\text{For every }\delta>0\text{ there is a smooth periodic scalar dielectric }s>0,\\
+\|s-1\|_\infty<\delta,\quad \mu=1,\quad\text{with a complete positive frequency gap.}
+\end{gathered}
+\]
+Its derivation uses the vector symmetry, five applications of one-dimensional spectral thinning and a scalar realization of a diagonal tensor. The thinning input is \href{https://doi.org/10.4171/JST/186}{Damanik, Fillman and Luki\'c, Lemma 3.1}. Neither an explicit scalar seed with a machine-certified complete gap nor independent specialist review is available for this draft.
+
+\textbf{New consequences of (H).} In the space of continuous positive dielectrics equal to one on the three coordinate cell faces, a residual set has gaps at unbounded frequencies. Moreover, an algorithm can specify one such dielectric to any prescribed uniform error. Its proof uses a direct test on the scalar magnetic operator with a certified Fourier tail and wavevector coverage. This is a computability result with no practical runtime bound. Two further constructions control the length of spectrum in selected windows or the spatial regularity of the dielectric.
+
+\textbf{Code.} The accompanying \texttt{seed\_certificate.py} implements rational interval tests for the separated tensor family. The \texttt{scalar\_certificate.py} program works directly with scalar reciprocal permittivity. The examples and limits of their checks appear below. The main existence proof is in the companion draft \emph{A proposed counterexample to the Maxwell Bethe--Sommerfeld conjecture in three dimensions}.
+
+\newpage
+\section{An exact Bloch criterion and a benchmark that propagates}
+Let $l=(-1,0,1)$, let $V_i(x_i)$ be smooth real functions of common period $T$, and freeze a positive reference energy $E_0$. The tensor is
+\[
+ \varepsilon_{ii}=1+E_0^{-1}\sum_j(l_i-l_j)V_j,\qquad
+ U_i=(E/E_0)V_i,\qquad d_i=t-l_i .
+\]
+Here $E>0$ is the physical energy. Assume $E_0>4\max_i\|V_i\|_\infty$, ensuring positivity of the tensor and of $E+\sum_i d_i U_i$ for $|t|\le1$ (indeed $\sum_i|d_i|\le3$). Set $H_i=-\partial_i^2-d_i U_i$ on the line. The necessary condition in the companion draft is the existence of $t\in[-1,1]$ and $\lambda_i\in\sigma(H_i)$ with
+\[
+  \sum_i\lambda_i=E,\qquad
+  \sum_i\lambda_i\prod_{j\ne i}(t-l_j)=0. \tag{1}
+\]
+
+\textbf{Reverse implication.} Choose a scalar Bloch eigenfunction $u_i$ for each $\lambda_i$, including band-edge phases. For $t\ne l_i$, put $f=\prod_i u_i$, $F_i=d_i^{-1}\partial_i f$, $C=\sum_i U_i$ and $B=E-\sum_i l_iU_i$. The two identities in (1) give $-\Delta f=(B+tC)f$ and $\diver F=-Cf$. In component $i$,
+\[
+ d_i(\curl\curl F)_i=\partial_i[(B+tC)f]-d_i\partial_i(Cf)
+ =(B+l_i C)\partial_i f,
+\]
+since $\partial_i(B+l_iC)=0$. Thus $\curl\curl F=E\varepsilon F$. Positivity of $B+tC$ rules out constant nonzero $f$, so $F\ne0$. At $t=l_m$, (1) requires $\lambda_m=0$. Choose zero Bloch phase along $m$ and take $F=e_m\prod_{i\ne m}u_i$. This field has zero divergence, and $-\Delta F=E\varepsilon F$ follows from the two scalar equations. Both constructions produce genuine physical Bloch fields.
+
+\textbf{The trigonometric benchmark.} Use period $2\pi$, the middle pole $m=2$ and $c=E/E_0$. The two operators are $-\partial_1^2-cV_1$ and $-\partial_3^2+cV_3$. The coefficient sums in the original \texttt{check-separation.py} give $\|V_1\|_\infty\le0.084$ and $\|V_3\|_\infty\le0.085$. Write $p=0.084c$, $q=0.085c$. The second free ordered band runs from $1/4$ at antiperiodic phase to $1$ at periodic phase. Min--max and continuity imply that its perturbed range contains
+\[
+ I=[1/4+p,1-p].
+\]
+Every gap of the third-coordinate operator above its ground energy has length at most $2q$. Indeed the free ordered band ranges tile $[0,\infty)$, and each perturbed band's two extremal energies move by at most $q$; alternatively use the Hausdorff bound and the bottom band. The bottom is at most $q$. If $|I|>2q$, the intervals $I+\lambda$ for $\lambda$ in its spectrum fill a half-line starting no higher than $1/4+p+q$.
+
+For $1\le E,E_0\le2$ we have $c\le2$, $3/4-2(p+q)\ge 0.074$, and $1/4+p+q\le0.588$. Thus $E$ lies in the two-sum for every such $E$. For each fixed $E_0$, one polarization propagates throughout the whole physical energy interval $[1,2]$.
+
+\textbf{A period bound before searching.} For general $T$ at the target $E=E_0$, put $h=\pi/T$ and $v_*=\|V_1\|_\infty+\|V_3\|_\infty$. The $n$-th free band is $[(n-1)^2h^2,n^2h^2]$. The same argument produces a middle-pole wave if
+\[
+ (n-1)^2h^2+v_*\le E,\qquad (2n-1)h^2>2v_* .
+\]
+Equality in the second test also suffices when the resulting band has positive width: translated closed bands that touch leave no gap. In particular if each potential has norm at most $1/100$, $1\le E\le2$ and $T\le150$, choose $n=1+\lfloor\sqrt{E-v_*}/h\rfloor$. For $h>1/5$ its free width exceeds $0.04$. For $1/48<h\le1/5$ the width is at least $2h\sqrt{0.98}-h^2>0.04$, using monotonicity and $\sqrt{0.98}>0.98$. Since $\pi/150>1/48$, these cases cover all such periods. Thus a weak seed in this normalized construction requires $T>150$.
+
+\newpage
+\section{Testing a separated tensor with interval arithmetic}
+For fixed $E$ it suffices to cover two compact rectangles. Put $v=\max_i\|V_i\|_\infty$, $c=E/E_0$. Each $\lambda_i\ge-2cv$, so $x$ can be restricted to $[-2cv,E+4cv]$. The polynomial identity in (1) is $Et^2+(\lambda_3-\lambda_1)t-\lambda_2=0$. Use the following coordinates, retaining both endpoints in each chart:
+\[
+\begin{array}{c|c|c|c}
+ t & x & \lambda_2 & \text{remaining coordinate}\\ \hline
+ [0,1]&\lambda_1&Et-2tx/(1+t)&\lambda_3=E-x-\lambda_2\\[2pt]
+ [-1,0]&\lambda_3&-Et+2tx/(1-t)&\lambda_1=E-x-\lambda_2 .
+\end{array}
+\]
+To certify a compact interval of physical energies, make $E$ one more box coordinate and retain its factor $c$ in every axial potential. This tests one fixed material over the entire interval.
+
+For a rational step profile $V_i$ let $M_i$ be the transfer matrix over one period for $u''+[\lambda_i+c(t-l_i)V_i]u=0$. Its determinant is one, so a scalar Bloch phase exists precisely when $|\operatorname{tr}M_i|\le2$. Thus a box is excluded if at least one of its three trace enclosures lies strictly outside $[-2,2]$. This includes the three pole values. See \href{https://ems.press/content/serial-article-files/33611}{Fillman and Luki\'c, \S2}.
+
+The checker halves each constant layer until $|Q|d^2\le1$, where $Q=\lambda_i+c(t-l_i)V_i$ and $d$ is the reduced width. It uses the even and odd Taylor series for the exponential of $d\left(\begin{smallmatrix}0&1\\-Q&0\end{smallmatrix}\right)$, with a tail bound of twice the first omitted absolute majorant. Squaring recovers the original width. All rounding is outward. With increasing precision and subdivisions, enclosures converge. If a compact parameter range has no admissible point, continuity gives a strictly positive minimum of $\max_i(|\operatorname{tr}M_i|-2)$ on the feasible compact set. Some finite refinement and precision suffice. A budget-limited inconclusive result gives no exclusion.
+
+A strictly positive trace margin $m$ transfers to a smooth mollification. If $A_Q$ is the first-order ODE matrix and $\|A_Q\|,\|A_{\widetilde Q}\|\le C$ in a compatible norm, Duhamel's identity gives
+\[
+ |\operatorname{tr}(M_Q-M_{\widetilde Q})|
+ \le 2e^{CT}\|Q-\widetilde Q\|_{L^1(0,T)} .
+\]
+A positive unit-mass mollifier of radius $h$ changes a periodic scalar profile by at most $h\,\mathrm{TV}(V_i)$ in $L^1$. This proves existence of a specified smooth tensor whenever the exclusion program passes with a sufficient radius.
+
+\textbf{A long-period candidate with two verified axial stop bands.} Take $E_0=1$, $d=2221441/10^6$, $r=201/200$, $v=(r^2-1)/2$. Make $V_1$ from forty successive pairs of layers of widths $(d,d/r)$ and heights $(0,v)$, increasing just the first nonzero layer by $10^{-6}$. Put $V_3=-V_1$; $V_2$ takes values $\pm10^{-3}$ on the half periods. The common primitive period is $T=890797841/5025000\simeq177.27$ and all heights are below $0.005014$ in magnitude. At $t=0$ the two active axial equations have the same form. For all $|E-1|\le10^{-6}$ the transfer-matrix checker gives
+\[
+\begin{array}{c|c|c}
+ \lambda/E & \text{trace enclosure or lower bound} & \text{axial behavior}\\ \hline
+ 1/2 & >2.0397 & \text{excluded}\\
+ 47/100 & [-1.581,-1.575] & \text{propagating}\\
+ 53/100 & [-1.707,-1.702] & \text{propagating}
+\end{array}
+\]
+The enclosures include the change under smooth positive-kernel mollification with radius $2^{-600}$, by the preceding Duhamel bound. Thus the equal allocation is blocked on both axes throughout the window. The allocation $(0.47E,0,0.53E)$ supplies a physical wave throughout exactly the same window. Even simultaneous axial stop bands above the period threshold leave this mode available.
+
+\newpage
+\section{A certificate directly on the scalar magnetic operator}
+Use the $2\pi$ cell, $a=\varepsilon^{-1}$ and $k\in[-1/2,1/2]^3$. First assume $a$ is a real trigonometric polynomial with Gaussian-rational Fourier coefficients and a known bound $\|a-1\|_\infty\le d<1$. At one rational $k$, put $q=n+k$ for $n\in\ZZ^3$, $C_q=i\,q\times$, $P_q=I-qq^T/|q|^2$ if $q\ne0$, and $P_0=I$. These are the curl and solenoidal projection on each Fourier mode.
+
+Set $S_q=P_q/(1+|q|^2)^{1/2}$ and $T=S C(a-1) C S$ with $C$ and $S$ Fourier multipliers. Then $\|T\|\le d$. On the solenoidal space the form of $M_a+1$, where $M_a=\curl_k a\curl_k$, factors as $S^{-1}(I+T)S^{-1}$. The compact resolvent extended by zero on longitudinal fields is therefore $K=S(I+T)^{-1}S$. This definition keeps all three constant modes at $k=0$.
+
+Let $\Pi_M$ select $\|n\|_\infty\le M$, $B$ bound the Fourier support radius of $a-1$, and $J\ge0$. Define the finite Hermitian matrix
+\[
+ K_{M,J}=\Pi_M S\sum_{j=0}^J(-T)^j S\Pi_M .
+\]
+Every entry is Gaussian rational. In fact with $R=S^2$ each unsigned term is $R[C(a-1)C R]^j$; only modes with $\|n\|_\infty\le M+JB$ are needed for this product. Let $m=M-JB\ge0$. With $s_n=[1+(n+1/2)^2]^{-1/2}$ we have
+\[
+ \|K-K_{M,J}\|\le \frac{d^{J+1}+2s_M s_m}{1-d}. \tag{2}
+\]
+The series tail gives the first term. The degree-$J$ sum propagates frequencies by at most $JB$ indices. Every output beyond the $M$-cube therefore comes from beyond the $m$-cube. The two outer $S$ factors on that block have norms at most $s_M,s_m$ and the sum of the interior operator norms is at most $(1-d)^{-1}$. Truncating on both sides costs at most twice the resulting bound.
+
+\textbf{Turning a finite calculation into an all-wavevector test.} Cover the Brillouin zone by a rational mesh of Euclidean covering radius at most $h$. The ambient signed first-order Maxwell fibers differ in energy norm by at most $\sqrt{\|a\|_\infty}\,|k-k'|$, because the curl wavevector shift is a cross product. Before testing each mesh point enlarge the target positive frequency interval $[u,v]$ to $[u-Ph,v+Ph]$, with rational $P\ge\sqrt{1+d}$ and $u>Ph$. Map these endpoints through $g(\omega)=(1+\omega^2)^{-1}$ in reverse order and enlarge this interval again on both sides by a rational upper bound on (2). Its lower endpoint must be positive. If exact inertia of the finite matrix excludes that whole closed interval at every mesh point, $[u,v]$ is a complete gap interval. The finite test checks endpoint nonsingularity and equal negative inertias after shifting by each endpoint. Zero in the infinite longitudinal complement is outside the tested interval.
+
+Compactness gives a positive spectral margin for any compact subinterval of a true gap. Successive refinement of the mesh, $J$ and $M$ therefore certifies every such interval eventually. This completeness argument uses first-order continuity in $k$ and remains valid at $k=0$, where the solenoidal projection changes rank. The alternative finite test on the next page uses the same wavevector padding.
+
+\newpage
+\section{Exact eigenvalue counts without a Fourier-tail assumption}
+A second finite test uses the Schur complement of the high Fourier modes. It often needs a smaller low-mode matrix to resolve an interval. Write the scalar magnetic form on the solenoidal space at fixed $k$ as the blocks
+\[
+ M_a=\begin{pmatrix}A&B^*\\ B&D\end{pmatrix}
+\]
+with $A$ on $\|n\|_\infty\le M$. Here $B$ denotes the low-to-high block, independently of the Fourier radius in the previous section. For $a\ge a_{\min}>0$ and $z<a_{\min}(M+1/2)^2$, the high block satisfies $D-z\ge D_0-z>0$, where $D_0$ multiplies a high transverse mode by $a_{\min}|q|^2$. Completing the square in the form shows that the negative and zero counts of $M_a-z$ agree with those of $A-z-B^*(D-z)^{-1}B$. The inverse bound gives finite low-space comparators
+\[
+ L_z=A-z-B^*(D_0-z)^{-1}B
+ \ \le\ A-z-B^*(D-z)^{-1}B\ \le\ U_z=A-z.
+\]
+Only finitely many high indices couple to low indices for a trigonometric polynomial. In a nonorthonormal rational transverse basis, subtract $z$ times the Gram matrix on the low space. Cross terms with the high space can be evaluated in Cartesian coordinates since $B$ already takes transverse values.
+
+Let $z_-<z_+$ denote the squares of two positive endpoints. A sufficient test for the entire closed energy interval is
+\[
+             n_{\le0}(L_{z_+})=n_{<0}(U_{z_-}).
+\]
+Indeed the two sides respectively bound the exact count through $z_+$ from above and the count strictly below $z_-$ from below. Equality proves the interval is empty, including its endpoints. In grid mode both frequencies are padded before squaring. A high-block or count failure produces an inconclusive result. For a requested fiber the implementation uses the slightly sharper radius $M+1-\|k\|_\infty$.
+
+\textbf{Implementation and control.} For the reciprocal permittivity
+\[
+ a=1+\tfrac1{10}\cos x_1+\tfrac1{15}\cos x_2+\tfrac1{20}\cos x_3,
+ \quad k=(1/4,0,0),\quad M=1,
+\]
+\texttt{scalar\_certificate.py} returns $2$ for each count on $[1/2,3/5]$ in frequency. The interval is empty at this $k$. At $k'=(1/3,1/3,1/3)$ the same material has a mode inside it. Indeed its lowest squared frequency satisfies
+\[
+      47/180\le\omega_1(k')^2\le 1/3,
+\]
+using $a\ge47/60$, $\min_{n\in\ZZ^3}|n+k'|^2=1/3$, and the constant transverse trial field with $\langle a\rangle=1$. Both bounds lie strictly inside $[1/4,9/25]$. The code also tests free modes on both closed endpoints and a whole-zone free-medium request. Positive whole-zone output requires every padded mesh node to pass.
+
+\textbf{Reproduction.} Both tools use the Python 3 standard library. Each demo prints its inputs and computed bounds. The scalar code accepts rational sine and cosine polynomials. Its optional material grid certifies upper and lower bounds at rational points of the unit circle using a derivative estimate. It uses rational arithmetic and inertia of the Schur comparators. It includes a high-mode bound for each requested fiber. The interval transfer-matrix code tests the separated tensor before scalar realization.
+\begin{verbatim}
+python3 seed_certificate.py --demo
+python3 scalar_certificate.py demo
+\end{verbatim}
+
+\newpage
+\section{Density with fixed face values and a computable dielectric}
+Assume (H). Let $F$ be the union of the three coordinate faces in the periodic torus. In this section $X$ consists of positive continuous scalar reciprocal permittivities $a$ satisfying $a|_F=1$, with the uniform metric. It is an open subset of a closed affine subspace of $C(\TT^3)$, hence a Baire space. Inversion $a\mapsto\varepsilon=1/a$ is a homeomorphism onto the corresponding dielectric space. A change from the unit cell to the $2\pi$ cell rescales all frequencies by one fixed factor.
+
+For $R>0$ let $\mathcal U_R\subseteq X$ consist of coefficients with a compact gap interval of positive length above $R$. It is open: for a fixed compact exclusion, uniform coefficient changes with common positive bounds preserve some slightly smaller interior interval by magnetic min--max. It is also dense. Given $a\in X$ and any uniform tolerance, its continuity and the trace condition allow it to be flattened to one in a sufficiently small face collar and smoothed within that tolerance. For example first cut $a-1$ off on a collar, then convolve at a smaller radius. Shrink the tolerance to keep the coefficient positive. Invert the flattened coefficient and use the companion insertion argument in its collar with a sufficiently weak scalar seed. A large integer dilation puts the new gap above $R$. Smoothing the inserted difference and resetting it to zero near the faces retains a compact gap and the trace condition. The resulting reciprocal coefficient approximates $a$ to the prescribed tolerance. Therefore
+\[
+                 \bigcap_{n\ge1}\mathcal U_n
+\]
+is a dense $G_\delta$ in $X$. There are infinitely many distinct gap components since the positive spectrum is unbounded. This is relative density in the uniform topology on $X$; unrestricted boundary traces are outside the density claim.
+
+\textbf{An effective nested-ball construction.} Work in a small ball about $1$ in $X$ on which $\|a-1\|_\infty<d<1$ with $d$ rational. A dense enumerable class is $1+\phi p$, with $\phi=\prod_{i=1}^3(1-\cos x_i)$ and $p$ a real trigonometric polynomial with rational sine and cosine coefficients. For any continuous $f=a-1$ vanishing on $F$, $\phi f/(\phi+\theta)\to f$ uniformly as $\theta\downarrow0$ by compactness and continuity near $F$. Approximate $f/(\phi+\theta)$ by such polynomials. Strict sup-norm inequalities between candidates can be certified by refining a rational mesh with a computable bound on the derivatives and interval enclosures of trigonometric values.
+
+Start from a rational-radius ball about $1$, small enough that $\|1/a-1\|_\infty<\eta$ throughout its closure. At stage $j$ search concurrently over rational polynomial centers in the previous open ball, rational frequency intervals $[u,v]$ above $j$ and above the preceding window, and finite parameters of the complete test (2). In a ball with $d<1/2$ one may equivalently enumerate the parameters of the implemented Schur test, by the next section. Density gives such a center with a gap: first use openness and density of $\mathcal U_R$, then approximate inside its open intersection. Thus at least one of the finite tests succeeds. Enumeration proceeds by increasing finite search budgets, so one success will be found even when other candidates have no gap.
+
+Retain rational $u<u'<v'<v$. Choose a rational radius $r_j<2^{-j}$ so the new closed ball lies inside the old open ball, and choose $0<\theta<1$ with $r_j<\theta\inf a_j$, $u\sqrt{1+\theta}<u'$ and $v'<v\sqrt{1-\theta}$. This can be done by rational arithmetic using a certified lower material bound. On this ball the magnetic forms are between $(1-\theta)M_{a_j}$ and $(1+\theta)M_{a_j}$. Hence every coefficient in the ball excludes $[u',v']$ in every fiber. The nested centers give a unique limit with uniform error at most $r_j$ after stage $j$. Inversion on this fixed positive range is computable. The algorithm specifies a counterexample conditional on (H); its all-wavevector search has yet to produce a concrete first seed in this work.
+\newpage
+\section{Two additional checks on the spectral arguments}
+\textbf{Monotonicity through scalar eigenvalue crossings.} In a regular sign chamber let $d=t-l_i$, $K=-\partial_i^2$ with periodic boundary conditions and $A(d)=K-dV_i$. Write $\beta_i(t)$ for a fixed ordered eigenvalue and $\|V_i\|_\infty\le v$. For $d_2>d_1$ of the same sign,
+\[
+ A(d_2)=\frac{d_2}{d_1}A(d_1)+\left(1-\frac{d_2}{d_1}\right)K .
+\]
+Since $K\ge0$, min--max and division by $d_2$ show that $\beta_i(t)/d$ is nonincreasing for either sign. Independently, $|\beta_i(t_2)-\beta_i(t_1)|\le v(t_2-t_1)$. Combining these inequalities, writing $d_r=t_r-l_i$, yields
+\[
+ \frac{\beta_i(t_2)}{d_2}-\frac{\beta_i(t_1)}{d_1}
+ \le -(t_2-t_1)\frac{[\beta_i(t_1)-v|d_1|]_+}{d_1d_2}.
+\]
+In the thinning argument a participating triple satisfies $\sum_i\beta_i(t_*)\ge1-3w$ at one parameter, where $w$ bounds participating band widths. The chamber has length at most one, so $\sum_i\beta_i(t)\ge1-3w-3v$ throughout. For $v\le1/100$, sufficiently small $w$, and $|t-l_i|\le2$, the sum of the three positive parts is at least $1-3w-9v\ge1/2$. Thus $G(t)=\sum_i\beta_i(t)/(t-l_i)$ satisfies
+\[
+         G(t_2)-G(t_1)\le -(t_2-t_1)/8 .
+\]
+This recovers the strict uniform slope used to control a continuum of separation parameters, without differentiating an eigenfunction at a crossing.
+
+\textbf{Why the scalar Schur check eventually succeeds near one.} Suppose $\|a-1\|_\infty\le d<1/2$ and use a certified lower bound $a_{\min}\ge1-d$. At a fixed fiber and energy $z>0$ write $r=M+1/2$. The high-block correction is bounded by
+\[
+ \langle B^*(D_0-z)^{-1}B h,h\rangle
+ \le\frac{d^2}{a_{\min}-z/r^2}\|\curl_k h\|_2^2.
+\]
+Indeed the constant part of $a$ has zero cross-block entry. On the high space $(D_0-z)^{-1/2}\curl_k$ has norm at most $(a_{\min}-z/r^2)^{-1/2}$. The coefficient of $\|\curl_k h\|^2$ in the resulting lower bound on $L_z+z$ is uniformly positive for large $M$, since $1-d-d^2/(1-d)>0$.
+
+If $z$ is outside the fiber spectrum, $L_z$ eventually has at most the true number of eigenvalues through $z$ as its nonpositive count. Otherwise take that count plus one orthonormal eigenvectors of the finite comparators along unbounded cutoffs. Their eigenvalues lie in $[-z,0]$. The preceding form bound and the curl--div identity supply uniform $H^1$ bounds. Compactness gives orthonormal strong $L^2$ limits. Against any fixed transverse Fourier polynomial the correction eventually vanishes, since $a$ has finite Fourier support. The limits are therefore fiber modes at energies at most $z$, contradicting their number. Ordinary variational approximation gives the correct strict-below count for $U_z$ eventually. At the two endpoints of a true compact gap interval the counts consequently agree for large enough cutoffs. A sufficiently fine wavevector cover then gives a complete finite certificate by this route as well.
+
+\newpage
+\section{Long windows with exponentially little spectrum}
+Assume (H), use the unit torus, and fix any $\eta>0$. One choice of continuous scalar $\varepsilon$ with $\|\varepsilon-1\|_\infty<\eta$ admits disjoint high-frequency windows $W_j=[A_j,B_j]$ for $j\ge2$ with
+\[
+ |W_j|\ge A_j^{1-1/j},\qquad |S_\varepsilon\cap W_j|\le e^{-A_j^{1-1/j}}.
+\]
+Here $|\cdot|$ denotes Lebesgue measure in frequency. At least $c|W_j|$ distinct complete gaps lie wholly in each window and each has width at least $A_j^{-2-1/j}$, with $c>0$ independent of $j$.
+
+\textbf{Confinement at one scale.} Write $\Sigma_w$ for the $w$-collar of the three coordinate faces. Fix a smooth background equal to one on $\Sigma_r$, a smooth seed $s$, and $[a,b]$ of distance $\gamma>0$ from its signed spectrum, $0<a<b$. Fix $w<\min(r/2,1/8)$; insert $s(Nx)$ on $\Sigma_w$. By scaling and folding the pure seed's resolvent on $W=[Na,Nb]$ is bounded by $(N\gamma)^{-1}$ in every fiber. If $U$ is a composite eigenfield here, normalize its cell energy norm to one. For $w/2\le u<v\le w$ the seed resolvent applied to a cutoff equal to one on $\Sigma_u$ and zero outside $\Sigma_v$ gives
+\[
+ \|U\|_{\Sigma_u}\le\frac{C}{N\gamma(v-u)}\|U\|_{\Sigma_v}.
+\]
+This follows from the first-order curl commutator; $C$ depends only on material bounds. Divide $[w/2,w]$ into $p=\lfloor N\gamma w/(4C)\rfloor$ equal pieces. Each factor is at most $1/2$. Cutting $U$ off on $\Sigma_{w/4}$ to make it periodic costs residual $O(w^{-1}2^{-p})$, and the resulting norm is at least $1-2^{-p}$. Thus every composite frequency in $W$ lies within $\rho=D e^{-dN}$ of a periodic-fiber frequency, where $d,D>0$ are fixed at this stage. There are $m_N\le C_bN^3$ such centers in $[Na-1,Nb+1]$, by the magnetic min--max bound against the periodic solenoidal Laplacian.
+
+\textbf{Preserving a whole window.} Delete the open $2\rho$-neighborhoods of the centers from $W$ and call the compact remainder $K$. Its complement has measure at most $4m_N\rho$. Compact exclusion survives sufficiently small $L^1$ changes under common material bounds by the magnetic compactness argument of the companion draft. Mollify and reset the face collar using this tolerance. Preserve $K$ in the final uniform limit by choosing all later seed contrasts within its sup-norm tolerance, with summable budgets as in the base construction.
+
+Of the at most $m_N+1$ components of $K$, those of length at least $\ell=|W|/[4(m_N+1)]$ have total length at least $|W|/2$ for large $N$. All changes can be confined to $\Sigma_{1/4}$, so the final dielectric equals one on a fixed interior ball. Multiply a vacuum plane-wave Maxwell pair of any frequency $\omega$ by a fixed nonzero smooth cutoff supported in that ball. Its residual in the periodic signed fiber divided by its norm is bounded by $C_0$ independently of $\omega$. Every sufficiently high final gap therefore has width at most $2C_0$. The large components of $K$ occupy at least $|W|/(4C_0)$ distinct final gaps, of which at most two meet the window boundary.
+
+At each stage choose $N$ after $a,b,d,D$ are fixed. Then $|W|=(b-a)N$, $4m_N\rho\le4C_bN^3 D e^{-dN}$, and $\ell\ge c_{a,b}N^{-2}$. For large enough $N$ these give all claimed bounds with $A_j=Na$ and $c=1/(8C_0)$, and the windows are disjoint.
+
+\newpage
+\section{A continuous dielectric smooth away from the cell faces}
+Under (H), a different choice of insertions gives one $\varepsilon$ with arbitrarily small contrast, equal to one on the union $F$ of the coordinate faces, smooth off $F$, and satisfying
+\[
+ \|\varepsilon(\cdot+h)-\varepsilon\|_1
+ \le C r\log(e/r)\log\log(e^e/r),\qquad 0<r=|h|\le1/2 .
+\]
+The same dielectric has disjoint escaping windows $W_j=[A_j,B_j]$ with $|W_j|\ge A_j^{1-1/j}$ and $|S_\varepsilon\cap W_j|\le A_j^{-j}$.
+
+At stage $j$ choose the seed and its gap interval $[a,b]$ first. This time set $w=K_j\log N/N$. The cutoff estimate above puts each composite frequency in $W=[Na,Nb]$ within $\rho_N=C_s w^{-1}e^{-c_s Nw}$ of a periodic-fiber frequency. The constants $c_s,C_s>0$ are independent of $w,N$ when $Nw$ is large. Fix $K_j$ with $c_s K_j>j+7$, then take $N$ sufficiently large. The total length of the enlarged neighborhoods around $O_b(N^3)$ centers is at most $(Na)^{-j}$. Protect their compact complement through all later stages as above. Increasing $N$ also gives the claimed length and escape of the windows.
+
+Before smoothing, the material increment is $g=(s(N\cdot)-1)\mathbf1_{\Sigma_w}$ within the old flat collar. Its $L^1$ norm is at most $C_s w$ and its total variation is at most $C_s(1+Nw)$: the collar has volume $O(w)$ and boundary area $O(1)$. Convolution with a positive unit-mass kernel increases neither bound. For smoothing radius $u<w/4$, restore the inner flat collar with a smooth factor vanishing on $\Sigma_u$ and equal to one off $\Sigma_{2u}$. Its gradient is at most $C/u$ on a set of volume $O(u)$, so this operation adds at most $C\|g\|_\infty$ to the variation. The resulting smooth increment $f_j$ is supported on $\Sigma_{2w}$ and satisfies
+\[
+ \|f_j\|_1\le D_j\log(N)/N,\qquad
+ \operatorname{TV}(f_j)\le D_j\log N,
+\]
+with $D_j$ fixed before selecting $N$ and independent of the smoothing radius.
+
+Let $\Phi(x)=\log(ex)\log\log(e^e x)$. Choose $N=N_j$ so large that $2w<2^{-j}$ lies within the preceding flat collar and
+\[
+ \sum_{i<j}\operatorname{TV}(f_i)+D_j\log N_j\le\Phi(N_j),\qquad
+ \frac{\Phi(N_j)}{N_j}\le\frac{\Phi(N_{j-1})}{2N_{j-1}}
+\]
+with the second inequality starting at the second insertion. This is possible since $\Phi(x)/\log x\to\infty$ and $\Phi(x)/x\to0$. Summable sup-norm budgets give the positive continuous limit $\varepsilon=1+\sum_j f_j$. Every increment vanishes on $F$, and the series is locally finite off $F$.
+
+At $1/N_{j+1}\le r\le1/N_j$, translation of the first $j$ increments costs at most $r\Phi(N_j)$ in $L^1$ by their total variation. The finer tail costs at most $2\sum_{i>j}\|f_i\|_1\le4\Phi(N_{j+1})/N_{j+1}$. Since $\Phi$ increases and $\Phi(x)/x$ eventually decreases, the sum is at most $5r\Phi(1/r)$. Enlarge the constant for the remaining $r$. Boundedness gives
+$\|\varepsilon(\cdot+h)-\varepsilon\|_p^p\le(2\|\varepsilon\|_\infty)^{p-1}\|\varepsilon(\cdot+h)-\varepsilon\|_1$.
+The fractional Sobolev integral is consequently bounded near zero by a multiple of $\int_0^{1/2}r^{-sp}\Phi(1/r)\,dr$. Thus the single dielectric belongs to $W^{s,p}(\TT^3)$ for every $0<s<1$, $1\le p<\infty$ with $sp<1$.
+\end{document}

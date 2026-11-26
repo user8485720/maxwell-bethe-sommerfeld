@@ -1,0 +1,23 @@
+\heading{One continuous medium and infinitely many gaps}
+Rescale a smooth scalar seed $s$ to the unit torus. Fix $0<a<b$ strictly inside its positive frequency gap and let $\gamma>0$ be the distance of $[a,b]$ to its full signed spectrum, including zero. Write $\Sigma_r$ for the open $r$-neighborhood of the coordinate cell faces. For an integer $N$ replace a unit-periodic background by $s(Nx)$ on $\Sigma_w$, $w=N^{-1/2}$, to obtain $c_N$. Fix common material bounds $0<m\le c_N,s\le M$.
+
+\textbf{An insertion above any prescribed frequency.}
+The pure seed $s(Nx)$ has spectral distance at least $N\gamma$ from $[Na,Nb]$ in every unit-cell fiber by dilation and period folding. Let $U=(F,H)$ be a unit-energy-norm mode of $c_N$ at $\omega\in[Na,Nb]$ in any Bloch fiber. For a Lipschitz cutoff $\chi$ supported in $\Sigma_w$, the two media agree on its support. The pure seed resolvent and the curl product rule give
+\[
+ \|\chi U\|_{s(N\cdot)}\le (N\gamma)^{-1}\|[\mathcal D_{s(N\cdot)},\chi]U\|_{s(N\cdot)}
+ \le \frac{C}{N\gamma}\big\|\,|\nabla\chi|\,U\big\|_{c_N}.
+\]
+This estimate uses the full first-order domain, which contains the cutoff field even when its divergence is nonzero. Divide the widths between $w/2$ and $w$ into eight equal steps. At each step use a cutoff equal to one on the inner strip, zero off the outer strip, of gradient at most $C/w$. Iterating gives $\|\mathbf1_{\Sigma_{w/2}}U\|_{c_N}\le(C/(N\gamma w))^8=O_s(N^{-4})$.
+
+Multiply $U$ by a cutoff zero on $\Sigma_{w/4}$ and one off $\Sigma_{w/2}$, of gradient at most $C/w$. The resulting field vanishes near every face and extends periodically. Its norm is $1-o(1)$ and its residual at $\omega$ in the periodic fiber of $c_N$ is $O_s(N^{-7/2})$. Consequently every composite frequency in the window is within $O_s(N^{-7/2})$ of the periodic-fiber spectrum. There are $O(N^3)$ positive periodic-fiber frequencies in $[Na-1,Nb+1]$: on periodic solenoidal fields the magnetic form dominates $M^{-1}\|\nabla H\|_2^2$, and min--max gives the Fourier lattice count. In the window of length $(b-a)N$ an interval of length at least $c_s N^{-2}$ avoids those frequencies. Its middle half is at distance at least $c_sN^{-2}/4$ from them and from the window endpoints. For large $N$ this exceeds the residual bound, so the middle half is a complete gap interval.
+
+\textbf{Continuity and retention of the gaps.}
+Start with $b_0=1$. Inductively let the smooth $b_{j-1}$ equal one on $\Sigma_r$ for some $r>0$. For each earlier stage choose a sup-norm tolerance $\tau_i>0$ around $b_i$ that preserves its closed excluded interval $J_i$, as guaranteed by finite-window stability. Set
+\[
+ t_j=2^{-j-1}\min(1,\alpha,\tau_1,\ldots,\tau_{j-1}).
+\]
+Choose a unit-period seed with $\|s-1\|_\infty<t_j$, then choose $N$ so large that $w<r/2$ and the new window lies above $j$ and all earlier windows. Insert the seed as above and retain a closed subinterval $J_j$ of positive length inside the complete gap just obtained. The difference $c_N-b_{j-1}$ is supported on $\overline{\Sigma_w}$ and has sup norm less than $t_j$.
+
+Mollify this difference at radius $h$ on the torus with a positive unit-mass kernel. Multiply it by a smooth factor in $[0,1]$ that vanishes on $\Sigma_h$ and equals one off $\Sigma_{2h}$, then add back $b_{j-1}$. These smooth coefficients converge to $c_N$ in $L^1$ as $h\downarrow0$. Choose $h$ small enough to preserve $J_j$ and keep the change inside $\Sigma_r$. The resulting $b_j$ again equals one on a face collar, and $\|b_j-b_{j-1}\|_\infty<t_j$. All coefficients obey common positive material bounds by the summable budgets.
+
+The uniform limit $\varepsilon$ is continuous, real, positive, unit-periodic, and satisfies $\|\varepsilon-1\|_\infty<\alpha$. For every $i$, $\|\varepsilon-b_i\|_\infty\le\sum_{j>i}t_j<\tau_i$, so $J_i$ stays excluded. The positive magnetic spectrum is unbounded already in the periodic fiber. Infinitely many distinct components of the frequency resolvent are therefore needed to contain the $J_i$ escaping to infinity. Squaring their positive frequencies proves the theorem. $\square$

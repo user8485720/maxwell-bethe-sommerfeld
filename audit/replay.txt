@@ -1,0 +1,4 @@
+Rechecked 3508 safe Maxwell declarations in a fresh Mathlib environment. Compiler-only unsafe or partial declarations omitted by Lean.Replay: [Maxwell.Fiber.CellSobolev._unsafe_rec]
+real 82.77
+user 43.24
+sys 15.01

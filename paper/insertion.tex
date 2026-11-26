@@ -1,0 +1,278 @@
+\section{Insertion of a high-frequency gap and passage to the limit}
+\label{sec:high-frequency-insertion}
+
+Write \(D_k=C_k\) for the weak Bloch curl on the unit torus. Its Fourier
+symbol is \(i(2\pi n+k)\times\), \(n\in\Z^3\), with
+\(k\in[0,2\pi]^3\). For a scalar material \(c\), use
+\(E_{\rm aux}=c^{-1}D_kH\) to put the two equations in the normalization
+of \eqref{eq:pair}:
+\[
+ D_kH=cE_{\rm aux},\qquad D_k E_{\rm aux}=\omega^2H .
+\]
+Both equations use the full curl graph. In particular a cutoff of a
+solenoidal field need not remain solenoidal. Below, cell field norms
+are \(L^2\) norms for Haar probability measure.
+
+\subsection{Integer compression and collar localization}
+
+Let \(b\) be a smooth positive unit-periodic background equal to one
+on a neighborhood of every integer coordinate plane. Given a
+perturbation tolerance \(t>0\), choose a smooth positive unit-periodic
+seed \(s\) with \(\|s-1\|_\infty<t\) and a closed window
+\([a,B]\), \(0<a<B\), excluded from all its positive Bloch
+frequencies. Choose \(m,M>0\) so that \(m\le b,s\le M\). For
+\(N\in\mathbb N\), put \(w_N=N^{-1/2}\) and, for \(N\) sufficiently
+large, define
+\[
+ \Sigma_w=\{x\in\R^3:\ |x_i-j|<w
+               \text{ for some } i\in\{1,2,3\},\ j\in\Z\},\qquad
+ \]
+\[
+ c_N(x)=
+ \begin{cases}
+ s(Nx),&x\in\Sigma_{w_N},\\
+ b(x),&x\notin\Sigma_{w_N}.
+ \end{cases}
+\]
+We take \(w_N\le 1/2\) small enough that \(b=1\) throughout
+\(\Sigma_{w_N}\). Because \(N\) is integral, \(s(N\cdot)\) and the
+sharp composite \(c_N\) are both unit-periodic. Their cell operators
+act by the indicated scalar multipliers almost everywhere.
+
+Compactness of \([0,2\pi]^3\times[a^2,B^2]\) and exclusion of exact
+seed modes yield a uniform first-order estimate for the uncompressed
+seed. On the compressed unit cell, split the Fourier lattice as
+\(n=Nq+r\), where \(r\in\{0,\ldots,N-1\}^3\). Multiplication by
+\(s(N\cdot)\) preserves each residue block and, after reindexing,
+acts on it by the uncompressed multiplier \(s\). The curl symbol
+on that block is \(N\) times the curl symbol at
+\((k+2\pi r)/N\), which lies in the same representative box. The
+orthogonal splitting and Parseval therefore give, with a constant
+\(C_s\) independent of \(k,N,z\),
+\begin{equation}
+\label{eq:insert-pair-folding}
+ \|U\|+\|V\|\le \frac{C_s}{N}
+  \bigl(\|D_kU-Ns(N\cdot)V\|+\|D_kV-NzU\|\bigr).
+\end{equation}
+The estimate holds for all pairs in the full curl graph. The
+normalization of the electric field in this estimate is
+\(V=E_{\rm aux}/N\).
+
+Suppose \(c_N\) has an exact mode at \(\omega\in[aN,BN]\).
+Coercivity lets us normalize its magnetic field to \(\|H\|=1\).
+Write \(E=E_{\rm aux}/N\) and \(z=(\omega/N)^2\).
+The equations become \(D_kH=Nc_NE\) and \(D_kE=NzH\). The
+curl Green identity gives \(m\|E\|^2\le z\|H\|^2\), so
+\(\|E\|\le B/\sqrt m\).
+
+For clarity, one can use the explicit cutoff family from the proof.
+Let \(p(u)=\sin^2(\pi u)\), let \(\theta\) be a smooth step from
+zero on \((-\infty,0]\) to one on \([1,\infty)\), and put
+\[
+\begin{gathered}
+ d=w^2/32,\qquad w=w_N,\\
+ \chi_j(x)=1-\prod_{i=1}^3
+          \theta\left(\frac{p(x_i)-(j+1)d}{d}\right)
+          \quad(0\le j\le17).
+\end{gathered}
+\]
+These cutoffs are supported in the insertion strip in the sense that
+\(\chi_j=0\) off \(\Sigma_w\). The next cutoff is one wherever
+\(\chi_j\ne0\) or a coordinate derivative of \(\chi_j\) is nonzero.
+On a transition region \(|\sin(\pi x_i)|\le w\), so the derivative
+of \(p\) there is bounded by \(2\pi w\) and each derivative of the
+cutoff is bounded by \(C_0/w\). The weak curl product rule gives a
+commutator \([D_k,\chi_j]U=(\nabla\chi_j)\times U\) with
+\(\|[D_k,\chi_j]U\|\le C_\chi w^{-1}\|\chi_{j+1}U\|\) for a fixed
+\(C_\chi\). The rule is valid on the full graph by approximation
+with finite Fourier sums. Since \(c_N=s(N\cdot)\) on the
+support of \(\chi_j\), the pair \((\chi_j H,\chi_j E)\)
+has only these commutator defects in the seed equations. Thus, for
+\(j=1,\ldots,16\),
+\[
+ \mathcal M_j\le q_N\mathcal M_{j+1},\qquad
+ \mathcal M_j=\|\chi_j H\|+\|\chi_j E\|,\qquad
+ q_N=\frac{C_s C_\chi}{Nw}.
+\]
+Consequently \(\mathcal M_1\le q_N^{16}(1+B/\sqrt m)\).
+The complementary cutoff \(1-\chi_0\) vanishes on an open collar
+of the faces. Its loss of magnetic norm is at most
+\(\mathcal M_1=O(N^{-8})\), and its normalized pair defects are
+bounded by \(C_\chi w^{-1}\mathcal M_1=O(N^{-15/2})\).
+
+To pass to \(k=0\), undo the Bloch gauge on the cutoff field in
+the interior of one cube and extend that field periodically. The
+interior support makes this a valid weak curl graph construction
+without a jump term at the faces. The same unit-modulus phase
+multiplies each localized residual, so its norm is preserved.
+Multiplying the localized electric field back by \(N\) gives a
+periodic pair \(U,V\) in the normalization of \eqref{eq:pair}, with
+\begin{equation}
+\label{eq:insert-physical-defect}
+\begin{gathered}
+ D_0U=c_NV+f,\qquad D_0V=\omega^2U+g,\\
+ \|U\|\ge \tfrac12,\qquad
+ \|f\|+\|g\|\le C_1 N^{-13/2}.
+\end{gathered}
+\end{equation}
+The last estimate includes the
+factor \(N\) on the second defect when restoring the unscaled auxiliary
+electric field.
+
+\subsection{From a periodic quasi-mode to an empty frequency bin}
+
+Let \(T=c_N^{-1}\) denote the reciprocal material multiplier, let
+\(P\) be the orthogonal projection onto the full periodic divergence-free
+space \(S\), and let \(R\) be the compact self-adjoint inverse of
+\(I+D_0 T D_0\) on \(S\), extended by zero on \(S^\perp\).
+In particular \(S\) contains the three constant polarizations. The
+discarded component consists of longitudinal nonzero Fourier modes.
+The weak variational
+estimate applied to \eqref{eq:insert-physical-defect} gives
+\begin{align}
+ \omega^2\|U-PU\| &\le \|g\|,\\
+ \|PU-(1+\omega^2)RPU\| &\le
+           2\|g\|+\frac{\|T\|}{\sqrt{M^{-1}}}\|f\|.
+\end{align}
+Indeed, projecting the second curl equation onto \(S^\perp\)
+gives the first inequality. Substituting \(TD_0U
+=V+Tf\) into the shifted variational equation gives the second
+by coercivity, with \(\|T\|\le m^{-1}\). In particular the
+relative shifted-inverse residual is eventually smaller than
+\(\eta_N=N^{-9/2}\). The compact self-adjoint spectral estimate
+produces an eigenvalue of \(R\) within
+\(\eta_N/(1+\omega^2)\) of \((1+\omega^2)^{-1}\).
+For large \(N\) its inverse minus one is a positive exact
+periodic-cell energy \(\nu^2\) and
+\[
+\begin{aligned}
+ |\nu^2-\omega^2| &\le 2(1+\omega^2)\eta_N,\\
+ |\nu-\omega| &\le \frac{2(1+\omega^2)\eta_N}{\omega}
+                   \le 4B N^{-7/2}.
+\end{aligned}
+\]
+This compares to the \(k=0\) fiber of the \emph{same} sharp
+composite, and is uniform in the original \(k\).
+
+For large \(N\) each such comparison frequency belongs to the
+finite set \(F_N\) of distinct positive \(k=0\) frequencies of
+\(c_N\) through \((B+1)N\). In fact
+\(\# F_N\le K N^3\) for a constant \(K\) independent of \(N\).
+To see the count, select magnetic fields for finitely many
+distinct positive energies \(\lambda\le ((B+1)N)^2\).
+The Green identity and symmetry of the material imply their
+orthogonality. On their span, the exact pair equations and
+coercivity bound the squared curl norm by
+\((M^2/m)((B+1)N)^2\) times the squared magnetic norm.
+Projection onto the Fourier modes \(4\pi^2|n|^2\le
+(M^2(B+1)^2/m+1)N^2\) is injective on that span. Each
+retained index contributes at most three dimensions and the
+indices lie in an integer cube of radius \(O(N)\). The bound
+on every finite subset proves finiteness of \(F_N\) itself.
+
+Divide \([aN,BN]\) into \(\#F_N+1\) equal bins of width
+\[
+ h_N=\frac{(B-a)N}{\#F_N+1}
+       \ \ge\ \frac{B-a}{(K+1)N^2}.
+\]
+Some open bin contains no point of \(F_N\). Its closed middle
+half \([\ell_N,r_N]\) is strictly inside \([aN,BN]\) and remains
+at distance at least \(h_N/4\) from all of \(F_N\), including
+points on the bin boundary. For sufficiently large \(N\),
+\(4BN^{-7/2}<h_N/4\). The proximity estimate excludes every
+Bloch mode on that middle half, uniformly in \(k\). In energy
+coordinates the sharp composite thus has no cell mode in
+\(J_N=[\ell_N^2,r_N^2]\). This is a positive-width closed
+interval, and its left endpoint can exceed any prescribed
+energy threshold.
+
+\subsection{Smooth insertion and simultaneous retention}
+
+Fix the integer \(N\) and its excluded interval \(J_N\) before
+smoothing. Take the explicit smooth periodic blending masks
+\(\rho_j\) from the construction. They take values in \([0,1]\),
+vanish off \(\Sigma_{w_N}\) and on a small open collar of the
+faces, and converge pointwise to the strip indicator away from
+the integer faces. The masks use smooth transitions of
+\(\sin^2(\pi x_i)\) at the inner face and outer strip thresholds.
+Then
+\[
+ b_j^{\rm app}=(1-\rho_j)b+\rho_j s(N\cdot),\qquad
+ m\le b_j^{\rm app}\le M,\qquad
+ \|b_j^{\rm app}-b\|_\infty\le t .
+\]
+The approximants are smooth, unit-periodic and equal to one
+on an open face collar. Dominated convergence gives
+\(b_j^{\rm app}\to c_N\) in \(L^1\) on the torus. The uniform
+positive lower bound also gives \(L^1\) convergence of the
+reciprocal materials. These bounds imply strong convergence
+of the cell multipliers by bounded truncation of any fixed
+\(L^2\) test vector.
+
+Exclusion persists uniformly for sufficiently late approximants
+on the compact momentum box and \(J_N\). If it failed, one
+could select normalized exact pairs along a subsequence, and
+pass to limiting momentum and energy. The momentum perturbation
+of curl is a bounded zeroth-order operator. The energy shift
+also contributes a vanishing bounded residual. Magnetic
+compactness and the coercive two-field estimate then give a
+nonzero limiting exact pair for \(c_N\), contrary to exclusion.
+The uniform first-order pair estimate for each late
+approximant transfers by the Bloch transform to the whole-space
+magnetic resolvent. Compactness turns exclusion of weak cell kernels into this
+estimate for the approximants. Choosing one sufficiently late smooth approximant
+proves finite insertion above any prescribed energy at distance
+at most \(t\) from \(b\).
+
+To iterate, start with \(b_0=1\). Choose each new energy interval
+\(J_n=[L_n,R_n]\) for \(b_{n+1}\) strictly above both \(n\) and
+the preceding right endpoint. On the space of positive
+unit-periodic continuous coefficients in the sup norm, the
+whole-space spectral graph is closed. This follows from
+operator-norm continuity of the shifted magnetic inverse at
+energy \(-1\) and the openness of bounded invertibility.
+Compactness of \(J_n\) gives a radius \(\tau_n>0\) around
+\(b_{n+1}\) on which the entire interval stays excluded. Writing
+\(A_0=\min(1,\alpha)\), choose stage tolerances
+\[
+ A_{n+1}=\min(A_n,\tau_n),\qquad
+ t_n=\frac{A_n}{2^{n+2}}.
+\]
+The increments \(\|b_{n+1}-b_n\|_\infty\le t_n\) sum to at
+most \(A_0/2\), and the tail starting at \(b_{n+1}\) sums to
+at most \(A_{n+1}/2<\tau_n\). The uniform limit \(\eps\) is
+continuous, unit-periodic, uniformly positive, and satisfies
+\(\|\eps-1\|_\infty<\alpha\). Every \(J_n\) lies in its
+whole-space resolvent.
+
+Finally, the whole-space magnetic spectrum is unbounded above.
+For example, the positive inverse at energy \(-1\) cannot be
+invertible as a bounded endomorphism of the solenoidal space,
+since this would bound weak curl there by the closed graph
+theorem. Its injectivity and positivity give positive spectral
+points approaching zero, whose reciprocal shifts are arbitrarily
+large magnetic energies. Thus each connected component of the
+resolvent containing an \(L_n\) is bounded above by a spectral
+point. A finite family of such components cannot contain left
+endpoints escaping to infinity. The single limit coefficient
+therefore has positive-width gaps in infinitely many distinct
+resolvent components. In particular its spectrum contains no
+upper half-line.
+
+\paragraph{Formalization references.}
+{\small\raggedright
+The theorem names below are given relative to the namespace
+\texttt{Maxwell}. Integer folding is
+\texttt{Fiber.\allowbreak uniform\_\allowbreak cellPairBound\_\allowbreak integerRescale}.
+In \texttt{CollarSmoothing}, the physical localization bound is
+\texttt{eventually\_\allowbreak sharpComposite\_\allowbreak periodic\_\allowbreak physical\_\allowbreak quasimode}.
+The exact comparison is
+\texttt{compositeSpectralProximity}.
+The frequency count and bin argument use
+\texttt{Fiber.\allowbreak finite\_\allowbreak positiveCellFrequencies\_\allowbreak le\_\allowbreak lowModes}
+and \texttt{insertion\_\allowbreak from\_\allowbreak count}.
+In \texttt{CollarSmoothing}, smooth retention is
+\texttt{eventually\_\allowbreak smoothComposite\_\allowbreak integerRescale\_\allowbreak retains}.
+The finite and infinite stages are assembled by
+\texttt{finiteGapInsertion\_\allowbreak of\_\allowbreak compositeSpectralProximity}
+and \texttt{continuousDielectricCounterexample}.\par}

@@ -1,0 +1,4 @@
+Audited 3509 declarations across 132 Maxwell modules. Axioms: [propext, Quot.sound, Classical.choice]
+real 11.30
+user 6.97
+sys 2.86

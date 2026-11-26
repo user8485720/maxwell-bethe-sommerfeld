@@ -1,0 +1,437 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=0.9in,top=0.82in,bottom=0.88in,footskip=0.42in]{geometry}
+\usepackage{xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\hypersetup{pdftitle={Continuous dielectrics and high-frequency Maxwell gaps},
+ pdfsubject={A planar counterexample and a conditional three-dimensional result}}
+\definecolor{ink}{HTML}{183E48}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\small\color{ink}Continuous dielectrics and Maxwell gaps}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.8pt minus 0.6pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\agq}{\href{https://arxiv.org/html/2611.20188v1}{Ammari, Gao and Qiu (2026)}}
+\newcommand{\dfg}{\href{https://arxiv.org/abs/1809.02720}{Damanik, Fillman and Gorodetski, Theorem 1.1}}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\begin{document}
+{\small\color{ink} MATHEMATICAL RESEARCH NOTE \hfill 26 November 2026}
+
+\vspace{5pt}
+{\LARGE\bfseries Continuous dielectrics and\\[3pt] high-frequency Maxwell gaps\par}
+\vspace{3pt}
+{\large A planar counterexample and a conditional result in three dimensions\par}
+
+\heading{The question and the two results}
+Set the vacuum wave speed and magnetic permeability to one. For a real positive
+periodic scalar permittivity \(\varepsilon\), the magnetic-field operator in
+three dimensions is
+\[
+ \cM_\varepsilon H=\curl(\varepsilon^{-1}\curl H),\qquad \Div H=0.
+\]
+Its spectral parameter is \(\lambda=\omega^2\). A complete frequency gap is an
+open interval of positive \(\omega\) excluded for every Bloch vector and every
+physical polarization of the operator in question. The conjecture asks whether
+\([\Lambda,\infty)\subset\sigma(\cM_\varepsilon)\) for some finite \(\Lambda\)
+whenever \(\varepsilon\in C(\TT^3)\) is positive. The companion planar conjecture
+concerns \(-\Div(A\nabla)\) for continuous real positive-definite matrices on
+\(\TT^2\). The recent preprint gives a thin-layer construction with bounded
+planar coefficients and formulates both continuity questions. \agq, \S1.3.
+An earlier positive result treats \(C^2\) additively separable planar
+permittivities in the electric polarization \(-\Delta u=\lambda\varepsilon u\).
+\href{https://arxiv.org/pdf/0910.2742}{Vorobets, Theorem 2.1}.
+
+\textbf{Three-dimensional reduction.}
+Suppose that for every \(\delta>0\) some real scalar \(\ZZ^3\)-periodic
+\(s\) with \(\|s-1\|_\infty<\delta\) and positive lower bound has one
+complete Maxwell gap. Then for every \(\eta>0\) there is a single positive
+\(\varepsilon\in C(\TT^3)\), with \(\|\varepsilon-1\|_\infty<\eta\), whose
+full Maxwell spectrum has infinitely many gaps tending to infinity.
+Measurable seeds suffice. Consequently, the conjecture would imply a universal
+positive contrast threshold below which every such periodic medium is gapless
+at every positive frequency. Existence of the stipulated 3D seeds remains open
+in this argument.
+
+\textbf{Planar result.}
+For every \(\eta>0\) the construction gives a positive scalar
+\(\varepsilon\in C(\TT^2)\) with \(\|\varepsilon-1\|_\infty<\eta\) such that
+\[
+             -\Div(\varepsilon^{-1}\nabla)
+             \quad\text{has gaps at unbounded energies.}
+\]
+This gives a counterexample to the planar conjecture with \(A=\varepsilon^{-1}I_2\).
+It describes in-plane propagation in the polarization \(H=(0,0,u)\), commonly
+called planar TE. The planar seed proof starts on page~\pageref{sec:planeseed}.
+The unrestricted 3D spectrum of its axial extension is computed on
+page~\pageref{sec:axial}.
+
+\textbf{Unconditional 3D bounds.} Page~\pageref{sec:bounds} gives a gap-width
+bound in terms of the modulus of continuity of \(\varepsilon\). It also shows
+that, after fixing the unit period, any complete gaps of weak-contrast seeds
+must escape every bounded frequency window as the contrast tends to zero.
+The arguments in this note are a research draft.
+
+\newpage
+\heading{Transferring a gap to a higher frequency}
+Write \(d=3\) for full Maxwell and \(d=2\) for planar TE. Work in a unit cell
+with Bloch vector \(k\in[-\pi,\pi]^d\). Use the first-order operator on pairs
+of quasiperiodic fields,
+\[
+ \cD_b(E,H)=(i b^{-1}\curl H,\,-i\curl E),\qquad
+ \|(E,H)\|_b^2=\int_{\rm cell}(b|E|^2+|H|^2).
+\]
+Here \(b\) is the scalar permittivity. In the plane take \(E\) in the plane,
+\(H=u e_3\), and \(\partial_3=0\). All coefficients below lie in a fixed
+interval \([m,M]\subset(0,\infty)\). The domain imposes square-integrable
+curls and the Bloch boundary conditions. The operator is self-adjoint in this
+weighted space by the adjoint-pair block form of curl. It includes the
+zero-frequency kernel. At every nonzero eigenfrequency Maxwell's equations
+enforce both divergence constraints, and its positive eigenfrequencies are
+the square roots of the physical magnetic eigenvalues.
+
+Let \(s\) be any one periodic seed with a complete frequency gap. Fix
+\([a,b_*]\) strictly inside that gap, \(0<a<b_*\), with a positive margin
+\(\gamma\) from the full signed spectrum, including zero. Let \(\Sigma_r\)
+be the \(r\)-neighborhood, on the unit torus, of the union of its coordinate
+cell faces. In \(\Sigma_w\) insert \(s(Nx)\) into an arbitrary background,
+where \(N\) is an integer and \(w=N^{-1/2}\). Call the composite \(c_N\).
+For the pure rescaled seed, dilation and Bloch folding give distance at least
+\(N\gamma\) from \([Na,Nb_*]\) in every fiber.
+
+Suppose \(U\) is a normalized \(k\)-quasiperiodic eigenfield of the composite at
+\(\omega\in[Na,Nb_*]\). For each Lipschitz cutoff \(\chi\) supported inside
+\(\Sigma_w\), the seed resolvent and the curl product rule give
+\[
+ \|\chi U\|_{s(N\cdot)}
+ \le \frac{1}{N\gamma}\|[\cD_{s(N\cdot)},\chi]U\|_{s(N\cdot)}
+ \le \frac{C}{N\gamma}\big\|\,|\nabla\chi|\,U\big\|_{c_N}.
+\]
+Indeed the two coefficients coincide on the support. Cutoffs operate in the
+full first-order domain, even when they create a longitudinal component.
+Use eight nested cutoffs between \(\Sigma_{w/2}\) and \(\Sigma_w\), each equal
+to one on the preceding strip and with gradient at most \(C/w\). Iteration gives
+\[
+ \|\mathbf 1_{\Sigma_{w/2}}U\|_{c_N}
+       \le (C/(N\gamma w))^8=O_s(N^{-4}).
+\]
+Now multiply \(U\) by a cutoff zero on \(\Sigma_{w/4}\) and one off
+\(\Sigma_{w/2}\). The resulting field \(v\) vanishes near the cell boundary
+and is in the \emph{periodic} fiber domain. Its norm tends to one and
+\[
+ \|(\cD_{c_N}(0)-\omega)v\|_{c_N}=O_s(N^{-7/2}).
+\]
+Thus every such frequency lies within \(O_s(N^{-7/2})\) of the periodic-fiber
+spectrum. Constants may depend on the fixed seed.
+
+The periodic fiber has \(O(N^d)\) positive frequencies below \(Nb_*\).
+Indeed the magnetic form dominates \(M^{-1}\|\curl H\|_2^2\), which equals
+\(M^{-1}\|\nabla H\|_2^2\) on the periodic solenoidal space. In planar TE
+the comparison is with the scalar Laplacian. Fourier counting and min--max
+give the bound. An interval of length at least \(c_sN^{1-d}\) inside
+\([Na,Nb_*]\) therefore misses the periodic-fiber spectrum. Its middle half
+misses every fiber for large \(N\), since \(N^{-7/2}=o(N^{1-d})\).
+This proves the insertion for both models. The use of a rapidly rescaled seed
+around cell boundaries follows \agq, \S3.
+
+\newpage
+\heading{Keeping continuity and all earlier gaps}
+\textbf{Stability on a finite frequency interval.}
+If \(b_\ell\to b\) in \(L^1(\TT^d)\) under the common material bounds, each
+compact interval \(J\) inside a positive frequency gap of \(b\) stays free of
+spectrum for all sufficiently large \(\ell\). To see this, assume that
+\(\omega_\ell\in J\) is a fiber frequency at \(k_\ell\), pass to a subsequence
+\((k_\ell,\omega_\ell)\to(k,\omega)\), and use normalized magnetic fields
+\(h_\ell\) in periodic gauge. With \(\nabla_k=\nabla+ik\) and the corresponding
+\(\curl_k,\Div_k\), their equations imply
+\[
+ \Div_{k_\ell}h_\ell=0,\qquad
+ \|\nabla_{k_\ell}h_\ell\|_2^2=\|\curl_{k_\ell}h_\ell\|_2^2
+     \le M\omega_\ell^2 .
+\]
+The equality follows mode by mode from the Fourier curl--div identity.
+Hence a subsequence converges strongly in \(L^2\) to a unit field and weakly
+in \(H^1\). For each smooth periodic test field \(\phi\),
+\(b_\ell^{-1}\curl_{k_\ell}\phi\to b^{-1}\curl_k\phi\) strongly in \(L^2\)
+by the material bounds and \(L^1\) convergence. Testing the magnetic equation
+and taking limits produces a forbidden \(k\)-fiber mode at \(\omega\).
+The scalar TE proof uses \(\nabla_k\) in its variational equation. The same
+compactness argument closes the union of fiber spectra on positive compact
+intervals. This justifies using fiber eigenfields in the argument. Compare
+\agq, Lemma 4.1, for divergence-form operators.
+
+\textbf{Induction with a collar where the coefficient equals one.}
+Start with \(b_0=1\). Suppose \(b_{j-1}\) is smooth and equals one on
+\(\Sigma_r\) for some \(r>0\). For each earlier compact excluded interval
+\(J_i\) choose a tolerance \(\tau_i>0\) so that a sup-norm change smaller
+than \(\tau_i\) from its coefficient \(b_i\) preserves \(J_i\). This follows
+from the stability just proved on the unit-volume cell. Choose a new seed with
+\[
+ \|s_j-1\|_\infty< t_j,\qquad
+ t_j=2^{-j-1}\min(1,\eta,\tau_1,\ldots,\tau_{j-1}),
+\]
+omitting the tolerances for \(j=1\). Fix this seed \emph{before} choosing \(N\).
+The insertion on the previous page works for sufficiently large \(N\), even if
+the seed gap is very narrow. Take \(w=N^{-1/2}<r/2\) and the new gap above
+\(j\) and all previous intervals. Choose a positive-length closed interval
+\(J_j\) in its interior. The composite \(c_N\) differs from \(b_{j-1}\)
+only within \(\Sigma_w\), by less than \(t_j\).
+
+Mollify \(c_N-b_{j-1}\) on the torus with a nonnegative mollifier of radius
+\(h\), then multiply by a smooth cutoff in \([0,1]\) that vanishes on
+\(\Sigma_h\) and equals one off \(\Sigma_{2h}\). Adding the result to
+\(b_{j-1}\) gives \(b_j\). As \(h\downarrow0\) these coefficients converge in
+\(L^1\) to \(c_N\), since the cell faces have measure zero. Choose \(h\)
+small enough to preserve \(J_j\) and keep the modification within
+\(\Sigma_r\). Then \(b_j=1\) on a new collar and
+\(\|b_j-b_{j-1}\|_\infty\le t_j\). Choose \(\tau_j\) for this \(b_j\).
+
+The uniform limit \(b_\infty\) is continuous, positive, and within \(\eta\)
+of one. For each \(i\), \(\|b_\infty-b_i\|_\infty\le\sum_{j>i}t_j<\tau_i\),
+so every \(J_i\) survives. The positive spectrum is unbounded by the elliptic
+comparison in the periodic magnetic fiber. Excluded intervals escaping to
+infinity therefore occupy infinitely many distinct gap components. This proves
+the 3D reduction and the analogous implication for the planar TE operator.
+
+\newpage
+\heading{A planar seed at arbitrarily small contrast}\label{sec:planeseed}
+We first build a tensor \(A\) as close to the identity as desired for which
+\(-\Div(A\nabla)\) has one complete planar gap. The next page realizes that
+gap with a scalar coefficient.
+
+\textbf{1. Keep a single gap from a limit-periodic Schr\"odinger operator.}
+Given a small \(t>0\), take a real limit-periodic \(W\), with
+\(\|W\|_\infty<t\), for which the planar Schr\"odinger operator
+\[
+               -\Delta+W(x_1)+W(x_2)
+\]
+has spectrum with empty interior. This follows from density at zero in
+\dfg. Choose \(E\in(1,2)\) in its resolvent set and write \(g>0\) for the
+distance to the spectrum. A limit-periodic function is a uniform limit of
+periodic functions. Approximate \(W\) by a smooth \(T\)-periodic \(v\) within
+\(\min(t,g/4)\). Replacing both summands is a bounded perturbation of norm
+less than \(g/2\), so \(E\) is still in the resolvent set on the whole plane.
+All subsequent coefficients are genuinely periodic.
+
+\textbf{2. Turn the fixed energy into a positive mass density.}
+Let \(\bar v\) be the period mean and set
+\[
+ \Lambda=E-2\bar v,\qquad p(z)=\frac{\bar v-v(z)}{\Lambda},\qquad
+ \rho(x)=1+p(x_1)+p(x_2)=\frac{E-v(x_1)-v(x_2)}{\Lambda}.
+\]
+For sufficiently small \(t\), \(\Lambda>0\), \(p\) has mean zero and
+\(\|p\|_\infty=O(t)\), with constant independent of \(T\).
+The operator \(-\Delta-\Lambda\rho=-\Delta+v(x_1)+v(x_2)-E\) is invertible.
+Consequently \(\Lambda\) is in the resolvent set of the weighted operator
+\(\rho^{-1}(-\Delta)\) in \(L^2(\rho\,dx)\). Its inverse after shifting by
+\(\Lambda\) is \((-\Delta-\Lambda\rho)^{-1}\rho\).
+
+\textbf{3. Remove the density by an explicit change of variables.}
+Take the periodic primitive \(P(z)=\int_0^z p(s)\,ds\) and let
+\(\mathbf e=(1,1)^{\mathsf T}\). Define
+\[
+ F(x)=x+\mathbf e\big(P(x_1)+P(x_2)\big),\qquad
+ DF=I+\mathbf e\begin{pmatrix}p(x_1)&p(x_2)\end{pmatrix}.
+\]
+The rank-one determinant formula gives \(\det DF=\rho\) exactly. Also
+\(\|DF-I\|_\infty\le2\|p\|_\infty<1\) for small \(t\), so \(F\) is a
+global bi-Lipschitz diffeomorphism by contraction for its inverse. It
+commutes with translations by \(T\ZZ^2\). Under \(y=F(x)\), the mass measure
+becomes \(dy\) and the Dirichlet energy becomes that of the symmetric tensor
+\[
+ A(F(x))=\frac{DF(x)DF(x)^{\mathsf T}}{\rho(x)} .
+\]
+This is a unitary equivalence of the weighted and unweighted form operators.
+In particular \(-\Div(A\nabla)\) has a gap about \(\Lambda\).
+The bound \(\|A-I\|_\infty\le Ct\) is independent of the large period and of
+the size of the primitive. Rescaling to \(A(Tx)\) gives period one and moves
+the gap center to \(T^2\Lambda\). There is no requirement that the center or
+width be uniform as \(t\downarrow0\).
+
+\newpage
+\heading{Realizing the planar gap with a scalar dielectric}
+Fix the tensor from the previous page. Choose a closed interval \(K\) of
+positive length strictly inside its gap. Approximate \(A\) uniformly by a
+symmetric, piecewise constant tensor \(B\) on finitely many rectangular
+patches of the unit torus. For a sufficiently accurate approximation \(K\)
+still misses the spectrum. Indeed \((1-\kappa)A\le B\le(1+\kappa)A\)
+implies the same relative bounds on each ordered fiber eigenvalue by min--max,
+uniformly in the Bloch vector. Each patch matrix can be taken as a value of \(A\).
+
+In a patch let \(h\le m_0\) be the eigenvalues of \(B\), and let \(n\) be a
+unit eigenvector for \(h\). Alternate the two scalar coefficients
+\[
+ b_\pm=m_0\pm\sqrt{m_0(m_0-h)}
+\]
+in equal fractions in layers normal to \(n\). The arithmetic mean is \(m_0\)
+and the harmonic mean is \(h\). Thus the tangential and normal effective
+coefficients give precisely \(B\). Since \(h,m_0=1+O(t)\), both scalar
+phases are positive and within \(C\sqrt t\) of one. For period \(1/L\) of the
+layers in each patch, cut them at patch boundaries and periodically repeat the
+whole cell. Denote this scalar coefficient by \(a_L\).
+The elementary laminate formula is also given in
+\href{https://doi.org/10.1137/1.9781611977486.ch9}{Milton, \emph{The Theory of Composites}, ch.~9}.
+
+\textbf{Why the gap survives for every Bloch vector.}
+If it failed for arbitrarily large \(L\), take normalized quasiperiodic
+eigenfunctions \(u_L\) at \(k_L\) with energy \(\lambda_L\in K\). Pass to a
+subsequence with \(k_L\to k\) and \(\lambda_L\to\lambda\in K\).
+On extending to all cells, uniform ellipticity gives weak \(H^1_{\rm loc}\)
+and strong \(L^2_{\rm loc}\) convergence to \(u\). This limit has unit cell
+norm one and is \(k\)-quasiperiodic. The fluxes
+\(q_L=a_L\nabla u_L\) have a weak local \(L^2\) limit \(q\), with
+\(-\Div q=\lambda u\) and \(-\Div q_L=\lambda_Lu_L\to\lambda u\) locally
+in \(L^2\).
+
+Inside one patch write \(a_L(x)=a(Lx\cdot n)\), with the two-phase
+one-periodic profile \(a\). For a tangential unit vector \(\tau\), use
+\[
+ w_{\tau,L}=x\cdot\tau,\qquad
+ w_{n,L}=\int_0^{x\cdot n} h/a(Ls)\,ds .
+\]
+For \(e=\tau,n\), \(w_{e,L}\to x\cdot e\) locally uniformly and
+\(a_L\nabla w_{e,L}\) is divergence-free with weak limit \(Be\).
+For the normal field the flux equals \(hn\) identically. Multiply the identity
+\[
+ q_L\cdot\nabla w_{e,L}=\nabla u_L\cdot(a_L\nabla w_{e,L})
+\]
+by any smooth test function supported inside the patch. Integration by parts
+on the left uses the strong convergence of \(w_{e,L}\) and \(\Div q_L\).
+On the right it uses strong convergence of \(u_L\) and zero divergence of
+the corrector flux. It gives \(q\cdot e=\nabla u\cdot Be\). Thus
+\(q=B\nabla u\) almost everywhere, since the interfaces have zero area.
+The global weak equation now makes \(u\) a forbidden Bloch mode of \(B\).
+
+It follows that one sufficiently fine but finite scalar laminate already
+has a gap containing the interior of \(K\). Its TE permittivity is \(s=1/a_L\),
+with \(\|s-1\|_\infty=O(\sqrt t)\). Taking \(t\) arbitrarily small supplies
+the seeds for the induction on page~3 and proves the planar result.
+
+\newpage
+\heading{Two bounds for the full three-dimensional problem}\label{sec:bounds}
+\textbf{Every continuous dielectric excludes only a vanishing relative width
+at high frequency.} Let \(\mathcal F_\varepsilon\) denote the set of
+nonnegative spectral frequencies. Write
+\(m_\varepsilon(r)=\sup_{|x-y|\le r}|\varepsilon(x)-\varepsilon(y)|\).
+For large \(\omega\),
+\[
+ \frac{\dist(\omega,\mathcal F_\varepsilon)}{\omega}
+   \le C\inf_{0<r<1/4}
+       \left(m_\varepsilon(r)+\frac{1}{\omega r}\right).
+\]
+The constant depends only on the positive material bounds and a fixed cutoff.
+To prove it, freeze \(\varepsilon\) at an interior point \(x_0\) of the unit
+cell, say its center. Use a transverse Maxwell plane wave of frequency
+\(\omega\) with \(|\xi|=\omega\sqrt{\varepsilon(x_0)}\). Multiply its two
+fields by \(\chi((x-x_0)/r)\) for a nonzero smooth cutoff supported in the
+unit ball. On its support the change in the electric component of
+\(\cD_\varepsilon\) contributes at most \(C\omega m_\varepsilon(r)\) times the
+field norm. The curl commutator contributes at most \(C/r\) times that norm
+by scaling. The resulting field is an approximate eigenvector in every
+first-order Bloch fiber. The distance to the signed spectrum obeys the
+residual bound. The signed spectrum is symmetric and includes zero, which
+also belongs to the physical frequency spectrum by the small-\(k\) estimate below.
+
+Choosing \(r=\omega^{-1/2}\) makes the displayed right side tend to zero.
+At the midpoint of a gap \((u,v)\) the left side is \((v-u)/(v+u)\).
+If \(m_\varepsilon(r)\le Lr^\alpha\), optimizing \(r\) gives a relative-width
+bound \(O(\omega^{-\alpha/(1+\alpha)})\). Infinitely many narrowing gaps
+remain compatible with either estimate.
+
+\textbf{Weak contrast fills any prescribed finite frequency window.}
+For every \(R<\infty\) there is \(\delta_R>0\) such that
+\(\|\varepsilon-1\|_\infty<\delta_R\) implies
+\([0,R]\subset\mathcal F_\varepsilon\) for unit-periodic scalar media. Near
+zero, take \(k=t e_1\) for \(0<t\le1\). The smallest positive frequency
+satisfies \(t/\sqrt{\max\varepsilon}\le\omega_1(k)\le
+t/\sqrt{\min\varepsilon}\) by magnetic min--max against the free operator.
+It is continuous for \(t>0\), so this covers a fixed neighborhood of zero
+whenever \(1/2\le\varepsilon\le2\).
+
+For a fixed \(\omega>0\), choose \(\xi\) on the sphere \(|\xi|=\omega\)
+such that \(|\xi+2\pi n|\ne\omega\) for all nonzero \(n\in\ZZ^3\), and
+\(\xi\notin2\pi\ZZ^3\). The forbidden intersections are circles or points.
+In the free fiber at \(k=\xi\bmod 2\pi\ZZ^3\), the transverse eigenvalue
+\(\omega^2\) has multiplicity two and is isolated from the other branches.
+A short radial path through \(\xi\) puts the same ordered pair strictly below
+and strictly above \(\omega^2\) at its respective endpoints. On the path,
+each ordered positive eigenvalue changes under a contrast of size \(\delta<1\)
+by factors bounded between \((1+\delta)^{-1}\) and \((1-\delta)^{-1}\).
+This is min--max on the same magnetic solenoidal space at each \(k\).
+Choose \(\delta\) small enough to preserve both strict inequalities.
+The ordered branches are continuous along this path by first-order
+norm-resolvent continuity, positive spectral discreteness, and separation
+from zero away from reciprocal lattice points. Thus a neighborhood of
+\(\omega\) remains covered for all these media. A finite cover completes the
+proof on \([0,R]\). The smallness threshold can depend on \(R\).
+
+\newpage
+\heading{What remains in three dimensions}\label{sec:axial}
+\textbf{An obstruction to using a planar seed.}
+Extend any planar scalar medium to \(\RR^3\) by making it independent of
+\(x_3\). For fields periodic in \(x_1,x_2\) and proportional to \(e^{itx_3}\),
+let \(\omega_1(t)\) be the smallest positive Maxwell frequency, \(t>0\).
+On the solenoidal magnetic subspace, transverse Fourier series give
+\[
+ \frac{t^2}{\max\varepsilon}\ \le\ \omega_1(t)^2\
+               \le\ \frac{t^2}{\min\varepsilon}.
+\]
+The lower bound follows from the curl--div identity for Fourier momenta
+\((2\pi n_1,2\pi n_2,t)\). A constant transverse magnetic amplitude gives
+the upper bound. The first-order fibers on \(\TT^2\) have a common domain and
+differ by a bounded operator of norm \(O(|t-t'|)\). The lower bound separates
+positive frequencies from zero locally on \(t>0\), so the spectral perturbation
+bound makes \(\omega_1(t)\) continuous there. It tends to zero as \(t\downarrow0\)
+and to infinity as \(t\to\infty\). Every positive frequency is therefore
+attained. Folding \(t\) modulo \(2\pi\) gives legitimate 3D Bloch modes.
+The extended medium has full squared-frequency spectrum \([0,\infty)\).
+
+\textbf{A sufficient estimate for the missing seed.}
+Take a real periodic scalar \(V\), choose \(E>\|V\|_\infty\), and set
+\(\varepsilon=1-V/E\). At frequency \(\sqrt E\) the electric-field equation
+is \((\curl\curl+V-E)\mathbf E=0\). On whole-space \(L^2\) vector fields let
+\(P\) be the Fourier projection onto transverse fields and \(Q=I-P\).
+The longitudinal block \(Q(V-E)Q\) is strictly negative on \(\operatorname{ran}Q\).
+Eliminating it gives the exact Schur complement on \(\operatorname{ran}P\),
+\[
+ S=P(-\Delta+V-E)P+
+       PVQ\,\big[Q(E-V)Q\big]^{-1}QVP .
+\]
+Inverses of compressed operators here act on their indicated subspaces.
+A sufficient condition for a complete gap is
+\[
+ \dist\!\left(0,\sigma\!\left(P(-\Delta+V-E)P
+              \big|_{\operatorname{ran}P}\right)\right)
+       > \frac{\|QVP\|^2}{E-\|V\|_\infty}.
+\]
+Indeed the right side bounds the norm of the correction. Invertibility of
+\(S\) then yields invertibility of the electric-field operator at \(E\), and
+a frequency interval follows by openness. A sequence satisfying the inequality
+with cubic periods and \(\|V\|_\infty/E\to0\) would settle the 3D conjecture
+negatively by the reduction on page~1. The scalar Schr\"odinger result controls
+the uncompressed operator. Multiplication by a nonconstant \(V\) can mix its
+transverse and longitudinal subspaces, leaving the displayed estimate unproved.
+
+Weak-contrast optical designs based on many Bragg gratings motivate the seed
+question. The cited work gives estimates for quasiperiodic designs and
+finite-structure measurements. The 3D reduction requires spectral exclusion
+over the entire Brillouin zone of a periodic medium at arbitrarily small
+contrast. \href{https://doi.org/10.1002/adom.202100785}{Maiwald et al.,
+\emph{Advanced Optical Materials} (2022)}.
+
+\end{document}

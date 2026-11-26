@@ -1,0 +1,90 @@
+\section{A choice of collars giving fractional regularity}
+
+Under the same weak scalar seed hypothesis, a second choice of scales
+gives a separate continuous dielectric. For each prescribed contrast
+$\eta>0$ it satisfies $\|\varepsilon-1\|_\infty<\eta$ and equals one
+on the union $F$ of the three coordinate tori. It is smooth on
+$\mathbb T^3\setminus F$. Its positive frequency spectrum $S$ satisfies
+\[
+ |S\cap W_j|\le A_j^{-j},\qquad
+ W_j=[A_j,B_j],\qquad |W_j|\ge A_j^{1-1/j},
+\]
+on disjoint windows escaping to infinity, $j\ge2$. The fixed-width
+collars of the preceding construction give its exponential window
+estimate. Here the collars shrink with the insertion frequency to give
+the additional translation bound
+\[
+ \|\varepsilon(\cdot+h)-\varepsilon\|_{L^1(\mathbb T^3)}
+ \le C r\log(e/r)\log\log(e^e/r),\qquad r=|h|,\quad 0<r\le1/2.
+\]
+
+Fix a stage $j$, its smooth weak-contrast seed $s$, and a closed interval
+$[a,b]$ strictly inside the seed gap with $0<a<b$. A measurable seed
+may first be mollified while retaining this interval by finite-window
+stability. Choose the new collar width $w=K_j\log(N)/N$. The nested
+cutoff estimate above, with $\lfloor N\gamma w/(4C)\rfloor$ steps, puts
+each composite frequency in $W=[Na,Nb]$ within
+$\rho_N=C_s w^{-1}\exp(-c_s Nw)$ of a periodic-fiber frequency.
+Here $c_s,C_s>0$ are independent of $N$ and $w$ for $Nw$ sufficiently
+large. Choose $K_j$ with $c_sK_j>j+7$, and then take $N$ large.
+There are at most $C_b N^3$ centers in $[Na-1,Nb+1]$. Protect the
+compact complement in $W$ of their open $2\rho_N$ neighborhoods under
+smoothing and all future changes, using the same sup-norm tail
+tolerances as above. At large $N$ the neighborhoods have total length
+at most $4C_bN^3\rho_N\le (Na)^{-j}$, and
+$(b-a)N\ge (Na)^{1-1/j}$. Choose $Na>j$ above all earlier windows.
+
+Before smoothing, the change from the previous background is
+$g=(s(N\cdot)-1)\mathbf1_{\Sigma_w}$, since the background equals one
+throughout the insertion collar. The collar has volume $O(w)$ and
+perimeter $O(1)$. Consequently
+\[
+ \|g\|_1\le C_s w,\qquad
+ \operatorname{TV}(g)\le C_s(1+Nw)
+\]
+by the product rule for the variation of a smooth function restricted
+to this polyhedral set. Convolution with a nonnegative unit-mass
+mollifier increases neither bound. At smoothing radius $u<w/4$,
+restore the inner vacuum collar by multiplying the convolution by a
+smooth cutoff in $[0,1]$ which vanishes on $\Sigma_u$, equals one off
+$\Sigma_{2u}$, and has gradient bounded by $C/u$. This costs at most
+$C\|g\|_\infty$ in total variation because the transition region has
+volume $O(u)$. The resulting smooth increment $f_j$ is supported in
+$\Sigma_{2w}$ and obeys
+\[
+ \|f_j\|_1\le D_j\frac{\log N}{N},\qquad
+ \operatorname{TV}(f_j)\le D_j\log N.
+\]
+The constant $D_j$ is fixed by the seed and $K_j$ before $N$ is chosen.
+Both bounds hold however small $u$ must be to retain the exclusion.
+
+Set $\Phi(x)=\log(ex)\log\log(e^e x)$. Choose successively larger
+$N=N_j$ so that $2w<2^{-j}$, $\Sigma_{2w}$ lies within the preceding
+vacuum collar, and
+\[
+ \sum_{i<j}\operatorname{TV}(f_i)+D_j\log N_j\le\Phi(N_j),
+ \qquad
+ \frac{\Phi(N_j)}{N_j}\le\frac12\frac{\Phi(N_{j-1})}{N_{j-1}}
+\]
+with the second condition applied from the second insertion on.
+These choices are possible because $\Phi(x)/\log x\to\infty$ and
+$\Phi(x)/x\to0$. As above the prescribed sup-norm budgets give a
+uniformly convergent series $\varepsilon=1+\sum_j f_j$ with the
+specified contrast and retained spectral exclusions. Every increment
+vanishes on $F$, and only finitely many meet any compact set disjoint
+from $F$.
+
+For $1/N_{j+1}\le r=|h|\le 1/N_j$, the sum of translation differences
+through stage $j$ has $L^1$ norm at most $r\Phi(N_j)$. The remaining
+sum has norm at most $2\sum_{i>j}\|f_i\|_1
+\le4\Phi(N_{j+1})/N_{j+1}$. Since $\Phi$ increases and $\Phi(x)/x$
+eventually decreases, both quantities are bounded by $4r\Phi(1/r)$.
+Enlarging the constant covers the remaining translation lengths. For
+$1\le p<\infty$, boundedness of $\varepsilon$ gives
+$\|\varepsilon(\cdot+h)-\varepsilon\|_p^p
+\le (2\|\varepsilon\|_\infty)^{p-1}
+      \|\varepsilon(\cdot+h)-\varepsilon\|_1$.
+The fractional Sobolev integral near zero is therefore bounded by a
+constant times $\int_0^{1/2}r^{-sp}\Phi(1/r)\,dr$, finite whenever
+$0<s<1$ and $sp<1$. Thus this single dielectric belongs to every
+$W^{s,p}(\mathbb T^3)$ in that range.

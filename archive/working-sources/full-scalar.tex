@@ -1,0 +1,89 @@
+\heading{A scalar dielectric realizing a three-dimensional tensor gap}
+Let \(B(x)\) be a measurable, real diagonal permittivity on the unit cubic
+torus, with \(\|B-I\|_\infty\le\eta<1/4\), and let the permeability equal
+one. Suppose its full Maxwell operator has a complete positive frequency gap.
+For any closed interval \(J\) of positive length strictly inside that gap,
+there is a smooth periodic scalar permittivity \(b\) such that \(J\) is
+still excluded and \(\|b-1\|_\infty\le C\sqrt{\eta}\), with a universal
+\(C\). A common dilation gives the same conclusion for any cubic period.
+
+\textbf{Approximation by constant tensors on boxes.}
+Replace \(B\) by its averages on successive cubical partitions. The averages
+remain diagonal, obey the same material bounds, and converge in \(L^1\).
+The interval \(J\) survives for a sufficiently fine partition. Indeed, if a
+sequence \(B_\ell\) of these tensors admitted frequencies \(\omega_\ell\in J\)
+at Bloch vectors \(k_\ell\), take a subsequence with
+\((k_\ell,\omega_\ell)\to(k,\omega)\). Normalize the periodic-gauge magnetic
+fields \(h_\ell\) to have cell \(L^2\) norm one. Their magnetic form identity
+bounds \(\|\curl_{k_\ell} h_\ell\|_2\), and
+\(\Div_{k_\ell} h_\ell=0\). The Fourier curl--div identity gives a uniform
+\(H^1\) bound, hence strong \(L^2\) convergence along a subsequence to a
+unit field. For every smooth periodic test field \(\phi\),
+\(B_\ell^{-1}\curl_{k_\ell}\phi\to B^{-1}\curl_k\phi\) in \(L^2\), by the
+material bounds and convergence in measure. The magnetic weak equation gives
+a forbidden fiber mode for \(B\). This proof also gives stability under scalar
+mollification with common positive bounds. Denote the fixed boxwise tensor
+by \(B_0\).
+
+\textbf{A product microstructure.}
+In a box write \(B_0=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)\)
+and \(c=\max_i\lambda_i\). Let \(f_i\) be one-periodic, taking the two values
+\(1\pm\sqrt{1-\lambda_i/c}\) on the two half periods. Its arithmetic mean is
+one and its harmonic mean is \(\lambda_i/c\). In this box put
+\[
+ b_L(x)=c\prod_{i=1}^3 f_i(Lx_i)
+\]
+and extend the assembled cubic cell periodically. Each \(b_L\) is scalar.
+The formula gives uniform positive lower and finite upper bounds independent
+of the boxes and \(L\), and \(\|b_L-1\|_\infty\le C\sqrt{\eta}\).
+In each box use the electric corrector potentials
+\[
+ w_{i,L}(x)=\int_0^{x_i}\frac{\lambda_i}{c f_i(Ls)}\,ds,\qquad
+ K_{i,L}=b_L\nabla w_{i,L}
+    =\lambda_i e_i\prod_{j\ne i}f_j(Lx_j).
+\]
+The potentials converge uniformly on the box to \(x_i\). Their displacement
+fields \(K_{i,L}\) have zero divergence there and weak limit \(\lambda_i e_i\).
+
+\textbf{Exclusion for all Bloch vectors at one finite microstructure scale.}
+Suppose arbitrarily large \(L\) admit modes \((E_L,H_L)\) at
+\(\omega_L\in J\). Extend the physical quasiperiodic fields to \(\RR^3\),
+normalize \(\|H_L\|_{L^2(\mathrm{cell})}=1\), and pass to convergent
+frequencies and Bloch vectors as above. Set \(D_L=b_LE_L\). Elimination of
+the electric field, or integration of the two curl equations against the
+fields on the cell, gives \(\int_{\mathrm{cell}} b_L|E_L|^2=1\).
+Both \(E_L\) and \(D_L\) are therefore locally bounded in \(L^2\).
+The identities
+\[
+ \curl H_L=-i\omega_LD_L,\quad \Div H_L=0,\qquad
+ \curl E_L=i\omega_L H_L,\quad \Div D_L=0
+\]
+bound the magnetic fields in \(H^1_{\mathrm{loc}}\) by the same periodic-gauge
+argument. Along a subsequence \(H_L\to H\) strongly in \(L^2_{\mathrm{loc}}\),
+and \(E_L,D_L\) converge weakly there to \(E,D\). The limits satisfy the two
+curl equations at \(\omega\), are \(k\)-quasiperiodic, and \(H\) has cell norm one.
+
+To identify \(D\), test the pointwise identity
+\(D_L\cdot\nabla w_{i,L}=E_L\cdot K_{i,L}\) against a smooth function
+\(\phi\) compactly supported in a box. The left side converges in distributions
+to \(D\cdot e_i\) by \(\Div D_L=0\) and uniform convergence of the potentials.
+For the right side take a cyclic ordering \(i,j,k'\) of the coordinate indices
+and set \(P_{\ell,L}(s)=\int_0^s(f_\ell(Lt)-1)\,dt\).
+In the box the vector potential below has sup norm \(O(L^{-1})\).
+\[
+ \Psi_L=\lambda_i\big[P_{j,L}(x_j) f_{k'}(Lx_{k'})e_{k'}
+                        -P_{k',L}(x_{k'})e_j\big],\qquad
+ \curl\Psi_L=K_{i,L}-\lambda_i e_i .
+\]
+The curl identity holds distributionally even across individual layers.
+Integration by parts bounds
+\(\left|\int\phi E_L\cdot\curl\Psi_L\right|\) by
+\(\|\curl(\phi E_L)\|_2\|\Psi_L\|_{L^2(\operatorname{supp}\phi)}
+=O_\phi(L^{-1})\).
+It follows that \(D\cdot e_i=\lambda_i E\cdot e_i\) in the box. Since the
+interfaces have zero volume, \(D=B_0 E\) almost everywhere. The global weak
+curl equations now give a nonzero Bloch mode for \(B_0\) at \(\omega\in J\),
+a contradiction. Hence every sufficiently large finite \(L\) retains \(J\).
+Choose one such \(L\) and mollify \(b_L\) on the torus. The stability argument
+above preserves \(J\) for sufficiently small smoothing radius, and a
+nonnegative mollifier preserves the contrast bounds.

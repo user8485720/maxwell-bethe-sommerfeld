@@ -1,0 +1,104 @@
+\section{Quantitative transfer from a smooth diagonal dielectric to a smooth scalar dielectric}
+
+Let $B=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$ be a smooth real
+dielectric on the unit cubic torus, with $\|B-I\|_{\infty}\leq\eta$ and
+$0<\eta<1/4$. Take $J=[a,\beta]\subset(0,\infty)$ and suppose a known
+$\delta>0$ satisfies
+\[
+  \inf_{k,\,\omega\in J}\operatorname{dist}
+  \bigl(\omega^2,\sigma(M_B(k))\bigr)\geq\delta .
+\]
+Here $M_B(k)=\operatorname{curl}B^{-1}\operatorname{curl}$ acts on the
+solenoidal magnetic Bloch space in physical quasiperiodic coordinates. A
+lower bound $\gamma$ for the distance from $J$ to the signed first-order
+spectrum, including zero, gives the choice $\delta=a\gamma$.
+
+Set $c=1+2\eta$ and take the functions
+\[
+ h_i(x)=\sqrt{1-(\lambda_i(x)/c)^2},\qquad
+ f_i(x,t)=1+h_i(x)\cos(2\pi t),\quad
+\]
+and put
+\[
+ b(x,y)=c\prod_{i=1}^3 f_i(x,y_i),\qquad b_L(x)=b(x,Lx).
+\]
+For every positive integer $L$, the scalar $b_L$ is smooth and periodic.
+It obeys $\|b_L-1\|_{\infty}\leq C\sqrt{\eta}$ with a universal $C$, since
+$\max_i\|h_i\|_\infty\leq\sqrt{1-((1-\eta)/c)^2}=O(\sqrt\eta)$.
+Use $m=\min_{x,y} b(x,y)>0$ and $M=\max_{x,y} b(x,y)$ below.
+
+\textbf{Correctors and their constants.}
+For $i=1,2,3$, let $q_i(x,t)$ be the periodic primitive in $t$, with mean
+zero, of $\lambda_i(x)/(cf_i(x,t))-1$. This integrand has mean zero because
+the mean of $(1+h\cos(2\pi t))^{-1}$ is $(1-h^2)^{-1/2}$ for $|h|<1$.
+Put $p_i(x,t)=h_i(x)\sin(2\pi t)/(2\pi)$. For each cyclic ordering
+$(i,j,\ell)$ of $(1,2,3)$ define, with $p_s,f_s$ evaluated at $(x,y_s)$,
+\[
+ \Psi_i(x,y)=\lambda_i(x)(p_j f_\ell e_\ell-p_\ell e_j),\qquad
+ r_i(x,y)=b(x,y)\nabla_x q_i(x,y_i)-\operatorname{curl}_x\Psi_i(x,y).
+\]
+The subscript $x$ differentiates with $y$ held fixed. Write
+$Q=\max_i\|q_i\|_\infty$, $P=\max_i\|\Psi_i\|_\infty$, and
+$R=\max_i\|r_i\|_\infty$, using Euclidean vector norms. Direct
+differentiation gives $\operatorname{curl}_y\Psi_i=\lambda_i(f_jf_\ell-1)e_i$.
+Write $q_i^L(x)=q_i(x,Lx_i)$, $\Psi_i^L(x)=\Psi_i(x,Lx)$, and use the same
+superscript convention for $r_i$. The chain rule gives the exact identity
+\[
+ b_L(e_i+L^{-1}\nabla q_i^L)
+  =\lambda_i e_i+L^{-1}\operatorname{curl}\Psi_i^L+L^{-1}r_i^L .
+\]
+
+\textbf{A weak estimate uniform in Bloch vector.}
+Suppose $b_L$ admits quasiperiodic fields $(E,H)$ at some $\omega\in J$.
+Normalize $\|H\|_2=1$, put $D=b_LE$, and integrate on the unit cell.
+Maxwell's equations give $\operatorname{div}D=0$,
+$\operatorname{curl}H=-i\omega D$, $\operatorname{curl}E=i\omega H$, and
+$\int b_L|E|^2=1$. Hence $\|E\|_2\leq m^{-1/2}$ and $\|D\|_2\leq M^{1/2}$.
+For any vector test field $\Phi$ in the same quasiperiodic $H^1$ space,
+multiply the corrector identity by $E\overline{\Phi_i}$ using the dot
+product and integrate. In the term with $D\cdot\nabla q_i^L$ move the
+derivative onto $\overline{\Phi_i}$ using $\operatorname{div}D=0$. In the
+term with $E\cdot\operatorname{curl}\Psi_i^L$ move the curl onto
+$\overline{\Phi_i}E$. These integrations are justified first for smooth
+tests, whose products with conjugate Bloch phase are periodic, then by
+$H^1$ density. Summing the component estimates gives
+\[
+ |\langle D-BE,\Phi\rangle|
+ \leq \frac{K}{L}\|\Phi\|_{H^1},\qquad
+ K=\sqrt{3}\bigl(Q\sqrt M+P/\sqrt m+P\beta+R/\sqrt m\bigr).
+\]
+All derivatives and norms here use the physical quasiperiodic fields.
+
+\textbf{An integer scale preserving the gap.}
+Write $A=B^{-1}$, choose $a_-I\leq A\leq a_+I$ with $a_->0$, and set
+\[
+ d=\sup_x\left(\sum_{s=1}^3\|\partial_s A(x)\|_{\mathrm{op}}^2\right)^{1/2},\qquad T=(a_++d)C_1+a_+C_2 ,
+\]
+where
+\[
+ \qquad C_1=\sqrt{\frac{\delta^{-1}+\beta^2\delta^{-2}}{a_-}},\qquad
+ C_2=\frac{1+\beta^2/\delta+d C_1}{a_-}.
+\]
+For the given $H$, take $v=(M_B(k)-\omega^2)^{-1}H$ in the solenoidal
+space. Then $\|v\|_2\leq\delta^{-1}$ and its energy identity gives
+$\|\operatorname{curl}v\|_2\leq C_1$. The smooth elliptic augmentation
+$\operatorname{curl}A\operatorname{curl}-\nabla\operatorname{div}$ gives
+$v\in H^2$. In physical Bloch coordinates the Fourier identities give
+$\|\operatorname{curl}z\|_2\leq\|\nabla z\|_2$ and
+$\|\nabla\operatorname{curl}v\|_2=\|\Delta v\|_2$ for solenoidal $v$.
+Applying these to $M_B(k)v=-a_+\Delta v+
+\operatorname{curl}[(A-a_+I)\operatorname{curl}v]$ yields
+\[
+ a_+\|\Delta v\|_2\leq 1+\beta^2/\delta+
+ (a_+-a_-)\|\Delta v\|_2+d C_1 .
+\]
+Consequently $\|\Delta v\|_2\leq C_2$ and
+$\|A\operatorname{curl}v\|_{H^1}\leq T$ uniformly in $k$. The two curl
+equations and quasiperiodic integration by parts now give
+\[
+ 1=\left|\langle H,(M_B(k)-\omega^2)v\rangle\right|
+  =\omega\left|\langle D-BE,A\operatorname{curl}v\rangle\right|
+  \leq \frac{\beta K T}{L} .
+\]
+Thus $L=\lfloor\beta K T\rfloor+1$, or any larger integer, ensures that
+$b_L$ excludes the entire closed frequency interval $J$ in every fiber.

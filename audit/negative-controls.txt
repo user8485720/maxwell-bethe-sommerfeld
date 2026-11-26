@@ -1,0 +1,10 @@
+PASS library Audit.lean (exit 0) | Audited 
+PASS library CheckTarget.lean (exit 0) | Checked unconditional theorem:
+PASS clean-fixture Audit.lean (exit 0) | Audited 
+PASS clean-fixture CheckTarget.lean (exit 0) | Checked unconditional theorem: Maxwell.fixtureTarget
+PASS omitted-source Audit.lean (exit 1) | Maxwell audit cannot cover sources missing from the umbrella import: Maxwell.Omitted
+PASS omitted-source CheckTarget.lean (exit 0) | Checked unconditional theorem: Maxwell.fixtureTarget
+PASS transitive-private-axiom Audit.lean (exit 1) | Maxwell axiom audit failed. Unapproved axioms: fixtureHiddenAxiom
+PASS transitive-private-axiom CheckTarget.lean (exit 1) | uses unapproved axioms: fixtureHiddenAxiom
+PASS conditional-only Audit.lean (exit 0) | Audited 
+PASS conditional-only CheckTarget.lean (exit 1) | No checked unconditional theorem has type Maxwell.ContinuousDielectricCounterexample

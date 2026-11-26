@@ -1,0 +1,63 @@
+\section{Bounding the spectrum of one fixed dielectric}
+Use $0<v\le1/100$ and an integer spatial period. The material in this section is fixed by a profile $V$, independently of the tested energy:
+\[
+ B_{ii}(x)=1+\sum_{j=1}^3(l_i-l_j)V(x_j),\qquad (l_1,l_2,l_3)=(-1,0,1).
+\]
+It is positive and $\|B-I\|_\infty\le3v$ whenever $\|V\|_\infty\le v$. At squared frequency $z\in[1,2]$, use the separation lemma with $E=z$ and axial potentials $zV$. Thus with $d_i=t-l_i$ each axial energy belongs to
+$\sigma(-\partial_i^2-zd_i V)$, $\sum_i\lambda_i=z$, and
+$\sum_i\lambda_i\prod_{j\ne i}d_j=0$.
+In particular $-4v\le\lambda_i\le2+8v$. The variable $z$ in these one-dimensional operators comes from the ordinary Maxwell equation $\curl\curl F=zBF$ for a frequency-independent material.
+
+\textbf{Two applications of the grating construction.}
+In (Q1) take $T=1$, $W=0$, $M=v$, $R=5$, $C=4$, $c_0=1$, $\zeta=v/4$. For a candidate period $P$ write $b(P)=P+3$. Choose the first positive repeat count $n$ with $b(P)^2 w_n<1/1024$. Denote the resulting profile by $V^{(1)}$ and its period, index bound and band-width bound by $P_1,b_1,w_1$. Put
+\[
+ \tau=\frac{1}{8192 b_1^2},\qquad \zeta_2=\min(v/4,\tau),\qquad
+ D_*=\frac{6+288v/\tau}{1-3v-144v^2}.
+\]
+Repeat (Q1) with $W=V^{(1)}$, $T=P_1$, $M=v$, $R=5$, $C=4$, $c_0=\tau$, $\zeta=\zeta_2$. This time choose the first $n$ with $w_n<1/12$ and
+$2b(P)^3 D_*w_n<1/16$. Call the resulting $V$ and bounds $P_2,b_2,w_2$.
+Both selections terminate since $P$ grows linearly and $w_n$ decays exponentially in $n$ at each stage. These scales use only the displayed inequalities. If desired, a repeat count can be chosen directly: $b(P)^d w_n<b_0$ follows for any $n\ge1$ strictly exceeding
+\[
+ \frac{2}{\eta}\log\!\left(\frac{4\pi H}{b_0}
+ [(DL+3)(1+2d/\eta)]^d\right),
+\]
+since $(n+1)e^{-n\eta/(2d)}\le1+2d/\eta$. Use $(d,b_0)=(2,1/1024)$ and $(3,1/(32D_*))$ in the respective stages; the latter also forces $w_n<1/12$. Integers may be increased by rounding certified upper bounds upward. The potential bounds from (Q1) give $\|V\|_\infty<v$ and $\|V-V^{(1)}\|_\infty\le\zeta_2$.
+
+Uniformly over the relevant couplings and phases there are at most $b(P)$ possible ordered band indices for eigenvalues below 3: min--max compares to $((2\pi m+\theta)/P)^2-4v$ for $m\in\mathbb Z$, $|\theta|\le\pi$. An ordered band meeting $[-3,3]$ has full diameter at most $w_i$ whenever its coupling is covered by stage $i$. Otherwise its continuous range clipped to $[-5,5]$ would already exceed $w_i<1$.
+
+\textbf{Near the three poles.} Fix $|t-l_m|\le\tau$. At the pole $\lambda_m=0$. Else the polynomial constraint gives
+$|\lambda_m|\le\tau\sum_{j\ne m}|\lambda_j|/|d_j|\le7\tau$, since $|d_j|\ge3/4$. Each other $\lambda_j$ lies within $2v\tau+4\zeta_2$ of the stage-one spectrum at $t=l_m$ and the same $z$, by the norm of the difference of the multiplication potentials. This whole-line estimate allows a change of period. Those neighboring points lie in $[-3,3]$ and their old couplings $z|l_m-l_j|$ lie in $[1,4]$. Using the periodic-phase reference eigenvalue $\beta_j^{(1)}(l_m,z)$ of the participating old band therefore gives
+\[
+ \left|z-\sum_{j\ne m}\beta_j^{(1)}(l_m,z)\right|
+ \le 2w_1+(7+4v)\tau+8\zeta_2=:e_1.
+\]
+For a fixed pair of indices the reference sum is $3v$-Lipschitz in $z$ by min--max. The sublevel set above is consequently contained in one closed interval of length $2e_1/(1-3v)$. All three pole regions use at most $3b_1^2$ intervals. Their total length is less than $1/16$, because $e_1<1/(256b_1^2)$.
+
+\textbf{The two regular chambers.} Consider $[-1+\tau,-\tau]$ or $[\tau,1-\tau]$. For any triple of ordered indices let $\beta_i(t,z)$ be its periodic-phase reference values for the final profile, $S=\sum_i\beta_i$, and $G=\sum_i\beta_i/d_i$. At each admitted tuple of that triple, $|S-z|\le3w_2$ and $|G|\le3w_2/\tau$. Indeed all $z|d_i|$ lie in $[\tau,4]$. The min--max bounds give
+\[
+ \operatorname{Lip}_t S\le6v,\quad
+ \operatorname{Lip}_z S\le3v,\quad \operatorname{Lip}_z G\le3v .
+\]
+The last inequality has no inverse power of $\tau$: varying $z$ shifts each $\beta_i$ by at most $|d_i|v|\Delta z|$. Also $\sum_i|d_i|=2+|t|\le3$. If the triple participates at least once then $S\ge1-3w_2-9v$ on the whole chamber times $[1,2]$.
+
+At fixed $z$ let $t_2>t_1$ be in this chamber. With $d_{ir}=t_r-l_i$ and $K=-\partial_i^2\ge0$, its periodic fiber forms satisfy
+\[
+ K-zd_{i2}V=(d_{i2}/d_{i1})(K-zd_{i1}V)+(1-d_{i2}/d_{i1})K .
+\]
+Min--max shows $\beta_i/(t-l_i)$ is nonincreasing for either fixed sign. Also $|\Delta_t\beta_i|\le zv|t_2-t_1|$. Subtracting the two fractions over a common denominator and combining the inequalities yields
+\[
+ \frac{\beta_i(t_2,z)}{d_{i2}}-\frac{\beta_i(t_1,z)}{d_{i1}}
+ \le -(t_2-t_1)\frac{[\beta_i(t_1,z)-zv|d_{i1}|]_+}{d_{i1}d_{i2}} .
+\]
+The sum of the positive parts is at least $S-6v\ge1-3w_2-15v>1/2$. Each denominator is positive and at most four. Hence $G(t_2,z)-G(t_1,z)\le-(t_2-t_1)/8$, including at eigenvalue crossings.
+
+For any two admitted points of this triple in this chamber, the preceding bounds imply
+\[
+ |\Delta t|\le 8(6w_2/\tau+3v|\Delta z|),\qquad
+ |\Delta z|\le6w_2+6v|\Delta t|+3v|\Delta z|.
+\]
+Elimination gives $|\Delta z|\le D_*w_2$. The two chambers use at most $2b_2^3$ closed intervals, of total length less than $1/16$. In physical squared frequency the spectrum of the \emph{fixed} $B$ on $[1,2]$ is therefore covered by
+\[
+           H_*=3b_1^2+2b_2^3\quad\text{intervals of total length less than }1/8. \tag{C}
+\]
+The two periods and the tensor can be specified without computing any of the interval centers.

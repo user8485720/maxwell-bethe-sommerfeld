@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,tabularx,array}
+\usepackage[margin=1.03in,top=0.9in,bottom=0.97in,footskip=0.43in]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{173F4A}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Infinitely many complete Maxwell gaps in a continuous scalar dielectric},pdfauthor={Maxwell formalization project}}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[L]{\footnotesize\color{ink}Continuous scalar Maxwell dielectrics}
+\fancyfoot[R]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\dist}{dist}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\repo}{https://github.com/user8485720/maxwell-bethe-sommerfeld}
+\newcommand{\sourcefile}[1]{\href{https://github.com/user8485720/maxwell-bethe-sommerfeld/blob/main/Maxwell/#1.lean}{\texttt{#1}}}
+\newcommand{\entry}[1]{\texttt{\detokenize{#1}}}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\small\scshape Research manuscript\quad$\cdot$\quad 26 November 2026}\par\vspace{1.1em}
+{\LARGE\bfseries Infinitely many complete Maxwell gaps\\[3pt] in a continuous scalar dielectric}\par\vspace{0.8em}
+{\normalsize A Lean formalization of the three-dimensional magnetic problem}
+\end{center}
+\begin{abstract}
+The three-dimensional Maxwell Bethe--Sommerfeld conjecture for continuous scalar dielectrics is false. For every $\alpha>0$ there exists a positive continuous $\Z^3$-periodic scalar dielectric within $\alpha$ of vacuum in the uniform norm. At unit magnetic permeability its whole-space Maxwell spectrum has positive-width gaps in infinitely many distinct components of the resolvent, at arbitrarily high squared frequencies. The construction begins with a smooth weak-contrast seed. A separable diagonal medium permits a reduction to one-dimensional Hill equations, and a rapidly oscillating scalar dielectric inherits a complete gap from it. Compressed copies of the seed then open high-frequency gaps in thin layers of a unit cell. Stability in the uniform norm preserves the gaps under passage to a single continuous limit. The accompanying Lean development proves the unconditional theorem for a distributional curl--curl operator on complex solenoidal $L^2(\R^3)$.
+\end{abstract}
+
+\section{The question and the result}
+Ammari, Gao and Qiu ask in section 1.3(ii) of \cite{AGQ} whether the spectrum of
+\begin{equation}
+ M_\eps H=\curl(\eps^{-1}\curl H),\qquad \diver H=0
+ \label{eq:maxwell}
+\end{equation}
+contains a half-line whenever $\eps$ is positive, real, continuous and $\Z^3$-periodic. The material is scalar, lossless and independent of frequency. We take magnetic permeability and vacuum wave speed equal to one and use $z=\omega^2$ for squared angular frequency. Write $\rho_\R(M_\eps)$ for the set of real shifts at which the inverse is bounded on the physical Hilbert space.
+
+\begin{theorem}\label{thm:main}
+For every $\alpha>0$ there exists a continuous function $\eps:\R^3\to(0,\infty)$, invariant under $\Z^3$ translations and satisfying $\|\eps-1\|_\infty<\alpha$, with the following property. There are closed intervals $[l_j,r_j]\subset\rho_\R(M_\eps)$ with $0<l_j<r_j$ and with $\{l_j\}$ unbounded above. The components of $\rho_\R(M_\eps)$ containing these intervals form an infinite set. In particular, for every $R\in\R$ one has $[R,\infty)\not\subseteq\sigma(M_\eps)$.
+\end{theorem}
+
+Continuity and periodicity give uniform upper and positive lower bounds for this coefficient. The theorem disproves section 1.3(ii) of \cite{AGQ}. Part (i) asks a separate question about planar divergence-form operators with a matrix coefficient. Each energy interval supplies a frequency gap $[\sqrt{l_j},\sqrt{r_j}]$. Every polarization and propagation direction is covered. The quantifier order matters. An unbounded sequence of gap locations in a family of different scaled materials would leave the half-line conjecture intact. The uniform-limit step produces all the gaps for one coefficient.
+
+Ammari, Gao and Qiu use insertion near cell faces to construct infinitely many gaps for planar divergence-form operators, with limits that can be discontinuous \cite{AGQ}. Their paper distinguishes the continuous three-dimensional question. Vorobets proves a finite-gap result in a special separable two-dimensional photonic crystal setting \cite{Vorobets}. Our proof uses three-dimensional scalar microstructure and gives a continuous final medium. For the one-dimensional input, the use of long concatenations of periodic blocks has a precedent in Damanik, Fillman and Luki\'c \cite{DFL}. Here the grating must work over an entire interval of signed couplings to control both polarizations of the diagonal intermediate medium.
+
+\section{The physical operator and a criterion for a complete gap}
+\label{sec:physical}
+Let $\mathcal H=\{H\in L^2(\R^3;\C^3):\diver H=0\}$, where divergence is taken in distributions. For $H,c\in L^2$ the relation $c=\curl H$ is defined by testing against Schwartz functions. The space $\mathcal H$ is the orthogonal complement of the span of their gradients. For a uniformly positive bounded continuous $\eps$ the magnetic graph consists of $(H,F)\in\mathcal H^2$ for which
+\[
+ c=\curl H\in L^2,\qquad q=\eps^{-1}c\in L^2,\qquad \curl q=F.
+\]
+In particular $q\in H(\curl)$. This gives a single-valued operator with its maximal weak domain. Its form on $\mathcal H\cap H(\curl)$ is
+\[
+  \mathfrak a_\eps(H,V)=\int_{\R^3}\eps^{-1}\overline{\curl H}\cdot\curl V\,dx .
+\]
+Coercivity of the shifted form gives the everywhere-defined positive bounded inverse $R_\eps=(M_\eps+1)^{-1}$. For each real $z$, the project's resolvent condition is equivalent to bijectivity of $M_\eps-z$ on its declared domain and a bound $\|H\|\leq C\|(M_\eps-z)H\|$. In fact the bound already implies bijectivity. Apply it to $H=R_\eps f$ to see that $I-(z+1)R_\eps$ is bounded below. This bounded self-adjoint operator has closed, dense range and hence is invertible. This argument fixes the interpretation of all subsequent exclusion estimates. See \sourcefile{Operator}, \sourcefile{Coercive}, and \sourcefile{Weyl}.
+
+For period $T>0$, write $C_k=(\nabla+ik)\times$ in periodic gauge and let $A$ be multiplication by the cell permittivity. With an auxiliary electric field $E$ absorbing the frequency normalization, the exact equations at $z>0$ are
+\begin{equation}
+ C_kH=AE,\qquad C_kE=zH .
+ \label{eq:pair}
+\end{equation}
+For a Fourier coefficient indexed by $n\in\Z^3$, the curl symbol is $i(2\pi n/T+k)\times$. Taking a divergence gives the required constraints on $H$ and $AE$. Thus at positive energy a proof of exclusion can use the entire first-order curl graph.
+
+\begin{proposition}\label{prop:bloch}
+If \eqref{eq:pair} has only the zero pair for every $k\in[0,2\pi/T]^3$, then $z\in\rho_\R(M_\eps)$.
+\end{proposition}
+\begin{proof}
+At fixed $k$ the absence of an exact mode gives a first-order estimate
+\begin{equation}
+ \|H\|+\|E\|\leq C\bigl(\|C_kH-AE\|+\|C_kE-zH\|\bigr).
+ \label{eq:pair-bound}
+\end{equation}
+Otherwise a normalized sequence with both defects tending to zero would have a convergent magnetic subsequence. At high Fourier indices the transversal magnetic tail is controlled by curl, and the longitudinal component is controlled by the second defect because $z\ne0$. Green's identity and the coercivity of $A$ then give Cauchy control of the electric fields. The closed curl graph yields a nonzero exact pair. Changing $k$ changes each curl by a bounded cross product. Absorbing this perturbation locally and using compactness of the reciprocal box gives one $C$ for the box.
+
+For smooth compactly supported fields the Floquet transform commutes with the curl and with periodic multiplication. Parseval over lattice translates integrates \eqref{eq:pair-bound} to a whole-space estimate, with a harmless absolute factor. Density of compact tests in the curl graph norm extends it to weak fields. Taking $E=\eps^{-1}\curl H$ gives the required lower bound on $M_\eps-z$. The preceding bounded-inverse argument proves the proposition.
+\end{proof}
+The formal proof uses this implication directly. Its cell and whole-space steps are in \sourcefile{CellModes}, \sourcefile{CellExclusion} and \sourcefile{FiberExclusion}.
+
+\input{seed}
+\input{insertion}
+
+\section{Verification and scope}
+The proof of Theorem~\ref{thm:main} appears in \sourcefile{Counterexample}. There are two public entry points. The first has the exact type
+\begin{quote}\small\ttfamily\raggedright
+Maxwell.continuousDielectricCounterexample\\
+\hspace*{1.5em}: Maxwell.ContinuousDielectricCounterexample
+\end{quote}
+The second, \entry{Maxwell.not_continuous_scalar_maxwell_halfLine}, negates the universal statement about ordinary real functions on $\R^3$. The accompanying check spells out the Cartesian domain and each integer lattice translation. In particular the theorem takes no unproved seed, insertion or spectral hypothesis. As a nonvacuity check, the same definition of spectrum gives $[0,\infty)$ for every positive constant dielectric (\sourcefile{SeedScaling}).
+
+The verification is relative to Lean 4.27.0 and the Mathlib revision in the repository's lock file. The package audit traces the dependencies of all project declarations, including private ones. The remaining foundations are propositional extensionality, classical choice and quotient soundness. A separate kernel replay starts from the pinned Mathlib environment and adds the project modules in import order. The commands, counts and trust boundary are recorded in the \href{https://github.com/user8485720/maxwell-bethe-sommerfeld/blob/main/audit/README.md}{audit report}.
+
+The result guarantees a smooth seed with one complete gap and a continuous final medium with infinitely many. Its microstructure scales and the gap locations are chosen by existence arguments. Quantitative grating-period bounds and stronger regularity estimates discussed in earlier project manuscripts are outside the formal claim. The manuscript and formalization were developed with OpenAI Codex. This release is available for external mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{AGQ}
+H. Ammari, Y. Gao and J. Qiu,
+\emph{The Maxwell Bethe--Sommerfeld problem I: Thin-layer induction and results for planar TE modes},
+arXiv:2611.20188v1 (2026), especially equation (1.3) and section 1.3(ii).
+\href{https://arxiv.org/html/2611.20188v1#S1.SS3}{Conjecture and operator.}
+\bibitem{DFL}
+D. Damanik, J. Fillman and M. Luki\'c,
+\emph{Limit-periodic continuum Schr\"odinger operators with zero measure Cantor spectrum},
+J. Spectr. Theory \textbf{7} (2017), 1101--1118.
+\href{https://doi.org/10.4171/JST/186}{doi:10.4171/JST/186.}
+\bibitem{Vorobets}
+M. Vorobets,
+\emph{On the Bethe--Sommerfeld conjecture for certain periodic Maxwell operators},
+J. Math. Anal. Appl. \textbf{377} (2011), 370--383.
+\href{https://arxiv.org/abs/0910.2742}{arXiv:0910.2742.}
+\end{thebibliography}
+\end{document}

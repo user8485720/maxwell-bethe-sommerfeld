@@ -1,0 +1,24 @@
+{\small\color{ink} RESEARCH MANUSCRIPT \hfill 26 November 2026}
+
+\vspace{5pt}
+{\LARGE\bfseries A continuous scalar dielectric with infinitely many complete Maxwell gaps\par}
+
+\vspace{6pt}
+\textbf{Theorem.} For every $\alpha>0$ there exists a real positive $\mathbb Z^3$-periodic $\varepsilon\in C(\mathbb R^3)$ with $\|\varepsilon-1\|_\infty<\alpha$ such that
+\[
+  M_\varepsilon H=\curl(\varepsilon^{-1}\curl H),\qquad \Div H=0,
+\]
+on $\mathbb R^3$, with magnetic permeability $\mu=1$, has infinitely many complete open spectral gaps escaping to infinity. In particular its spectrum contains no half-line.
+
+This gives a negative answer to the continuous scalar dielectric conjecture of \href{https://arxiv.org/html/2611.20188v1#S1.SS3}{Ammari, Gao and Qiu, \S1.3(ii)}. The construction uses the Bloch-block concatenation idea of \href{https://doi.org/10.4171/JST/186}{Damanik, Fillman and Luki\'c, Lemma 3.1} and the cell-face insertion idea of \href{https://arxiv.org/html/2611.20188v1}{Ammari, Gao and Qiu, \S3}. We give the estimates for both signs of the one-dimensional coupling, the separation of the full vector system, and the transfer to a finite-scale scalar dielectric. This is an original research argument. It has not received external specialist review.
+
+\textbf{The finite seed.} Two one-dimensional grating constructions specify one smooth diagonal tensor before the frequency is tested. In its native spatial period, its magnetic spectrum on $[1,2]$ in squared frequency is covered by finitely many intervals of total length less than $1/8$. Explicit correctors and a dual resolvent estimate determine a finite oscillation scale for a single smooth scalar dielectric. The corresponding scalar spectrum on $[1,2]$ has a cover of length less than $5/32$. The periods are enormous; the proof bounds the whole Bloch spectrum analytically. The locations of the individual gaps are left unevaluated.
+
+\textbf{Floquet conventions.} Write $z=\omega^2$ for magnetic energy and $\omega>0$ for angular frequency, with vacuum wave speed one. A complete gap excludes both polarizations and every real Bloch wavevector. For a real symmetric dielectric $mI\le b\le MI$, $m>0$, the ambient signed Maxwell fiber on quasiperiodic $H(\curl)\oplus H(\curl)$ is
+\[
+ \mathcal D_b(F,H)=(i b^{-1}\curl H,-i\curl F),\qquad
+ \|(F,H)\|_b^2=\int(F^* bF+|H|^2).
+\]
+It is self-adjoint by the curl adjoint-pair construction. Its positive frequencies correspond to $M_b$ on solenoidal magnetic fields and to $\curl\curl F=z b F$ on electric fields. The divergence constraints follow from the equations at nonzero frequency. In periodic gauge changing the wavevector changes $\mathcal D_b$ by a bounded operator of norm at most $|k-k'|/\sqrt m$ on a fixed domain. In each magnetic fiber the curl--div Fourier identity gives compact embedding of its solenoidal form domain into $L^2$. Hence every positive spectral point of a fiber is an eigenfrequency. Direct-integral Floquet theory, compactness of the Brillouin zone, and this ambient fiber continuity identify the positive whole-space spectrum with the union of the fiber spectra, locally closed away from zero.
+
+\newpage

@@ -1,0 +1,10 @@
+Positive-material comparison above E=0.245000
+n=1 k=(0.31, -0.27, 0.42) modes=54 E=[0.341041,5.348428] max ordered mismatch=4.44e-15
+n=1 k=(-0.37, 0.46, 0.23) modes=54 E=[0.393088,5.524501] max ordered mismatch=7.99e-15
+n=1 k=(0.41, 0.29, -0.36) modes=54 E=[0.375784,5.504761] max ordered mismatch=7.55e-15
+n=2 k=(0.31, -0.27, 0.42) modes=250 E=[0.340865,16.347841] max ordered mismatch=4.62e-14
+n=2 k=(-0.37, 0.46, 0.23) modes=250 E=[0.392935,16.643866] max ordered mismatch=5.15e-14
+n=2 k=(0.41, 0.29, -0.36) modes=250 E=[0.375678,16.624232] max ordered mismatch=5.86e-14
+pole=-1 predicted modes=25 max embedded-mode mismatch=1.95e-14
+pole=0 predicted modes=25 max embedded-mode mismatch=1.24e-14
+pole=1 predicted modes=25 max embedded-mode mismatch=1.07e-14

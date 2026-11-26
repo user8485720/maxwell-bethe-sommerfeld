@@ -1,0 +1,80 @@
+\section{A quantitative weak tensor seed from two grating constructions}
+The following construction gives an upper bound, depending only on the prescribed contrast, for the period of the \emph{diagonal} seed at a reference energy in $[1,2]$. The bound is very large. The one-dimensional concatenation uses the hyperbolic-block idea of \href{https://doi.org/10.4171/JST/186}{Damanik, Fillman and Luki\'c, Lemma 3.1}. The local perturbation, constants, and band-current estimate below give an explicit choice of blocks. The scalar realization and passage to infinitely many gaps use the separate arguments of the companion draft.
+
+\subsection*{Uniform one-dimensional thinning with specified blocks}
+Suppose $W$ is smooth and real, of period $T$, with $\|W\|_\infty\le M$. Fix $R\ge1$, $\zeta>0$, and couplings $0<c_0\le |c|\le C$. We construct a single smooth $P$-periodic $V$ satisfying $\|V-W\|_\infty<\zeta$. For every such $c$, the range of each ordered Floquet eigenvalue of $-\partial^2+cV$, clipped to $[-R,R]$, will have diameter at most $w_n$ below. Clipping means applying $x\mapsto\max(-R,\min(x,R))$ to the eigenvalue. All matrix norms below are Euclidean operator norms.
+
+First set
+\[
+ K=1+R+C(M+\zeta),\quad s=\min(1,c_0\zeta/16),\quad
+ a=\min(\zeta/4,1/(128C)),\quad h=(128K)^{-1}.
+\]
+Take the first odd integer $N\ge5$ such that $L=NT\ge\max(2,2\pi(2\sqrt K+1)/s)$. Define
+\[
+ \kappa_0=\min\left(1,\frac{s}{1+2\sqrt K}\right),\quad
+ g=\min\left(1,(L\kappa_0)^2,\tfrac12(c_0a)^2h^4\right),\quad
+ \eta=\operatorname{arcosh}(1+g/4).
+\]
+Include $W$ as the first library element. Divide $[-\zeta/4,\zeta/4]$ into $m=\lceil (\zeta/2)16CL e^{KL}/g\rceil$ equal intervals, and use all their endpoints $d$. For each endpoint add the $L$-periodic profile $W+d+a f$. Here $f$ is the periodic positive-kernel mollification of the step function equal to $+1$ on $(0,h)$, $-1$ on $(h,2h)$, and zero elsewhere in $(0,L)$. Take a smooth unit-mass kernel supported in radius
+\[
+ b=\min\{h/4,\ g/(64Ca e^{KL})\}.
+\]
+There are $D=m+2$ elements. Use them in the order just specified, repeating each for $n$ complete cells of length $L$. After each such block use one additional cell to interpolate smoothly to the next element (cyclically), by a convex combination with a smooth weight equal to zero near the left endpoint and one near the right endpoint. All profiles are evaluated in their original spatial phase. The resulting $V$ is smooth, $\|V-W\|_\infty\le\zeta/2$, and
+\[
+ P=(n+1)DL,\qquad H=(1+K)(1+2\sqrt K),\qquad
+ w_n=4\pi H e^{-n\eta}.                                      \tag{Q1}
+\]
+
+\textbf{An element with hyperbolic transfer at each energy and coupling.}
+Fix $|E|\le R$ and $c_0\le|c|\le C$. If $\operatorname{dist}(E,\sigma(-\partial^2+cW))\ge s$, the monodromy over $T$ has a real multiplier $\pm e^{-\kappa T}$ with $\kappa>0$. Write its solution as $e^{-\kappa x}p(x)$ with periodic or antiperiodic $p$, normalized on $[0,T]$. Taking the real part of the equation against $p$ gives $\|p'\|_2^2\le R+CM+\kappa^2$. When $\kappa\le1$, the residual of $p$ in the real periodic or antiperiodic fiber has norm at most $\kappa^2+2\kappa\sqrt K$. Thus $\kappa\ge\kappa_0$ in all cases. The absolute trace for $W$ over $L$ is at least $2\cosh(\kappa_0 L)\ge2+g$.
+
+Otherwise choose a spectral point $\lambda$ with $|E-\lambda|<s$, of phase in $[0,\pi]$ on $[0,T]$ (use conjugation if needed). Move its phase to a closest one among $2\pi j/N$, $1\le j\le (N-1)/2$. The change of the physical wavevector is $\delta\le2\pi/L$. For ordered eigenvalues, $\sqrt{\lambda+CM}$ is $1$-Lipschitz in the physical wavevector. Indeed, the square root of the shifted form on a unit periodic function $u$ is the norm of the pair $((-i\partial+k)u,\sqrt{cW+CM}\,u)$, and min--max preserves the inequality. Hence the corresponding eigenvalue $\lambda'$ moves by at most $2\sqrt K\,\delta+\delta^2\le s$. Putting $d_*=(E-\lambda')/c$ gives $|d_*|\le\zeta/8$. At energy $E$ for $W+d_*$ the one-cell multipliers are distinct $N$th roots of unity, so the transfer over $L$ equals $I$.
+
+For the unsmoothed bipolar step, write the unperturbed first-order equation as $U'=A(x)U$, $U(0)=I$, with $A=\left(\begin{smallmatrix}0&1\\ c(W+d_*)-E&0\end{smallmatrix}\right)$ and put $N_0=\left(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right)$. Interaction coordinates for the perturbation have coefficient $ca f_{\rm step}(x)B(x)$, where
+\[
+ B=U^{-1}N_0U,\qquad B'=U^{-1}F U,\qquad
+ F=[N_0,A]=\operatorname{diag}(-1,1).
+\]
+The bounds $\|A\|\le K$ and $\|U^{\pm1}(x)\|\le e^{Kx}$ give
+$\|B(x)-N_0-xF\|\le Kx^2e^{2Kx}$, since $\|U^{-1}FU-F\|\le e^{2Kx}-1$. Integrating the signed step gives
+\[
+ \left\|\int_0^{2h} f_{\rm step} B+h^2F\right\|
+ \le (8/3)Kh^3 e^{4Kh} < h^2/32.
+\]
+Put $p=ca$ and $x_0=2|p|h e^{4Kh}$. The Volterra series for the interaction transfer has tail after the linear term at most $x_0^2e^{x_0}/2<3p^2h^2$. Since $|p|\le1/128$ and $U(L)=I$, the perturbed transfer over $L$ is $M_*=I+ph^2(-F+Z)$ with $\|Z\|<1/4$. The determinant of $-F+Z$ is negative and its absolute value is at least $(3/4)^2$, by continuity along $-F+rZ$, $0\le r\le1$, and the smallest singular value bound. Unimodularity in dimension two yields
+\[
+ \operatorname{tr}M_*=2-\det(M_*-I)\ge2+\tfrac12(c_0a)^2 h^4.
+\]
+Replacing $d_*$ by a nearest grid point changes the trace by at most $2Ce^{KL}L|d-d_*|\le g/8$. Smoothing the step changes it by at most $2Ca e^{KL}\,4b\le g/8$. Both follow by Duhamel's formula over $L$; the unsmoothed step has total variation four on its circle. Thus some library element has absolute trace at least $2+g/2$ for this $(E,c)$, in either case.
+
+\textbf{Band width from the conserved current.}
+A hyperbolic element as above repeated $n$ times has transfer $M^n$ with $\|M^n\|\ge e^{n\eta}$. Let $u$ be any normalized Bloch eigenfunction at $E$ for the concatenation. Its real and imaginary parts give the columns of the real state matrix $Y=\left(\begin{smallmatrix}\Re u&\Im u\\\Re u'&\Im u'\end{smallmatrix}\right)$. Its determinant is the constant current $J=\Im(\bar u u')$. We have $\|u'\|_2^2\le K$, $\|u''\|_2\le K$. For any quasiperiodic $z$ on $[0,P]$, $\sup|z|^2\le P^{-1}\|z\|_2^2+2\|z\|_2\|z'\|_2$. Applying this to $u,u'$ gives $\|Y\|^2\le H$. If $J\ne0$, the transfer through the block is $Y_{\rm right}Y_{\rm left}^{-1}$ and therefore has norm at most $H/|J|$. In all cases $|J|\le He^{-n\eta}$. With phase $\theta$ the eigenvalue derivative is $2J$ by the periodic-gauge form derivative. On $0<\theta<\pi$ scalar Floquet eigenvalues are simple since the two unit-modulus multipliers are distinct; conjugation treats negative phases. The ordered eigenvalues are Lipschitz on bounded phase intervals by the shifted-form estimate. Their clipped derivatives thus have magnitude at most $2He^{-n\eta}$ almost everywhere. Integration proves (Q1).
+
+\subsection*{A period bound in the three-dimensional separation argument}
+Fix $0<v\le1/100$. Use the same profile for the three $V_i$. In (Q1), first take $W=0$, $T=1$, $M=v$, $R=5$, $c_0=1$, $C=2$ and $\zeta=v/4$. For each candidate repeat count $n$ let $P,w$ be given by (Q1), and put $B=\lceil P\rceil+3$, $K_1=3B^2$. Take the first positive integer $n$ with $w<1$ and $4K_1 w<1/4$. These inequalities eventually hold because $P$ is affine in $n$. Denote the resulting $P$ by $P_1$. At any phase at most $B$ eigenvalues can lie below $3$ for $|c|\le2$ and profiles bounded by $v$, by comparison with the free eigenvalues $((2\pi m+\theta)/P)^2-2v$. If an ordered band meets $[-2v,2+4v]$, its full diameter is at most $w$ by clipping to $[-5,5]$ and $w<1$.
+
+At the poles $t=l_i$ the other two couplings have absolute values $1$ or $2$. Their relevant sums in $[1,2]$ are covered by $K_1$ intervals of length $4w$, centered at sums of the first $B$ periodic eigenvalues of each active pair. This uses that a participating energy in either coordinate is bounded below by $-2v$ and above by $2+2v$. Within $[5/4,7/4]$ the complement of these intervals has a component of length at least $1/[4(K_1+1)]$. Its middle half gives an interval $I$ of length at least $2r$, at distance at least $r=1/[16(K_1+1)]$ from the cover and from the respective component endpoints. Thus every old pole sum in $[1,2]$ has distance at least $r$ from $I$. The parameters used for the second operation depend only on the displayed bound $r$, so the period calculation does not require identifying that component.
+
+Set $\tau=r/32$ and $\zeta_2=\min(v/4,r/32)$. Apply (Q1) a second time to the first profile, now with $T=P_1$, $M=v$, $R=5$, $c_0=\tau$, $C=2$, and $\zeta=\zeta_2$. The resulting profiles still have norm less than $v$. For a tuple of the separated relation (1) at distance at most $\tau$ from a pole $l_m$, the two active denominators have absolute values at least $3/4$. Since $|\lambda_i|\le2+4v$, (1) gives $|\lambda_m|\le 6\tau$, also at the pole itself. Each of the other two spectral values is within $v\tau+2\zeta_2$ of the old spectrum at $l_m$ by bounded perturbation. Hence the tuple energy is within $(6+2v)\tau+4\zeta_2<r$ of an old pole sum. For an energy in $I$ this old sum would lie in $[1,2]$, contradicting the margin. This protects a whole neighborhood of all three poles simultaneously.
+
+For a candidate second repeat count use $P,w$ from (Q1) and $B_2=\lceil P\rceil+3$. On each regular chamber $[-1+\tau,-\tau]$, $[\tau,1-\tau]$ there are at most $B_2^3$ relevant triples. For completeness, write $S=\sum_i\beta_i$ and $G=\sum_i\beta_i/(t-l_i)$ using the ordered periodic reference eigenvalues $\beta_i$ of $-\partial^2-(t-l_i)V_i$. A participating tuple gives $|S-E|\le3w$, $|G|\le3w/\tau$. On a chamber admitting this triple at least once, $S\ge1-3w-3v$ by min--max. At differentiability points choose normalized eigenfunctions $u_i$ realizing the ordered branch derivatives. Then
+\[
+ G'=-\sum_i\frac{\|u_i'\|_2^2}{(t-l_i)^2},\qquad
+ \sum_i\|u_i'\|_2^2\ge1-3w-9v.
+\]
+The derivative formula at almost every point follows by local analytic eigenbranches for a bounded affine perturbation. For $w<1/12$ this gives $G'\le-1/8$. The allowed parameters span at most $48w/\tau$, and $S$ is $3v$-Lipschitz. Thus each triple contributes energies in an interval of length at most $(6+144v/\tau)w$. Take the first positive integer $n$ satisfying
+\[
+ w<1/12,\qquad 2B_2^3(6+144v/\tau)w<r.                      \tag{Q2}
+\]
+Again this finite integer is determined by the bounds alone. The two regular chambers together cover less than half the length of $I$, leaving an interior energy $E_*$ excluded for all $t$. Freezing the companion tensor at $E_*$ gives a complete gap by the separation argument. The period $P$ of this second operation is the claimed upper bound, specified solely from $v$. The procedure performs no optimization of either the period or gap width.
+
+The repeat counts may also be chosen by direct evaluation. For $d\in\{2,3\}$ and $b_0>0$ the sufficient bound
+\[
+ n>\max\!\left(1,\frac{2}{\eta}\log\left[
+ \frac{4\pi H}{b_0}\big((DL+4)(1+4d/\eta)\big)^d\right]\right)
+ \quad\Longrightarrow\quad (\lceil P\rceil+3)^d w_n<b_0
+\]
+follows from $\lceil P\rceil+3\le(DL+4)(n+1)$ and
+$(n+1)^d\le (1+4d/\eta)^d e^{n\eta/2}$ for $n\ge1$ (maximize $x^d e^{-\eta x/2}$). Use $(d,b_0)=(2,1/48)$ in the first operation and $(3,r/[2(6+144v/\tau)])$ in the second. When evaluating the formulas algorithmically, each required integer upper bound may be increased by using an upper endpoint from rational interval arithmetic and rounding upward. Thus no equality test on a computable real is needed.
+
+In particular this upper bound is at most $\exp(\exp(C_*/v))$ as $v\downarrow0$, with an absolute constant $C_*$. To see the orders, the first operation has $L\asymp v^{-1}$, $g\asymp v^2$, $\eta\asymp v$, $\log D=O(v^{-1})$, and the sufficient repeat count is $O(v^{-2})$. Thus $P_1\ge L\gtrsim v^{-1}$ and $\log P_1=O(v^{-1})$. In the second operation $\tau,\zeta_2\asymp P_1^{-2}$, hence $L\asymp P_1^4$, $g\asymp P_1^{-8}$, $\eta\asymp P_1^{-4}$, and $\log D=O(P_1^4)$. The sufficient second repeat count is $O(P_1^8)$, which gives $\log P=O(P_1^4)$ and the stated bound. These estimates concern the macroscopic period at the specified energy scale.

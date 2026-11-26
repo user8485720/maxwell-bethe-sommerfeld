@@ -1,0 +1,420 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=0.85in,top=0.78in,bottom=0.87in,footskip=0.4in]{geometry}
+\usepackage{xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!62!black,linkcolor=teal!62!black]{hyperref}
+\hypersetup{pdftitle={A continuous scalar dielectric with infinitely many complete Maxwell gaps},pdfsubject={Continuous scalar periodic dielectrics and complete spectral gaps}}
+\definecolor{ink}{HTML}{183E48}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\small\color{ink}Maxwell gaps for continuous scalar dielectrics}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 0.5pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\curl}{curl}\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\begin{document}
+
+{\small\color{ink} RESEARCH MANUSCRIPT \hfill 26 November 2026}
+
+\vspace{5pt}
+{\LARGE\bfseries A continuous scalar dielectric with infinitely many complete Maxwell gaps\par}
+
+\vspace{6pt}
+\textbf{Theorem.} For every $\alpha>0$ there exists a real positive $\mathbb Z^3$-periodic $\varepsilon\in C(\mathbb R^3)$ with $\|\varepsilon-1\|_\infty<\alpha$ such that
+\[
+  M_\varepsilon H=\curl(\varepsilon^{-1}\curl H),\qquad \Div H=0,
+\]
+on $\mathbb R^3$, with magnetic permeability $\mu=1$, has infinitely many complete open spectral gaps escaping to infinity. In particular its spectrum contains no half-line.
+
+This gives a negative answer to the continuous scalar dielectric conjecture of \href{https://arxiv.org/html/2611.20188v1#S1.SS3}{Ammari, Gao and Qiu, \S1.3(ii)}. The construction uses the Bloch-block concatenation idea of \href{https://doi.org/10.4171/JST/186}{Damanik, Fillman and Luki\'c, Lemma 3.1} and the cell-face insertion idea of \href{https://arxiv.org/html/2611.20188v1}{Ammari, Gao and Qiu, \S3}. We give the estimates for both signs of the one-dimensional coupling, the separation of the full vector system, and the transfer to a finite-scale scalar dielectric. This is an original research argument. It has not received external specialist review.
+
+\textbf{The finite seed.} Two one-dimensional grating constructions specify one smooth diagonal tensor before the frequency is tested. In its native spatial period, its magnetic spectrum on $[1,2]$ in squared frequency is covered by finitely many intervals of total length less than $1/8$. Explicit correctors and a dual resolvent estimate determine a finite oscillation scale for a single smooth scalar dielectric. The corresponding scalar spectrum on $[1,2]$ has a cover of length less than $5/32$. The periods are enormous; the proof bounds the whole Bloch spectrum analytically. The locations of the individual gaps are left unevaluated.
+
+\textbf{Floquet conventions.} Write $z=\omega^2$ for magnetic energy and $\omega>0$ for angular frequency, with vacuum wave speed one. A complete gap excludes both polarizations and every real Bloch wavevector. For a real symmetric dielectric $mI\le b\le MI$, $m>0$, the ambient signed Maxwell fiber on quasiperiodic $H(\curl)\oplus H(\curl)$ is
+\[
+ \mathcal D_b(F,H)=(i b^{-1}\curl H,-i\curl F),\qquad
+ \|(F,H)\|_b^2=\int(F^* bF+|H|^2).
+\]
+It is self-adjoint by the curl adjoint-pair construction. Its positive frequencies correspond to $M_b$ on solenoidal magnetic fields and to $\curl\curl F=z b F$ on electric fields. The divergence constraints follow from the equations at nonzero frequency. In periodic gauge changing the wavevector changes $\mathcal D_b$ by a bounded operator of norm at most $|k-k'|/\sqrt m$ on a fixed domain. In each magnetic fiber the curl--div Fourier identity gives compact embedding of its solenoidal form domain into $L^2$. Hence every positive spectral point of a fiber is an eigenfrequency. Direct-integral Floquet theory, compactness of the Brillouin zone, and this ambient fiber continuity identify the positive whole-space spectrum with the union of the fiber spectra, locally closed away from zero.
+
+\newpage
+
+
+\heading{Separating both Maxwell polarizations}
+Let \(L=\operatorname{diag}(-1,0,1)\), with diagonal entries \(l_i\), and fix
+real smooth \(T\)-periodic functions \(V_i(x_i)\) of one variable. For a test
+energy \(E\in[1,2]\) set
+\[
+ C=\sum_{j=1}^3 V_j,\qquad B=E-\sum_{j=1}^3 l_j V_j,\qquad
+ D=B I+C L=\operatorname{diag}(b_i),\qquad
+ b_i=E+\sum_{j=1}^3(l_i-l_j)V_j .
+\]
+For this lemma assume \(\max_i\|V_i\|_\infty\le1/32\).
+Thus \(B\) and all \(b_i\) are bounded below by a positive constant.
+The permittivity at this test is $D/E$. In Section 3 the inputs $V_i$ of this lemma are scaled by $E$, so that $D/E$ is the same material throughout the energy window.
+The electric-field equation at that energy is \(\curl\curl F=DF\).
+All derivatives below act on the quasiperiodic fields themselves.
+
+\textbf{A necessary condition for a Bloch mode.}
+For \(t\in[-1,1]\), write \(H_i(t)=-\partial_i^2-(t-l_i)V_i\) on the
+line. A nonzero Bloch solution of the vector equation requires at least
+one of the conditions
+\begin{align}
+ &t\in(-1,0)\cup(0,1),\qquad
+ \lambda_i\in\sigma(H_i(t)),\qquad
+ \sum_i\lambda_i=E,\qquad
+ \sum_i\frac{\lambda_i}{t-l_i}=0; \label{eq:separated}\\
+ &t=l_m\quad\text{for some }m,\qquad
+ E\in \sum_{i\ne m}\sigma(H_i(l_m)).
+ \label{eq:pole}
+\end{align}
+The set sum in \eqref{eq:pole} consists of sums of one energy from each of
+the two indicated spectra. The criterion allows all Bloch vectors.
+
+\textit{Proof.}
+Fix the Bloch boundary condition and let \(\mathcal V\) be the solution
+space of \(\curl\curl F=DF\) on that cell. Taking divergence gives
+\(\Div(DF)=0\). The auxiliary system
+\[
+ (\curl\curl-D\nabla\Div(D\,\cdot\,))F=DF
+\]
+is elliptic. Its principal quadratic form at a real covector \(\xi\ne0\)
+is \( |\xi\times u|^2+|\xi\cdot D u|^2\), which is positive definite
+since \(\xi\cdot D\xi>0\). Smooth elliptic regularity on the compact torus
+in periodic gauge gives smooth eigenfields and finite-dimensional
+\(\mathcal V\).
+
+By construction, \(\partial_i b_i=\partial_i B+l_i\partial_i C=0\).
+Consequently \(B\Div F+C\Div(LF)=0\). With \(f=\Div(LF)/B\) this becomes
+\[
+ \Div F=-Cf,\qquad \Div(LF)=Bf.
+\]
+Expanding the second-order commutator componentwise gives
+\[
+ [\curl\curl,L]F
+   =\nabla\Div(LF)-L\nabla\Div F
+   =\nabla(Bf)+L\nabla(Cf)=D\nabla f .
+\]
+Since \(L\) commutes with \(D\) and \(\curl\nabla f=0\), it follows that
+\(\mathcal T F=LF+\nabla f\) belongs to \(\mathcal V\). For
+\(F,G\in\mathcal V\), integration by parts gives
+\(\langle \nabla f,G\rangle_D=0\) in the inner product weighted by \(D\).
+Thus \(\langle\mathcal T F,G\rangle_D=\langle LF,G\rangle_D\).
+The restriction of \(\mathcal T\) is self-adjoint on \(\mathcal V\).
+Whenever this space is nonzero it has an eigenvector \(F\ne0\) with
+\(\mathcal T F=tF\). Its Rayleigh quotient lies in \([-1,1]\) because
+\(D\) and \(L\) are diagonal. In particular, every nonzero Bloch eigenspace
+is tested by this argument, regardless of polarization.
+
+For this eigenvector \((tI-L)F=\nabla f\). Taking divergence gives
+\[
+ -\Delta f=(B+tC)f
+    =\left(E+\sum_i(t-l_i)V_i\right)f .
+\]
+If \(t\ne l_i\) for every \(i\), then \(F_i=(t-l_i)^{-1}\partial_i f\)
+and \(f\ne0\). This last equation and \(\Div F=-Cf\) yield the simultaneous
+scalar equations
+\[
+       \sum_i H_i(t) f=Ef,\qquad
+       \sum_i (t-l_i)^{-1}H_i(t) f=0 .
+\]
+The one-dimensional operators on the component Bloch intervals have a
+joint product eigenbasis on the cell. A nonzero coefficient of \(f\) in
+this basis furnishes three eigenvalues satisfying \eqref{eq:separated}.
+Each belongs to the corresponding whole-line spectrum by Bloch theory.
+
+If \(t=l_m\), then \(\partial_m f=0\). When \(f\ne0\), its scalar equation
+reduces to \(\sum_{i\ne m}H_i(l_m)f=Ef\), which gives \eqref{eq:pole}.
+When \(f=0\), the vector \(F\) has only its \(m\)-component, and \(\Div F=0\)
+implies \(\partial_m F_m=0\). Now \(\curl\curl F=-\Delta F\), so the \(m\)-th
+component again satisfies the same two-variable scalar equation. This
+includes the fibers with zero \(m\)-th Bloch phase. \(\square\)
+
+\section{A grating for both signs of the coupling}
+Suppose $W$ is smooth and real, of period $T$, with $\|W\|_\infty\le M$. Fix $R\ge1$, $\zeta>0$, and couplings $0<c_0\le |c|\le C$. We construct a single smooth $P$-periodic $V$ satisfying $\|V-W\|_\infty<\zeta$. For every such $c$, the range of each ordered Floquet eigenvalue of $-\partial^2+cV$, clipped to $[-R,R]$, will have diameter at most $w_n$ below. Clipping means applying $x\mapsto\max(-R,\min(x,R))$ to the eigenvalue. All matrix norms below are Euclidean operator norms.
+
+First set
+\[
+ K=1+R+C(M+\zeta),\quad s=\min(1,c_0\zeta/16),\quad
+ a=\min(\zeta/4,1/(128C)),\quad h=(128K)^{-1}.
+\]
+Take the first odd integer $N\ge5$ such that $L=NT\ge\max(2,2\pi(2\sqrt K+1)/s)$. Define
+\[
+ \kappa_0=\min\left(1,\frac{s}{1+2\sqrt K}\right),\quad
+ g=\min\left(1,(L\kappa_0)^2,\tfrac12(c_0a)^2h^4\right),\quad
+ \eta=\operatorname{arcosh}(1+g/4).
+\]
+Include $W$ as the first library element. Divide $[-\zeta/4,\zeta/4]$ into $m=\lceil (\zeta/2)16CL e^{KL}/g\rceil$ equal intervals, and use all their endpoints $d$. For each endpoint add the $L$-periodic profile $W+d+a f$. Here $f$ is the periodic positive-kernel mollification of the step function equal to $+1$ on $(0,h)$, $-1$ on $(h,2h)$, and zero elsewhere in $(0,L)$. Take a smooth unit-mass kernel supported in radius
+\[
+ b=\min\{h/4,\ g/(64Ca e^{KL})\}.
+\]
+Use the normalized smooth bump proportional to $\exp[-1/(1-t^2)]$ on $|t|<1$, zero outside, for the mollifier after rescaling. There are $D=m+2$ elements. Use them in the order just specified, repeating each for $n$ complete cells of length $L$. After each such block use one additional cell to interpolate smoothly to the next element (cyclically), by a convex combination with a smooth weight equal to zero near the left endpoint and one near the right endpoint. For a definite interpolation at fractional cell position $t$, use the cumulative distribution of the same bump evaluated at $4t-2$. All profiles are evaluated in their original spatial phase. The resulting $V$ is smooth, $\|V-W\|_\infty\le\zeta/2$, and
+\[
+ P=(n+1)DL,\qquad H=(1+K)(1+2\sqrt K),\qquad
+ w_n=4\pi H e^{-n\eta}.                                      \tag{Q1}
+\]
+
+\textbf{An element with hyperbolic transfer at each energy and coupling.}
+Fix $|E|\le R$ and $c_0\le|c|\le C$. If $\operatorname{dist}(E,\sigma(-\partial^2+cW))\ge s$, the monodromy over $T$ has a real multiplier $\pm e^{-\kappa T}$ with $\kappa>0$. Write its solution as $e^{-\kappa x}p(x)$ with periodic or antiperiodic $p$, normalized on $[0,T]$. Taking the real part of the equation against $p$ gives $\|p'\|_2^2\le R+CM+\kappa^2$. When $\kappa\le1$, the residual of $p$ in the real periodic or antiperiodic fiber has norm at most $\kappa^2+2\kappa\sqrt K$. Thus $\kappa\ge\kappa_0$ in all cases. The absolute trace for $W$ over $L$ is at least $2\cosh(\kappa_0 L)\ge2+g$.
+
+Otherwise choose a spectral point $\lambda$ with $|E-\lambda|<s$, of phase in $[0,\pi]$ on $[0,T]$ (use conjugation if needed). Move its phase to a closest one among $2\pi j/N$, $1\le j\le (N-1)/2$. The change of the physical wavevector is $\delta\le2\pi/L$. For ordered eigenvalues, $\sqrt{\lambda+CM}$ is $1$-Lipschitz in the physical wavevector. Indeed, the square root of the shifted form on a unit periodic function $u$ is the norm of the pair $((-i\partial+k)u,\sqrt{cW+CM}\,u)$, and min--max preserves the inequality. Hence the corresponding eigenvalue $\lambda'$ moves by at most $2\sqrt K\,\delta+\delta^2\le s$. Putting $d_*=(E-\lambda')/c$ gives $|d_*|\le\zeta/8$. At energy $E$ for $W+d_*$ the one-cell multipliers are distinct $N$th roots of unity, so the transfer over $L$ equals $I$.
+
+For the unsmoothed bipolar step, write the unperturbed first-order equation as $U'=A(x)U$, $U(0)=I$, with $A=\left(\begin{smallmatrix}0&1\\ c(W+d_*)-E&0\end{smallmatrix}\right)$ and put $N_0=\left(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right)$. Interaction coordinates for the perturbation have coefficient $ca f_{\rm step}(x)B(x)$, where
+\[
+ B=U^{-1}N_0U,\qquad B'=U^{-1}F U,\qquad
+ F=[N_0,A]=\operatorname{diag}(-1,1).
+\]
+The bounds $\|A\|\le K$ and $\|U^{\pm1}(x)\|\le e^{Kx}$ give
+$\|B(x)-N_0-xF\|\le Kx^2e^{2Kx}$, since $\|U^{-1}FU-F\|\le e^{2Kx}-1$. Integrating the signed step gives
+\[
+ \left\|\int_0^{2h} f_{\rm step} B+h^2F\right\|
+ \le (8/3)Kh^3 e^{4Kh} < h^2/32.
+\]
+Put $p=ca$ and $x_0=2|p|h e^{4Kh}$. The Volterra series for the interaction transfer has tail after the linear term at most $x_0^2e^{x_0}/2<3p^2h^2$. Since $|p|\le1/128$ and $U(L)=I$, the perturbed transfer over $L$ is $M_*=I+ph^2(-F+Z)$ with $\|Z\|<1/4$. The determinant of $-F+Z$ is negative and its absolute value is at least $(3/4)^2$, by continuity along $-F+rZ$, $0\le r\le1$, and the smallest singular value bound. Unimodularity in dimension two yields
+\[
+ \operatorname{tr}M_*=2-\det(M_*-I)\ge2+\tfrac12(c_0a)^2 h^4.
+\]
+Replacing $d_*$ by a nearest grid point changes the trace by at most $2Ce^{KL}L|d-d_*|\le g/8$. Smoothing the step changes it by at most $2Ca e^{KL}\,4b\le g/8$. Both follow by Duhamel's formula over $L$; the unsmoothed step has total variation four on its circle. Thus some library element has absolute trace at least $2+g/2$ for this $(E,c)$, in either case.
+
+\textbf{Band width from the conserved current.}
+A hyperbolic element as above repeated $n$ times has transfer $M^n$ with $\|M^n\|\ge e^{n\eta}$. Let $u$ be any normalized Bloch eigenfunction at $E$ for the concatenation. Its real and imaginary parts give the columns of the real state matrix $Y=\left(\begin{smallmatrix}\Re u&\Im u\\\Re u'&\Im u'\end{smallmatrix}\right)$. Its determinant is the constant current $J=\Im(\bar u u')$. We have $\|u'\|_2^2\le K$, $\|u''\|_2\le K$. For any quasiperiodic $z$ on $[0,P]$, $\sup|z|^2\le P^{-1}\|z\|_2^2+2\|z\|_2\|z'\|_2$. Applying this to $u,u'$ gives $\|Y\|^2\le H$. If $J\ne0$, the transfer through the block is $Y_{\rm right}Y_{\rm left}^{-1}$ and therefore has norm at most $H/|J|$. In all cases $|J|\le He^{-n\eta}$. With phase $\theta$ the eigenvalue derivative is $2J$ by the periodic-gauge form derivative. On $0<\theta<\pi$ scalar Floquet eigenvalues are simple since the two unit-modulus multipliers are distinct; conjugation treats negative phases. The ordered eigenvalues are Lipschitz on bounded phase intervals by the shifted-form estimate. Their clipped derivatives thus have magnitude at most $2He^{-n\eta}$ almost everywhere. Integration proves (Q1).
+
+
+
+\section{Bounding the spectrum of one fixed dielectric}
+Use $0<v\le1/100$ and an integer spatial period. The material in this section is fixed by a profile $V$, independently of the tested energy:
+\[
+ B_{ii}(x)=1+\sum_{j=1}^3(l_i-l_j)V(x_j),\qquad (l_1,l_2,l_3)=(-1,0,1).
+\]
+It is positive and $\|B-I\|_\infty\le3v$ whenever $\|V\|_\infty\le v$. At squared frequency $z\in[1,2]$, use the separation lemma with $E=z$ and axial potentials $zV$. Thus with $d_i=t-l_i$ each axial energy belongs to
+$\sigma(-\partial_i^2-zd_i V)$, $\sum_i\lambda_i=z$, and
+$\sum_i\lambda_i\prod_{j\ne i}d_j=0$.
+In particular $-4v\le\lambda_i\le2+8v$. The variable $z$ in these one-dimensional operators comes from the ordinary Maxwell equation $\curl\curl F=zBF$ for a frequency-independent material.
+
+\textbf{Two applications of the grating construction.}
+In (Q1) take $T=1$, $W=0$, $M=v$, $R=5$, $C=4$, $c_0=1$, $\zeta=v/4$. For a candidate period $P$ write $b(P)=P+3$. Choose the first positive repeat count $n$ with $b(P)^2 w_n<1/1024$. Denote the resulting profile by $V^{(1)}$ and its period, index bound and band-width bound by $P_1,b_1,w_1$. Put
+\[
+ \tau=\frac{1}{8192 b_1^2},\qquad \zeta_2=\min(v/4,\tau),\qquad
+ D_*=\frac{6+288v/\tau}{1-3v-144v^2}.
+\]
+Repeat (Q1) with $W=V^{(1)}$, $T=P_1$, $M=v$, $R=5$, $C=4$, $c_0=\tau$, $\zeta=\zeta_2$. This time choose the first $n$ with $w_n<1/12$ and
+$2b(P)^3 D_*w_n<1/16$. Call the resulting $V$ and bounds $P_2,b_2,w_2$.
+Both selections terminate since $P$ grows linearly and $w_n$ decays exponentially in $n$ at each stage. These scales use only the displayed inequalities. If desired, a repeat count can be chosen directly: $b(P)^d w_n<b_0$ follows for any $n\ge1$ strictly exceeding
+\[
+ \frac{2}{\eta}\log\!\left(\frac{4\pi H}{b_0}
+ [(DL+3)(1+2d/\eta)]^d\right),
+\]
+since $(n+1)e^{-n\eta/(2d)}\le1+2d/\eta$. Use $(d,b_0)=(2,1/1024)$ and $(3,1/(32D_*))$ in the respective stages; the latter also forces $w_n<1/12$. Integers may be increased by rounding certified upper bounds upward. The potential bounds from (Q1) give $\|V\|_\infty<v$ and $\|V-V^{(1)}\|_\infty\le\zeta_2$.
+
+Uniformly over the relevant couplings and phases there are at most $b(P)$ possible ordered band indices for eigenvalues below 3: min--max compares to $((2\pi m+\theta)/P)^2-4v$ for $m\in\mathbb Z$, $|\theta|\le\pi$. An ordered band meeting $[-3,3]$ has full diameter at most $w_i$ whenever its coupling is covered by stage $i$. Otherwise its continuous range clipped to $[-5,5]$ would already exceed $w_i<1$.
+
+\textbf{Near the three poles.} Fix $|t-l_m|\le\tau$. At the pole $\lambda_m=0$. Else the polynomial constraint gives
+$|\lambda_m|\le\tau\sum_{j\ne m}|\lambda_j|/|d_j|\le7\tau$, since $|d_j|\ge3/4$. Each other $\lambda_j$ lies within $2v\tau+4\zeta_2$ of the stage-one spectrum at $t=l_m$ and the same $z$, by the norm of the difference of the multiplication potentials. This whole-line estimate allows a change of period. Those neighboring points lie in $[-3,3]$ and their old couplings $z|l_m-l_j|$ lie in $[1,4]$. Using the periodic-phase reference eigenvalue $\beta_j^{(1)}(l_m,z)$ of the participating old band therefore gives
+\[
+ \left|z-\sum_{j\ne m}\beta_j^{(1)}(l_m,z)\right|
+ \le 2w_1+(7+4v)\tau+8\zeta_2=:e_1.
+\]
+For a fixed pair of indices the reference sum is $3v$-Lipschitz in $z$ by min--max. The sublevel set above is consequently contained in one closed interval of length $2e_1/(1-3v)$. All three pole regions use at most $3b_1^2$ intervals. Their total length is less than $1/16$, because $e_1<1/(256b_1^2)$.
+
+\textbf{The two regular chambers.} Consider $[-1+\tau,-\tau]$ or $[\tau,1-\tau]$. For any triple of ordered indices let $\beta_i(t,z)$ be its periodic-phase reference values for the final profile, $S=\sum_i\beta_i$, and $G=\sum_i\beta_i/d_i$. At each admitted tuple of that triple, $|S-z|\le3w_2$ and $|G|\le3w_2/\tau$. Indeed all $z|d_i|$ lie in $[\tau,4]$. The min--max bounds give
+\[
+ \operatorname{Lip}_t S\le6v,\quad
+ \operatorname{Lip}_z S\le3v,\quad \operatorname{Lip}_z G\le3v .
+\]
+The last inequality has no inverse power of $\tau$: varying $z$ shifts each $\beta_i$ by at most $|d_i|v|\Delta z|$. Also $\sum_i|d_i|=2+|t|\le3$. If the triple participates at least once then $S\ge1-3w_2-9v$ on the whole chamber times $[1,2]$.
+
+At fixed $z$ let $t_2>t_1$ be in this chamber. With $d_{ir}=t_r-l_i$ and $K=-\partial_i^2\ge0$, its periodic fiber forms satisfy
+\[
+ K-zd_{i2}V=(d_{i2}/d_{i1})(K-zd_{i1}V)+(1-d_{i2}/d_{i1})K .
+\]
+Min--max shows $\beta_i/(t-l_i)$ is nonincreasing for either fixed sign. Also $|\Delta_t\beta_i|\le zv|t_2-t_1|$. Subtracting the two fractions over a common denominator and combining the inequalities yields
+\[
+ \frac{\beta_i(t_2,z)}{d_{i2}}-\frac{\beta_i(t_1,z)}{d_{i1}}
+ \le -(t_2-t_1)\frac{[\beta_i(t_1,z)-zv|d_{i1}|]_+}{d_{i1}d_{i2}} .
+\]
+The sum of the positive parts is at least $S-6v\ge1-3w_2-15v>1/2$. Each denominator is positive and at most four. Hence $G(t_2,z)-G(t_1,z)\le-(t_2-t_1)/8$, including at eigenvalue crossings.
+
+For any two admitted points of this triple in this chamber, the preceding bounds imply
+\[
+ |\Delta t|\le 8(6w_2/\tau+3v|\Delta z|),\qquad
+ |\Delta z|\le6w_2+6v|\Delta t|+3v|\Delta z|.
+\]
+Elimination gives $|\Delta z|\le D_*w_2$. The two chambers use at most $2b_2^3$ closed intervals, of total length less than $1/16$. In physical squared frequency the spectrum of the \emph{fixed} $B$ on $[1,2]$ is therefore covered by
+\[
+           H_*=3b_1^2+2b_2^3\quad\text{intervals of total length less than }1/8. \tag{C}
+\]
+The two periods and the tensor can be specified without computing any of the interval centers.
+
+
+\section{Quantitative transfer from a smooth diagonal dielectric to a smooth scalar dielectric}
+
+Let $B=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$ be a smooth real
+dielectric on a cubic torus of integer period, with $\|B-I\|_{\infty}\leq\eta$ and
+$0<\eta<1/4$. Take $J=[a,\beta]\subset(0,\infty)$ and suppose a known
+$\delta>0$ satisfies
+\[
+  \inf_{k,\,\omega\in J}\operatorname{dist}
+  \bigl(\omega^2,\sigma(M_B(k))\bigr)\geq\delta .
+\]
+Here $M_B(k)=\operatorname{curl}B^{-1}\operatorname{curl}$ acts on the
+solenoidal magnetic Bloch space in physical quasiperiodic coordinates. A
+lower bound $\gamma$ for the distance from $J$ to the signed first-order
+spectrum, including zero, gives the choice $\delta=a\gamma$.
+
+Set $c=1+2\eta$ and take the functions
+\[
+ h_i(x)=\sqrt{1-(\lambda_i(x)/c)^2},\qquad
+ f_i(x,t)=1+h_i(x)\cos(2\pi t),\quad
+\]
+and put
+\[
+ b(x,y)=c\prod_{i=1}^3 f_i(x,y_i),\qquad b_L(x)=b(x,Lx).
+\]
+For every positive integer $L$, the scalar $b_L$ is smooth and periodic.
+It obeys $\|b_L-1\|_{\infty}\leq C\sqrt{\eta}$ with a universal $C$, since
+$\max_i\|h_i\|_\infty\leq\sqrt{1-((1-\eta)/c)^2}=O(\sqrt\eta)$.
+Use $m=\min_{x,y} b(x,y)>0$ and $M=\max_{x,y} b(x,y)$ below.
+
+\textbf{Correctors and their constants.}
+For $i=1,2,3$, let $q_i(x,t)$ be the periodic primitive in $t$, with mean
+zero, of $\lambda_i(x)/(cf_i(x,t))-1$. This integrand has mean zero because
+the mean of $(1+h\cos(2\pi t))^{-1}$ is $(1-h^2)^{-1/2}$ for $|h|<1$.
+Put $p_i(x,t)=h_i(x)\sin(2\pi t)/(2\pi)$. For each cyclic ordering
+$(i,j,\ell)$ of $(1,2,3)$ define, with $p_s,f_s$ evaluated at $(x,y_s)$,
+\[
+ \Psi_i(x,y)=\lambda_i(x)(p_j f_\ell e_\ell-p_\ell e_j),\qquad
+ r_i(x,y)=b(x,y)\nabla_x q_i(x,y_i)-\operatorname{curl}_x\Psi_i(x,y).
+\]
+The subscript $x$ differentiates with $y$ held fixed. Write
+$Q=\max_i\|q_i\|_\infty$, $P=\max_i\|\Psi_i\|_\infty$, and
+$R=\max_i\|r_i\|_\infty$, using Euclidean vector norms. Direct
+differentiation gives $\operatorname{curl}_y\Psi_i=\lambda_i(f_jf_\ell-1)e_i$.
+Write $q_i^L(x)=q_i(x,Lx_i)$, $\Psi_i^L(x)=\Psi_i(x,Lx)$, and use the same
+superscript convention for $r_i$. The chain rule gives the exact identity
+\[
+ b_L(e_i+L^{-1}\nabla q_i^L)
+  =\lambda_i e_i+L^{-1}\operatorname{curl}\Psi_i^L+L^{-1}r_i^L .
+\]
+
+\textbf{A weak estimate uniform in Bloch vector.}
+Suppose $b_L$ admits quasiperiodic fields $(E,H)$ at some $\omega\in J$.
+Normalize $\|H\|_2=1$, put $D=b_LE$, and integrate on the period cell.
+Maxwell's equations give $\operatorname{div}D=0$,
+$\operatorname{curl}H=-i\omega D$, $\operatorname{curl}E=i\omega H$, and
+$\int b_L|E|^2=1$. Hence $\|E\|_2\leq m^{-1/2}$ and $\|D\|_2\leq M^{1/2}$.
+For any vector test field $\Phi$ in the same quasiperiodic $H^1$ space,
+multiply the corrector identity by $E\overline{\Phi_i}$ using the dot
+product and integrate. In the term with $D\cdot\nabla q_i^L$ move the
+derivative onto $\overline{\Phi_i}$ using $\operatorname{div}D=0$. In the
+term with $E\cdot\operatorname{curl}\Psi_i^L$ move the curl onto
+$\overline{\Phi_i}E$. These integrations are justified first for smooth
+tests, whose products with conjugate Bloch phase are periodic, then by
+$H^1$ density. Summing the component estimates gives
+\[
+ |\langle D-BE,\Phi\rangle|
+ \leq \frac{K}{L}\|\Phi\|_{H^1},\qquad
+ K=\sqrt{3}\bigl(Q\sqrt M+P/\sqrt m+P\beta+R/\sqrt m\bigr).
+\]
+All derivatives and norms here use the physical quasiperiodic fields.
+
+\textbf{An integer scale preserving the gap.}
+Write $A=B^{-1}$, choose $a_-I\leq A\leq a_+I$ with $a_->0$, and set
+\[
+ d=\sup_x\left(\sum_{s=1}^3\|\partial_s A(x)\|_{\mathrm{op}}^2\right)^{1/2},\qquad T=(a_++d)C_1+a_+C_2 ,
+\]
+where
+\[
+ \qquad C_1=\sqrt{\frac{\delta^{-1}+\beta^2\delta^{-2}}{a_-}},\qquad
+ C_2=\frac{1+\beta^2/\delta+d C_1}{a_-}.
+\]
+For the given $H$, take $v=(M_B(k)-\omega^2)^{-1}H$ in the solenoidal
+space. Then $\|v\|_2\leq\delta^{-1}$ and its energy identity gives
+$\|\operatorname{curl}v\|_2\leq C_1$. The smooth elliptic augmentation
+$\operatorname{curl}A\operatorname{curl}-\nabla\operatorname{div}$ gives
+$v\in H^2$. In physical Bloch coordinates the Fourier identities give
+$\|\operatorname{curl}z\|_2\leq\|\nabla z\|_2$ and
+$\|\nabla\operatorname{curl}v\|_2=\|\Delta v\|_2$ for solenoidal $v$.
+Applying these to $M_B(k)v=-a_+\Delta v+
+\operatorname{curl}[(A-a_+I)\operatorname{curl}v]$ yields
+\[
+ a_+\|\Delta v\|_2\leq 1+\beta^2/\delta+
+ (a_+-a_-)\|\Delta v\|_2+d C_1 .
+\]
+Consequently $\|\Delta v\|_2\leq C_2$ and
+$\|A\operatorname{curl}v\|_{H^1}\leq T$ uniformly in $k$. The two curl
+equations and quasiperiodic integration by parts now give
+\[
+ 1=\left|\langle H,(M_B(k)-\omega^2)v\rangle\right|
+  =\omega\left|\langle D-BE,A\operatorname{curl}v\rangle\right|
+  \leq \frac{\beta K T}{L} .
+\]
+Thus $L=\lfloor\beta K T\rfloor+1$, or any larger integer, ensures that
+$b_L$ excludes the entire closed frequency interval $J$ in every fiber.
+
+
+\subsection*{Choosing the scalar seed without locating a gap}
+Return to the fixed tensor $B$ in (C), of integer cubic period $P_2$. Apply the transfer estimate on its native cell; the Fourier identities hold for any cubic period. Take $\beta=\sqrt{2}$, $\eta=3v$ and $\delta=1/[64(H_*+2)]$. Form the cover in (C), add the singleton endpoints $1,2$, and take the closed $\delta$-neighborhood of every resulting interval. Call their union $U$ after intersecting with $[1,2]$. It has at most $H_*+2$ components and
+\[
+    |U|<1/8+2\delta(H_*+2)=5/32.
+\]
+Every $z\in[1,2]\setminus U$ is at least $\delta$ from the magnetic spectrum of $B$ in every fiber, including spectral values outside $[1,2]$. The integer $L$ from the transfer estimate depends on $B,\delta,\beta$ and applies simultaneously to all such $z$. Thus the complete spectrum of the \emph{single scalar material} $b_L$ within $[1,2]$ lies in $U$. At least one complement interval has energy length greater than $1/[2(H_*+3)]$. Its position need not be known to choose $L$ or to specify $b_L$.
+
+For clarity about the small-contrast limit, $c=1+6v$, and $\max_i\|h_i\|_\infty\le\sqrt{18v}$. The product formula gives
+$\|b_L-1\|_\infty\le 6v+(1+6v)3(1+\sqrt{18v})^2\sqrt{18v}<32\sqrt v$ for $0<v\le1/100$. To request a seed contrast $t>0$, take $v=(\min(t,1)/64)^2$. The integer $P_2$ and then the integer $L$ are prescribed by the preceding inequalities. All norms in the formula for $L$ involve smooth functions already specified on compact cells; upper bounds can be used in place of exact maxima, and a positive lower bound in place of $m$. Since $P_2$ is integral, $x\mapsto b(x,Lx)$ has period $P_2$. Rescaling this material to period one multiplies frequencies by $P_2$.
+
+\textbf{Scale bounds from the two recipes alone.} To avoid any optimization in the choice of $L$, one can use the following upper bounds. Let
+\[
+    G_0=\sum_{\text{two grating stages}}(8a/b+8\zeta/L_{\rm block}),\qquad
+    D_h=4G_0\big/\sqrt{1-((1+3v)/(1+6v))^2}.
+\]
+Here $b$ is the smoothing radius and $L_{\rm block}=NT$ is one library cell length in (Q1). The normalized bump has sup norm at most $e^{1/3}<2$, by integrating on $[-1/2,1/2]$. Mollification of the step of variation four therefore gives $\|f'\|_\infty\le8/b$. During interpolation, the weight has derivative at most $8/L_{\rm block}$ and the two profiles differ by at most $\zeta$. Hence $\|V'\|_\infty\le G_0$. In the scalarization formulas take
+\[
+ \begin{gathered}
+ m=1/8,\quad M=4,\quad Q=P=3,\quad R=34G_0+26D_h,\\
+ a_-=1/2,\qquad a_+=2,\qquad d=4G_0 .
+ \end{gathered}
+\]
+Indeed $\|\nabla \lambda_i\|\le3G_0$, $|\partial_s\lambda_i|\le2G_0$, $\|\nabla h_i\|\le D_h$, and $1/2\le f_i\le3/2$. The zero-mean periodic primitive on a unit circle has sup norm at most the sup norm of its derivative, by integrating differences from its mean. Applying this also after differentiating in $x$ gives $\|q_i\|_\infty\le3$ and $\|\nabla_xq_i\|_\infty\le6G_0+5D_h$. The two scalar amplitudes defining $\Psi_i$ have gradients with norms summing to at most $10G_0+6D_h$ by the product rule. This bounds its curl and gives the claimed $R$. Finally $\|\partial_s A\|_{\rm op}\le2G_0/(1-3v)^2$, giving $d\le4G_0$. Using these upper bounds in place of exact norms specifies a sufficient scalar oscillation scale entirely from the contrast input.
+
+\textbf{Finite-window stability under smoothing.}
+Suppose $b_n\to b$ in $L^1$ on the unit torus, with common positive lower and upper bounds. Any compact positive frequency interval excluded for $b$ is excluded for all large $n$. Otherwise pick offending modes with $(k_n,\omega_n)\to(k,\omega)$ and magnetic fields $h_n$ of unit $L^2$ norm in periodic gauge. The magnetic energy bounds $\|\curl_{k_n}h_n\|_2$; also $\Div_{k_n}h_n=0$. The Fourier identity and bounded $k_n$ give a uniform $H^1$ bound, so a subsequence converges strongly in $L^2$ to a unit field $h$, with curls converging weakly. For any smooth periodic test $\phi$, $b_n^{-1}\curl_{k_n}\phi\to b^{-1}\curl_k\phi$ strongly in $L^2$ by the common bounds and convergence in measure. The magnetic weak equation (valid for arbitrary tests by the full curl equations) and the divergence condition pass to the limit, yielding a forbidden mode. This supplies both the local $L^1$ smoothing tolerance and the uniform perturbation tolerances used below.
+
+
+\heading{One continuous medium and infinitely many gaps}
+Rescale a smooth scalar seed $s$ to the unit torus. Fix $0<a<b$ strictly inside its positive frequency gap and let $\gamma>0$ be the distance of $[a,b]$ to its full signed spectrum, including zero. Write $\Sigma_r$ for the open $r$-neighborhood of the coordinate cell faces. For an integer $N$ replace a unit-periodic background by $s(Nx)$ on $\Sigma_w$, $w=N^{-1/2}$, to obtain $c_N$. Fix common material bounds $0<m\le c_N,s\le M$.
+
+\textbf{An insertion above any prescribed frequency.}
+The pure seed $s(Nx)$ has spectral distance at least $N\gamma$ from $[Na,Nb]$ in every unit-cell fiber by dilation and period folding. Let $U=(F,H)$ be a unit-energy-norm mode of $c_N$ at $\omega\in[Na,Nb]$ in any Bloch fiber. For a Lipschitz cutoff $\chi$ supported in $\Sigma_w$, the two media agree on its support. The pure seed resolvent and the curl product rule give
+\[
+ \|\chi U\|_{s(N\cdot)}\le (N\gamma)^{-1}\|[\mathcal D_{s(N\cdot)},\chi]U\|_{s(N\cdot)}
+ \le \frac{C}{N\gamma}\big\|\,|\nabla\chi|\,U\big\|_{c_N}.
+\]
+This estimate uses the full first-order domain, which contains the cutoff field even when its divergence is nonzero. Divide the widths between $w/2$ and $w$ into eight equal steps. At each step use a cutoff equal to one on the inner strip, zero off the outer strip, of gradient at most $C/w$. Iterating gives $\|\mathbf1_{\Sigma_{w/2}}U\|_{c_N}\le(C/(N\gamma w))^8=O_s(N^{-4})$.
+
+Multiply $U$ by a cutoff zero on $\Sigma_{w/4}$ and one off $\Sigma_{w/2}$, of gradient at most $C/w$. The resulting field vanishes near every face and extends periodically. Its norm is $1-o(1)$ and its residual at $\omega$ in the periodic fiber of $c_N$ is $O_s(N^{-7/2})$. Consequently every composite frequency in the window is within $O_s(N^{-7/2})$ of the periodic-fiber spectrum. There are $O(N^3)$ positive periodic-fiber frequencies in $[Na-1,Nb+1]$: on periodic solenoidal fields the magnetic form dominates $M^{-1}\|\nabla H\|_2^2$, and min--max gives the Fourier lattice count. In the window of length $(b-a)N$ an interval of length at least $c_s N^{-2}$ avoids those frequencies. Its middle half is at distance at least $c_sN^{-2}/4$ from them and from the window endpoints. For large $N$ this exceeds the residual bound, so the middle half is a complete gap interval.
+
+\textbf{Continuity and retention of the gaps.}
+Start with $b_0=1$. Inductively let the smooth $b_{j-1}$ equal one on $\Sigma_r$ for some $r>0$. For each earlier stage choose a sup-norm tolerance $\tau_i>0$ around $b_i$ that preserves its closed excluded interval $J_i$, as guaranteed by finite-window stability. Set
+\[
+ t_j=2^{-j-1}\min(1,\alpha,\tau_1,\ldots,\tau_{j-1}).
+\]
+Choose a unit-period seed with $\|s-1\|_\infty<t_j$, then choose $N$ so large that $w<r/2$ and the new window lies above $j$ and all earlier windows. Insert the seed as above and retain a closed subinterval $J_j$ of positive length inside the complete gap just obtained. The difference $c_N-b_{j-1}$ is supported on $\overline{\Sigma_w}$ and has sup norm less than $t_j$.
+
+Mollify this difference at radius $h$ on the torus with a positive unit-mass kernel. Multiply it by a smooth factor in $[0,1]$ that vanishes on $\Sigma_h$ and equals one off $\Sigma_{2h}$, then add back $b_{j-1}$. These smooth coefficients converge to $c_N$ in $L^1$ as $h\downarrow0$. Choose $h$ small enough to preserve $J_j$ and keep the change inside $\Sigma_r$. The resulting $b_j$ again equals one on a face collar, and $\|b_j-b_{j-1}\|_\infty<t_j$. All coefficients obey common positive material bounds by the summable budgets.
+
+The uniform limit $\varepsilon$ is continuous, real, positive, unit-periodic, and satisfies $\|\varepsilon-1\|_\infty<\alpha$. For every $i$, $\|\varepsilon-b_i\|_\infty\le\sum_{j>i}t_j<\tau_i$, so $J_i$ stays excluded. The positive magnetic spectrum is unbounded already in the periodic fiber. Infinitely many distinct components of the frequency resolvent are therefore needed to contain the $J_i$ escaping to infinity. Squaring their positive frequencies proves the theorem. $\square$
+
+
+\end{document}

@@ -1,0 +1,99 @@
+\section{Quantitative windows from a weak scalar seed}
+Assume that for every $t>0$ there exists a unit-periodic scalar dielectric
+$s$ with $\|s-1\|_\infty<t$, permeability one, and a complete positive
+frequency gap. Under this hypothesis the continuous dielectric in the base
+proposal can be chosen to satisfy the following stronger conclusion.
+Write $S$ for its positive Maxwell frequency spectrum and $|\cdot|$ for
+Lebesgue measure. For every prescribed contrast $\eta>0$ there is a single
+$\varepsilon\in C(\mathbb T^3)$ with $\inf\varepsilon>0$ and
+$\|\varepsilon-1\|_\infty<\eta$, and disjoint windows
+$W_j=[A_j,B_j]$ tending to infinity, $j\ge2$, such that
+\[
+ |W_j|\ge A_j^{1-1/j},\qquad
+ |S\cap W_j|\le \exp(-A_j^{1-1/j}).
+\]
+At least $c|W_j|$ distinct complete gaps lie entirely in $W_j$ and each
+has frequency width at least $A_j^{-2-1/j}$, for one constant $c>0$
+independent of $j$.
+
+\textbf{One insertion.}
+Take a smooth background equal to one in a cell-face collar $\Sigma_r$.
+Fix $0<w<\min(r/2,1/8)$ before choosing the integer $N$. Insert $s(Nx)$
+in $\Sigma_w$, leaving the background elsewhere, and call the
+coefficient $c_N$. Fix $[a,b]$ strictly inside a seed gap, $0<a<b$, and
+let $\gamma>0$ be its distance from the full signed seed spectrum.
+The pure seed $s(Nx)$ then has resolvent norm at most $(N\gamma)^{-1}$
+throughout $W=[Na,Nb]$ in each unit-cell Bloch fiber by dilation and
+period folding.
+
+Let $U$ be a composite eigenfield at $\omega\in W$ of unit energy norm
+in its Bloch fiber. For $w/2\le u<v\le w$, apply the pure seed
+resolvent to $\chi U$, where $\chi=1$ on $\Sigma_u$, $\chi=0$ off
+$\Sigma_v$, and $|\nabla\chi|\le 2/(v-u)$. The two coefficients agree
+where $\chi$ is nonzero. The first-order curl commutator gives
+\[
+  \|U\|_{\Sigma_u}\le
+  \frac{C}{N\gamma(v-u)}\|U\|_{\Sigma_v}.
+\]
+Here the norms are restricted energy norms and $C$ depends only on the
+common material bounds. Divide $[w/2,w]$ into
+$p=\lfloor N\gamma w/(4C)\rfloor$ equal subintervals. Each step has
+factor at most $1/2$, so $\|U\|_{\Sigma_{w/2}}\le 2^{-p}$. Cut $U$
+off to zero on $\Sigma_{w/4}$, leaving it unchanged off $\Sigma_{w/2}$.
+This field extends periodically, has norm at least $1-2^{-p}$, and its
+periodic-fiber residual is bounded by $C'w^{-1}2^{-p}$. Consequently
+there exist $d,D>0$, fixed before $N$, such that every composite
+frequency in $W$ is within $\rho_N=D e^{-dN}$ of a periodic-fiber
+frequency for large $N$.
+
+Let $P_N$ be the periodic-fiber frequencies of $c_N$ in
+$[Na-1,Nb+1]$. The periodic solenoidal magnetic form dominates
+$M^{-1}\|\nabla H\|_2^2$ for an upper material bound $M$.
+Min--max and the Fourier lattice count give $\#P_N\le C_b N^3$.
+For $\rho_N<1/2$, the compact set
+\[
+ K_N=W\setminus\bigcup_{q\in P_N}(q-2\rho_N,q+2\rho_N)
+\]
+is excluded from all fibers. Its complement in $W$ has length at most
+$4C_bN^3\rho_N$. The set $K_N$ has at most $\#P_N+1$ closed components,
+counting isolated points as intervals of zero length. In particular, the
+components of $K_N$ of length at least
+$\ell_N=|W|/[4(\#P_N+1)]$ have total length at least $|W|/2$ for large
+$N$, and $\ell_N\ge c_{a,b,M}N^{-2}$.
+
+\textbf{One limiting dielectric.}
+Keep $K_N$ in its entirety at each stage. The compactness argument in the
+base proposal for a closed interval also applies to a compact
+set of positive frequencies. Any sequence of offending frequencies in the
+set has a subsequence converging within it. Thus sufficiently small
+$L^1$ changes with common ellipticity bounds preserve the exclusion.
+As in the base construction, mollify the inserted difference and set it to
+zero on a narrower collar, keeping the change from the previous background
+at most $t_j$ in sup norm and supported in $\Sigma_r$. Take a sup-norm
+tolerance $\tau_j>0$ preserving the stage's compact set at the smoothed
+coefficient. Choosing every seed contrast
+$t_j<2^{-j-2}\min(1,\eta,\tau_i\ (i<j))$ preserves every earlier
+compact exclusion in the uniform limit. The first collar and all subsequent
+modifications can be confined to $\Sigma_{1/4}$.
+
+Fix an open ball outside $\overline{\Sigma_{1/4}}$ at the outset. The
+final dielectric equals one there. A vacuum plane-wave Maxwell pair of
+any frequency $\omega>0$ times
+one fixed nonzero smooth cutoff supported in that ball belongs to the
+periodic fiber. Its residual divided by its norm is at most a fixed
+$C_0>0$, by the first-order curl product rule. Thus each
+$\omega>C_0$ is within $C_0$ of the positive final spectrum, and every
+high-frequency complete gap has length at most $2C_0$. The retained
+components of $K_N$ of length at least $\ell_N$ have disjoint interiors
+and total length at least $|W|/2$. They occupy at least $|W|/(4C_0)$
+distinct final gaps of width at least $\ell_N$. At most two extend
+outside $W$.
+
+At stage $j$ the constants $a,b,w,d,D,C_b$ are fixed before $N$.
+Increasing $N$ puts $W$ above every previous window and ensures, with
+$A_j=Na$, that $(b-a)N\ge A_j^{1-1/j}$,
+$4C_bN^3 D e^{-dN}\le \exp(-A_j^{1-1/j})$, and
+$\ell_N\ge A_j^{-2-1/j}$. Taking $|W|\ge16C_0$ absorbs the two
+endpoint gaps in the lower count with $c=1/(8C_0)$. This proves the
+assertions for the final medium. All widths and measures here are in
+frequency.

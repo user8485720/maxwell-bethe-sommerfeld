@@ -1,0 +1,562 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=0.85in,top=0.78in,bottom=0.87in,footskip=0.4in]{geometry}
+\usepackage{xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!62!black,linkcolor=teal!62!black]{hyperref}
+\hypersetup{pdftitle={A proposed counterexample to the three-dimensional Maxwell Bethe--Sommerfeld conjecture},pdfsubject={Continuous scalar periodic dielectrics and complete spectral gaps}}
+\definecolor{ink}{HTML}{183E48}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\small\color{ink}Maxwell gaps for continuous scalar dielectrics}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 0.5pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\curl}{curl}\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\begin{document}
+{\small\color{ink} RESEARCH DRAFT \hfill 26 November 2026}
+
+\vspace{5pt}
+{\LARGE\bfseries A proposed counterexample to the Maxwell\\[2pt]
+Bethe--Sommerfeld conjecture in three dimensions\par}
+
+\vspace{6pt}
+For a positive continuous scalar dielectric of period one in each spatial
+coordinate, with constant magnetic permeability \(\mu=1\), the conjecture
+predicts that all sufficiently high frequencies belong to the spectrum. This
+note gives an argument for a negative answer. The proposed counterexample is
+an existence construction. Its scales are chosen through qualitative spectral
+estimates. It has yet to receive independent specialist review.
+
+\textbf{Claim.} For every \(\eta>0\) there is a real
+\(\varepsilon\in C(\TT^3)\), \(\inf\varepsilon>0\) and
+\(\|\varepsilon-1\|_\infty<\eta\), such that the operator
+\[
+ \mathcal M_\varepsilon H=\curl(\varepsilon^{-1}\curl H),\qquad
+ \Div H=0\quad\text{on }\RR^3
+\]
+has infinitely many complete gaps tending to infinity. A gap excludes every
+Bloch wavevector and both electromagnetic polarizations. Energy and frequency
+are related by \(E=\omega^2\) in units with vacuum wave speed one.
+
+\textbf{Construction.} The first step produces a smooth periodic diagonal
+dielectric arbitrarily close to \(I\) with a complete gap. A symmetry of
+the vector equation gives two simultaneous scalar constraints on its modes.
+One-dimensional spectral thinning and a monotonicity identity exclude all
+solutions of these constraints at a common energy. The tensor is then
+realized to spectral accuracy by a scalar dielectric. Finally, insertion of
+increasingly weak, gapped materials into progressively smaller neighborhoods
+of the cell boundary preserves both continuity and all earlier gaps.
+
+The continuity conjecture and the planar thin-layer method are due in this
+form to \href{https://arxiv.org/html/2611.20188v1}{Ammari, Gao and Qiu,
+\S\S1.3 and 3}. The external one-dimensional input is the uniform estimate
+in \href{https://doi.org/10.4171/JST/186}{Damanik, Fillman and Luki\'c,
+Lemma 3.1}. The steps linking these results for full vector Maxwell are
+derived below.
+
+\textbf{Bloch convention.} For a scalar or matrix permittivity \(b\) with
+\(0<mI\le b\le MI\), the ambient first-order fiber has electric and magnetic
+fields \((F,H)\), energy norm \(\int (F^*bF+|H|^2)\), and action
+\(\mathcal D_b(F,H)=(i b^{-1}\curl H,-i\curl F)\).
+On the quasiperiodic \(H(\curl)\) domains it is self-adjoint by the curl
+adjoint-pair construction. At positive frequencies the divergence constraints
+follow from its equations. In periodic gauge the change in wavevector is a
+bounded additive perturbation. Each magnetic fiber has compact resolvent on
+its solenoidal subspace by the Fourier curl--div identity and the cell
+compact embedding. Thus its positive spectrum comprises eigenvalues. By
+Bloch decomposition, compactness of the Brillouin zone, and first-order
+fiber continuity, exclusion of one positive frequency in every fiber gives
+an open gap for the fixed medium.
+\newpage
+
+
+\heading{Separating both Maxwell polarizations}
+Let \(L=\operatorname{diag}(-1,0,1)\), with diagonal entries \(l_i\), and fix
+real smooth \(T\)-periodic functions \(V_i(x_i)\) of one variable. For a test
+energy \(E\in[1,2]\) set
+\[
+ C=\sum_{j=1}^3 V_j,\qquad B=E-\sum_{j=1}^3 l_j V_j,\qquad
+ D=B I+C L=\operatorname{diag}(b_i),\qquad
+ b_i=E+\sum_{j=1}^3(l_i-l_j)V_j .
+\]
+All potentials in the construction have \(\max_i\|V_i\|_\infty<1/100\).
+Thus \(B\) and all \(b_i\) are bounded below by a positive constant.
+Once \(E\) is chosen, the dielectric is fixed as \(\varepsilon=D/E\).
+The electric-field equation at that energy is \(\curl\curl F=DF\).
+All derivatives below act on the quasiperiodic fields themselves.
+
+\textbf{A necessary condition for a Bloch mode.}
+For \(t\in[-1,1]\), write \(H_i(t)=-\partial_i^2-(t-l_i)V_i\) on the
+line. A nonzero Bloch solution of the vector equation requires at least
+one of the conditions
+\begin{align}
+ &t\in(-1,0)\cup(0,1),\qquad
+ \lambda_i\in\sigma(H_i(t)),\qquad
+ \sum_i\lambda_i=E,\qquad
+ \sum_i\frac{\lambda_i}{t-l_i}=0; \label{eq:separated}\\
+ &t=l_m\quad\text{for some }m,\qquad
+ E\in \sum_{i\ne m}\sigma(H_i(l_m)).
+ \label{eq:pole}
+\end{align}
+The set sum in \eqref{eq:pole} consists of sums of one energy from each of
+the two indicated spectra. The criterion allows all Bloch vectors.
+
+\textit{Proof.}
+Fix the Bloch boundary condition and let \(\mathcal V\) be the solution
+space of \(\curl\curl F=DF\) on that cell. Taking divergence gives
+\(\Div(DF)=0\). The auxiliary system
+\[
+ (\curl\curl-D\nabla\Div(D\,\cdot\,))F=DF
+\]
+is elliptic. Its principal quadratic form at a real covector \(\xi\ne0\)
+is \( |\xi\times u|^2+|\xi\cdot D u|^2\), which is positive definite
+since \(\xi\cdot D\xi>0\). Smooth elliptic regularity on the compact torus
+in periodic gauge gives smooth eigenfields and finite-dimensional
+\(\mathcal V\).
+
+By construction, \(\partial_i b_i=\partial_i B+l_i\partial_i C=0\).
+Consequently \(B\Div F+C\Div(LF)=0\). With \(f=\Div(LF)/B\) this becomes
+\[
+ \Div F=-Cf,\qquad \Div(LF)=Bf.
+\]
+Expanding the second-order commutator componentwise gives
+\[
+ [\curl\curl,L]F
+   =\nabla\Div(LF)-L\nabla\Div F
+   =\nabla(Bf)+L\nabla(Cf)=D\nabla f .
+\]
+Since \(L\) commutes with \(D\) and \(\curl\nabla f=0\), it follows that
+\(\mathcal T F=LF+\nabla f\) belongs to \(\mathcal V\). For
+\(F,G\in\mathcal V\), integration by parts gives
+\(\langle \nabla f,G\rangle_D=0\) in the inner product weighted by \(D\).
+Thus \(\langle\mathcal T F,G\rangle_D=\langle LF,G\rangle_D\).
+The restriction of \(\mathcal T\) is self-adjoint on \(\mathcal V\).
+Whenever this space is nonzero it has an eigenvector \(F\ne0\) with
+\(\mathcal T F=tF\). Its Rayleigh quotient lies in \([-1,1]\) because
+\(D\) and \(L\) are diagonal. In particular, every nonzero Bloch eigenspace
+is tested by this argument, regardless of polarization.
+
+For this eigenvector \((tI-L)F=\nabla f\). Taking divergence gives
+\[
+ -\Delta f=(B+tC)f
+    =\left(E+\sum_i(t-l_i)V_i\right)f .
+\]
+If \(t\ne l_i\) for every \(i\), then \(F_i=(t-l_i)^{-1}\partial_i f\)
+and \(f\ne0\). This last equation and \(\Div F=-Cf\) yield the simultaneous
+scalar equations
+\[
+       \sum_i H_i(t) f=Ef,\qquad
+       \sum_i (t-l_i)^{-1}H_i(t) f=0 .
+\]
+The one-dimensional operators on the component Bloch intervals have a
+joint product eigenbasis on the cell. A nonzero coefficient of \(f\) in
+this basis furnishes three eigenvalues satisfying \eqref{eq:separated}.
+Each belongs to the corresponding whole-line spectrum by Bloch theory.
+
+If \(t=l_m\), then \(\partial_m f=0\). When \(f\ne0\), its scalar equation
+reduces to \(\sum_{i\ne m}H_i(l_m)f=Ef\), which gives \eqref{eq:pole}.
+When \(f=0\), the vector \(F\) has only its \(m\)-component, and \(\Div F=0\)
+implies \(\partial_m F_m=0\). Now \(\curl\curl F=-\Delta F\), so the \(m\)-th
+component again satisfies the same two-variable scalar equation. This
+includes the fibers with zero \(m\)-th Bloch phase. \(\square\)
+
+
+\heading{Excluding energies at the three singular parameters}
+Fix \(0<v\le 1/100\), \((l_1,l_2,l_3)=(-1,0,1)\), and initially set
+\(V_i=0\) with common period one. We construct three smooth real potentials
+of a common, finite period \(T\), each with \(\|V_i\|_\infty<v\). For
+\(t\in[-1,1]\), put
+\[
+ H_i(t)=-\partial_i^2-(t-l_i)V_i,\qquad S_i(t)=\sigma(H_i(t))\subset\RR
+\]
+on the line. Call \(E\in[1,2]\) admissible at \(t\) if there are
+\(\lambda_i\in S_i(t)\) satisfying
+\[
+ E=\sum_{i=1}^3\lambda_i,\qquad
+ \sum_{i=1}^3\lambda_i\prod_{j\ne i}(t-l_j)=0.                 \tag{*}
+\]
+This closed polynomial condition includes every candidate from the separation
+argument. At \(t=l_i\) it requires \(\lambda_i=0\), which belongs to the
+free coordinate spectrum. For \(t\ne l_i\) for all \(i\), the second
+condition is equivalent to \(\sum_i\lambda_i/(t-l_i)=0\).
+
+Two facts allow a finite sequence of exclusions. First, all participating
+\(\lambda_i\) lie in \([-2v,2+4v]\), by the lower form bound and the sum
+condition. For any compact set of parameters \(D\subset[-1,1]\), the
+admissible energies arising from \(t\in D\) form a compact set. Indeed the
+whole-line spectral sets are closed and their Hausdorff distance at \(t,t'\)
+is at most \(v|t-t'|\), by the bounded perturbation estimate. Thus the tuples
+in (*) form a compact set after restricting energies to \([1,2]\). Furthermore,
+if a closed energy interval misses this set, the exclusion survives all
+sufficiently small uniform perturbations of the three potentials, including
+ones of larger period. Otherwise take a convergent subsequence of offending
+tuples and use the spectral perturbation bound
+\(|t-l_i|\|\widetilde V_i-V_i\|_\infty\) to obtain an old admissible tuple.
+
+Second, for a given periodic real potential \(W\), a tolerance \(\zeta>0\),
+a window \([-5,5]\), and a compact coupling interval \(J\subset(0,\infty)\),
+one can perturb \(W\) by less than \(\zeta\) at any sufficiently large integer
+multiple \(T\) of its original period so that, simultaneously for all \(c\in J\),
+\[
+ \operatorname{Leb}\big(\sigma(-\partial^2+c\widetilde W)\cap[-5,5]\big)
+       \le e^{-\sqrt T}.
+\]
+This is \href{https://arxiv.org/pdf/1508.04696}{Damanik, Fillman and
+Luki\'c, Lemma 3.1}, taking their \([\Lambda^{-1},\Lambda]\) to contain \(J\).
+Given several potentials of the same period, take the multiple beyond all
+their thresholds. For a negative coupling of fixed sign apply the lemma to
+the negated potential and undo that sign afterward.
+
+We use only the resulting band-width bound. For fixed \(t\) and index \(n\),
+the \(n\)-th ordered eigenvalue \(\lambda_{i,n}(t,k)\) on the period cell
+is continuous in the Bloch phase \(k\). Its range is an interval. If that
+interval meets \([-3,3]\), the measure bound puts its full diameter below
+\(e^{-\sqrt T}\) for large \(T\), since an interval reaching outside
+\([-5,5]\) would violate the bound. Periodically mollify each perturbed
+potential within \(e^{-\sqrt T}/10\), reducing the initial perturbation
+tolerance if needed. Min--max bounds the eigenvalue displacement by
+\(2e^{-\sqrt T}/10\) on both ends of each band. In particular, each smoothed
+band meeting \([-2v,2+4v]\) has diameter at most \(w=2e^{-\sqrt T}\).
+Uniformly in \(t,k\), only \(C(1+T)\) band indices can meet this energy range,
+by comparison with the free eigenvalues \((2\pi n+k)^2/T^2\) for
+\(k\in[-\pi,\pi]\), \(n\in\ZZ\).
+
+Start with an energy interval inside \((1,2)\). At stage \(i=1,2,3\), work
+at the single parameter \(t=l_i\). The other two scalar operators have
+nonzero couplings of fixed signs. Apply the preceding lemma to both, with
+an arbitrarily small tolerance, a common larger period and then smoothing.
+View the third potential on this same enlarged period. The portion of
+\(S_j(l_i)+S_h(l_i)\) in \([1,2]\), for \(\{j,h\}=\{1,2,3\}\setminus\{i\}\),
+is covered by \(C(1+T)^2\) intervals of length at most \(2w\), using the
+participating-energy bounds. Take \(T\) large enough that their total length is
+smaller than the current energy interval. Retain a closed subinterval of
+positive length in its interior avoiding the compact admissible set at this
+pole. At each stage the perturbations can be chosen smaller than \(v/10\)
+and below all earlier stability tolerances. Shrinking the energy intervals
+at each stage preserves all earlier exclusions.
+
+After these three stages a common closed interval of positive length excludes
+all poles. Compactness of the tuple relation (*) now supplies a
+\(\tau\in(0,1/4)\) such that this interval excludes every \(t\) with
+\(\min_i|t-l_i|\le\tau\). Indeed, otherwise a sequence converging to a pole
+would supply a tuple there. Keep this closed parameter region fixed for the
+remaining stages and protect its exclusion by the preceding stability fact.
+
+\heading{Excluding the two intervals of regular parameters}
+The two closed intervals still to treat are
+\([-1+\tau,-\tau]\) and \([\tau,1-\tau]\). Treat each in one stage. On the
+chosen interval \(D\), all three couplings have fixed signs and absolute
+values in \([\tau,2]\). Apply the uniform thinning lemma separately to the
+three potentials, choosing a common enlarged period \(T\). The total changes,
+including subsequent mollification, are each less than \(v/10\) and below
+the tolerances for all protected parameter regions. Take \(T\) sufficiently
+large in the following estimates.
+
+Suppose an index triple admits a tuple at some \(t_*\in D\), with
+\(E\in[1,2]\), for the new potentials. For this triple use the reference
+eigenvalues \(\beta_i(t)=\lambda_{i,n_i}(t,0)\), with periodic boundary
+conditions. Define
+\[
+ S(t)=\sum_i\beta_i(t),\qquad G(t)=\sum_i\frac{\beta_i(t)}{t-l_i}.
+\]
+At every admissible \(t\) for this triple, possibly at different Bloch
+phases for the three coordinates, the band widths give
+\[
+ |S(t)-E|\le 3w,\qquad |G(t)|\le 3w/\tau .
+\]
+The \(\beta_i\) are \(v\)-Lipschitz by min--max. Since \(D\) has length at
+most one, \(S(t)\ge 1-3w-3v\) throughout \(D\) by using \(t_*\).
+At almost every \(t\), Hellmann--Feynman gives
+\(\beta_i'(t)=-\langle u_i,V_i u_i\rangle\) for a normalized periodic
+eigenfunction \(u_i\) with eigenvalue \(\beta_i(t)\). This applies also to
+ordered eigenvalues almost everywhere by local analytic eigenbranches of
+the bounded affine perturbation. At a crossing only differentiability
+almost everywhere is used. Consequently
+\[
+ \frac{d}{dt}\frac{\beta_i(t)}{t-l_i}
+       =-\frac{\|u_i'\|_2^2}{(t-l_i)^2},\qquad
+ \sum_i\|u_i'\|_2^2
+       = S(t)+\sum_i(t-l_i)\langle u_i,V_i u_i\rangle
+       \ge 1-3w-9v\ge\tfrac12 .
+\]
+As \(|t-l_i|\le2\), \(G'\le-1/8\) almost everywhere on \(D\).
+The function \(G\) is absolutely continuous there, so the part of \(D\)
+with \(|G|\le 3w/\tau\) has diameter at most \(48w/\tau\). Hence all
+admissible energies for this triple are contained in one interval of
+length at most \(6w+144vw/\tau\), using the \(3v\)-Lipschitz bound on \(S\).
+
+There are at most \(C(1+T)^3\) relevant triples. Their total covering length
+tends to zero as \(T\to\infty\) for the already fixed \(\tau\). Choose \(T\)
+so the cover cannot exhaust the current interval, retain a closed subinterval
+of positive length avoiding all admissible tuples on \(D\), and protect it
+at the next stage. After the second regular stage all of \([-1,1]\) is
+covered by protected parameter sets. The five finite perturbations have kept
+all three smooth scalar potentials within \(v\) of zero.
+
+Choose a single \(E_*\) in the final interval and freeze it. The separation
+argument excludes every Bloch mode at this energy for the diagonal
+permittivity
+\[
+ \varepsilon_{ii}(x)
+       =1+E_*^{-1}\sum_j(l_i-l_j)V_j(x_j).
+\]
+The tensor is positive and \(O(v)\)-close to the identity. All potentials
+have the same finite period, so this is one periodic tensor. At fixed
+\(\varepsilon\), openness of the resolvent set gives a nonempty complete
+gap about \(E_*\). This last inference uses only the one frozen dielectric
+and the exclusion at \(E_*\).
+
+
+\heading{A scalar dielectric realizing a three-dimensional tensor gap}
+Let \(B(x)\) be a measurable, real diagonal permittivity on the unit cubic
+torus, with \(\|B-I\|_\infty\le\eta<1/4\), and let the permeability equal
+one. Suppose its full Maxwell operator has a complete positive frequency gap.
+For any closed interval \(J\) of positive length strictly inside that gap,
+there is a smooth periodic scalar permittivity \(b\) such that \(J\) is
+still excluded and \(\|b-1\|_\infty\le C\sqrt{\eta}\), with a universal
+\(C\). A common dilation gives the same conclusion for any cubic period.
+
+\textbf{Approximation by constant tensors on boxes.}
+Replace \(B\) by its averages on successive cubical partitions. The averages
+remain diagonal, obey the same material bounds, and converge in \(L^1\).
+The interval \(J\) survives for a sufficiently fine partition. Indeed, if a
+sequence \(B_\ell\) of these tensors admitted frequencies \(\omega_\ell\in J\)
+at Bloch vectors \(k_\ell\), take a subsequence with
+\((k_\ell,\omega_\ell)\to(k,\omega)\). Normalize the periodic-gauge magnetic
+fields \(h_\ell\) to have cell \(L^2\) norm one. Their magnetic form identity
+bounds \(\|\curl_{k_\ell} h_\ell\|_2\), and
+\(\Div_{k_\ell} h_\ell=0\). The Fourier curl--div identity gives a uniform
+\(H^1\) bound, hence strong \(L^2\) convergence along a subsequence to a
+unit field. For every smooth periodic test field \(\phi\),
+\(B_\ell^{-1}\curl_{k_\ell}\phi\to B^{-1}\curl_k\phi\) in \(L^2\), by the
+material bounds and convergence in measure. The magnetic weak equation gives
+a forbidden fiber mode for \(B\). This proof also gives stability under scalar
+mollification with common positive bounds. Denote the fixed boxwise tensor
+by \(B_0\).
+
+\textbf{A product microstructure.}
+In a box write \(B_0=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)\)
+and \(c=\max_i\lambda_i\). Let \(f_i\) be one-periodic, taking the two values
+\(1\pm\sqrt{1-\lambda_i/c}\) on the two half periods. Its arithmetic mean is
+one and its harmonic mean is \(\lambda_i/c\). In this box put
+\[
+ b_L(x)=c\prod_{i=1}^3 f_i(Lx_i)
+\]
+and extend the assembled cubic cell periodically. Each \(b_L\) is scalar.
+The formula gives uniform positive lower and finite upper bounds independent
+of the boxes and \(L\), and \(\|b_L-1\|_\infty\le C\sqrt{\eta}\).
+In each box use the electric corrector potentials
+\[
+ w_{i,L}(x)=\int_0^{x_i}\frac{\lambda_i}{c f_i(Ls)}\,ds,\qquad
+ K_{i,L}=b_L\nabla w_{i,L}
+    =\lambda_i e_i\prod_{j\ne i}f_j(Lx_j).
+\]
+The potentials converge uniformly on the box to \(x_i\). Their displacement
+fields \(K_{i,L}\) have zero divergence there and weak limit \(\lambda_i e_i\).
+
+\textbf{Exclusion for all Bloch vectors at one finite microstructure scale.}
+Suppose arbitrarily large \(L\) admit modes \((E_L,H_L)\) at
+\(\omega_L\in J\). Extend the physical quasiperiodic fields to \(\RR^3\),
+normalize \(\|H_L\|_{L^2(\mathrm{cell})}=1\), and pass to convergent
+frequencies and Bloch vectors as above. Set \(D_L=b_LE_L\). Elimination of
+the electric field, or integration of the two curl equations against the
+fields on the cell, gives \(\int_{\mathrm{cell}} b_L|E_L|^2=1\).
+Both \(E_L\) and \(D_L\) are therefore locally bounded in \(L^2\).
+The identities
+\[
+ \curl H_L=-i\omega_LD_L,\quad \Div H_L=0,\qquad
+ \curl E_L=i\omega_L H_L,\quad \Div D_L=0
+\]
+bound the magnetic fields in \(H^1_{\mathrm{loc}}\) by the same periodic-gauge
+argument. Along a subsequence \(H_L\to H\) strongly in \(L^2_{\mathrm{loc}}\),
+and \(E_L,D_L\) converge weakly there to \(E,D\). The limits satisfy the two
+curl equations at \(\omega\), are \(k\)-quasiperiodic, and \(H\) has cell norm one.
+
+To identify \(D\), test the pointwise identity
+\(D_L\cdot\nabla w_{i,L}=E_L\cdot K_{i,L}\) against a smooth function
+\(\phi\) compactly supported in a box. The left side converges in distributions
+to \(D\cdot e_i\) by \(\Div D_L=0\) and uniform convergence of the potentials.
+For the right side take a cyclic ordering \(i,j,k'\) of the coordinate indices
+and set \(P_{\ell,L}(s)=\int_0^s(f_\ell(Lt)-1)\,dt\).
+In the box the vector potential below has sup norm \(O(L^{-1})\).
+\[
+ \Psi_L=\lambda_i\big[P_{j,L}(x_j) f_{k'}(Lx_{k'})e_{k'}
+                        -P_{k',L}(x_{k'})e_j\big],\qquad
+ \curl\Psi_L=K_{i,L}-\lambda_i e_i .
+\]
+The curl identity holds distributionally even across individual layers.
+Integration by parts bounds
+\(\left|\int\phi E_L\cdot\curl\Psi_L\right|\) by
+\(\|\curl(\phi E_L)\|_2\|\Psi_L\|_{L^2(\operatorname{supp}\phi)}
+=O_\phi(L^{-1})\).
+It follows that \(D\cdot e_i=\lambda_i E\cdot e_i\) in the box. Since the
+interfaces have zero volume, \(D=B_0 E\) almost everywhere. The global weak
+curl equations now give a nonzero Bloch mode for \(B_0\) at \(\omega\in J\),
+a contradiction. Hence every sufficiently large finite \(L\) retains \(J\).
+Choose one such \(L\) and mollify \(b_L\) on the torus. The stability argument
+above preserves \(J\) for sufficiently small smoothing radius, and a
+nonnegative mollifier preserves the contrast bounds.
+
+
+\heading{One continuous medium with gaps at unbounded energies}
+\textbf{Inserting a single gap.}
+After the preceding construction, a common dilation of the material to the
+unit torus replaces a period \(T\) by period one and multiplies frequencies
+by \(T\). We can therefore choose a scalar seed \(s\) of unit period as
+close to one as desired. Fix a compact frequency interval \([a,b]\), \(0<a<b\),
+inside its gap, with distance \(\gamma>0\) to the signed first-order spectrum
+including zero. Write \(\Sigma_r\) for the open \(r\)-neighborhood of the
+coordinate cell faces on \(\TT^3\). Given a unit-periodic background, replace
+its permittivity by \(s(Nx)\) in \(\Sigma_w\) for a positive integer \(N\)
+and \(w=N^{-1/2}\). Call the composite \(c_N\). Fix common bounds
+\(0<m\le c_N,s\le M\). We show that for all sufficiently large \(N\)
+there is a complete gap inside \([Na,Nb]\).
+
+Dilation and folding of the smaller period into the unit cell put the pure
+seed spectrum at distance at least \(N\gamma\) from this window in every
+fiber. Suppose \(U=(F,H)\) is a normalized eigenfield of the composite at
+\(\omega\in[Na,Nb]\) in some Bloch fiber. For any Lipschitz cutoff \(\chi\)
+supported in \(\Sigma_w\), the seed resolvent and the curl product rule give
+\[
+ \|\chi U\|_{s(N\cdot)}
+ \le (N\gamma)^{-1}\|[\mathcal D_{s(N\cdot)},\chi]U\|_{s(N\cdot)}
+ \le \frac{C}{N\gamma}\big\|\,|\nabla\chi|\,U\big\|_{c_N}.
+\]
+The first-order domain admits the product, including its longitudinal
+part. The two materials agree throughout the support. Take eight nested
+cutoffs between \(\Sigma_{w/2}\) and \(\Sigma_w\), each equal to one on
+the preceding strip with derivative bounded by \(C/w\). Iteration gives
+\[
+     \|\mathbf1_{\Sigma_{w/2}}U\|_{c_N}
+        \le \big(C/(N\gamma w)\big)^8=O_s(N^{-4}).
+\]
+Multiply \(U\) by a cutoff vanishing on \(\Sigma_{w/4}\), equal to one off
+\(\Sigma_{w/2}\), and with gradient bounded by \(C/w\). The result \(u\)
+can be periodically extended from the cell since it vanishes near every
+face. In the periodic fiber \(\|u\|_{c_N}=1-o(1)\) and
+\(\|(\mathcal D_{c_N}(0)-\omega)u\|_{c_N}=O_s(N^{-7/2})\).
+Thus every composite frequency in the window lies within \(O_s(N^{-7/2})\)
+of the periodic-fiber spectrum.
+
+The number of positive frequencies of that periodic fiber below \(Nb\)
+is \(O(N^3)\), uniformly in the background within the material bounds.
+Indeed \(\int c_N^{-1}|\curl H|^2\ge M^{-1}\|\curl H\|_2^2=
+M^{-1}\|\nabla H\|_2^2\) on the periodic solenoidal space. Min--max and
+the Fourier lattice count give the assertion.
+A subinterval of length at least \(c_sN^{-2}\) in \([Na,Nb]\) therefore
+misses the periodic-fiber frequencies. Its middle half has distance at
+least \(c_sN^{-2}/4\) from them. Since \(N^{-7/2}=o(N^{-2})\), this middle
+half misses all Bloch fibers. The construction adapts the cell-boundary
+insertion of \href{https://arxiv.org/html/2611.20188v1}{Ammari, Gao and Qiu, \S3}.
+
+\textbf{Iteration and the \(C^0\) limit.}
+Start with \(b_0=1\). At stage \(j\), the smooth coefficient \(b_{j-1}\)
+equals one on a collar of positive width \(r\). For each earlier compact
+excluded interval \(J_i\), let \(\tau_i>0\) be a sup-norm tolerance around
+\(b_i\) that preserves \(J_i\). Such tolerances follow from the finite-window
+stability proved in the scalar realization. Within fixed material bounds
+that proof works in \(L^1\), which also permits a local smoothing at each step.
+Set
+\[
+ t_j=2^{-j-1}\min(1,\eta,\tau_1,\ldots,\tau_{j-1}),
+\]
+omitting old tolerances for \(j=1\). Choose a scalar seed \(s_j\) with
+\(\|s_j-1\|_\infty<t_j\). Fix this seed first, and then take \(N\) so large
+that \(w<r/2\) and the new gap is above \(j\) and above all earlier chosen
+intervals. The constants in the insertion may depend on the seed at this
+stage. Choose a closed subinterval \(J_j\) of positive length strictly
+inside the new gap. The inserted coefficient differs from \(b_{j-1}\) by
+less than \(t_j\), with support in \(\overline{\Sigma_w}\).
+
+Periodically mollify the difference \(c_N-b_{j-1}\) at radius \(h\) with a
+nonnegative unit-mass kernel. Multiply the result by a smooth cutoff between
+zero and one which is zero on \(\Sigma_h\) and one off \(\Sigma_{2h}\).
+Adding back \(b_{j-1}\) gives a smooth \(b_j\). As \(h\downarrow0\),
+these coefficients tend to \(c_N\) in \(L^1\), since the faces are null
+sets. Select \(h\) small enough that \(J_j\) survives and the entire
+modification stays inside \(\Sigma_r\). Then \(b_j=1\) on a new collar and
+\(\|b_j-b_{j-1}\|_\infty\le t_j\). Choose \(\tau_j\) around this \(b_j\).
+
+The uniform limit \(\varepsilon=\lim_j b_j\) is positive, continuous and
+periodic, with \(\|\varepsilon-1\|_\infty<\eta\). For every \(i\) the
+tail satisfies \(\|\varepsilon-b_i\|_\infty\le\sum_{j>i}t_j<\tau_i\), so
+the final medium excludes every \(J_i\). Its positive spectrum is unbounded
+by magnetic ellipticity and the periodic fiber. Infinitely many distinct gap
+components are therefore necessary to contain the \(J_i\) escaping to
+infinity. Squaring these positive frequency intervals gives the asserted
+gaps of the magnetic operator. \(\square\)
+
+
+\appendix
+\heading{Checks on the scale and the separation identity}
+\textbf{A necessary scale for a weak gap.}
+Normalize the cubic period to one. If \(\|\varepsilon-1\|_\infty\le\delta<1\)
+and a positive frequency \(R\) is excluded, then
+\[
+        R\sqrt{1-\delta}\ge4 \quad\Longrightarrow\quad
+                  \delta R^2\ge 3/32 .
+\]
+In particular the large periods allowed in the thinning step are significant.
+To see the estimate, write
+\(N_r(k)=\#\{n\in\ZZ^3:|2\pi n+k|<r\}\). On the punctured Brillouin torus,
+the number \(m\) of positive Maxwell frequencies below \(R\) is constant.
+Indeed the free solenoidal fiber is bounded away from zero locally there,
+so the min--max comparison gives the same local separation in the dielectric,
+and continuity of the first-order fibers makes the count locally constant.
+The punctured three-torus is connected. Put \(A=R\sqrt{1-\delta}\) and
+\(B=R\sqrt{1+\delta}\). Magnetic min--max and the two free polarizations yield
+\(N_A(k)\le m/2\le N_B(k)\) almost everywhere.
+
+With normalized Brillouin-zone measure, the mean of \(N_r\) is
+\(r^3/(6\pi^2)\). Unfolding its Fourier integral to the ball of radius \(r\)
+gives, for \(j=1,2\),
+\[
+ \widehat N_r(je_1)=
+    \frac{\sin(jr)-jr\cos(jr)}{2\pi^2j^3}.
+\]
+Since \(\max(|\cos r|,|\cos 2r|)\ge1/2\), at least one of these coefficients
+has modulus at least \(r/(32\pi^2)\) for \(r\ge4\). The absolute value of
+each Fourier coefficient of a nonnegative function is at most its mean.
+Apply this to \(m/2-N_A\) and \(N_B-m/2\), using the harmonic for each
+radius separately. Adding gives
+\(B^3-A^3\ge (3/16)(B+A)\). Since
+\((B^3-A^3)/(B+A)\le B^2-A^2=2\delta R^2\), the bound follows.
+
+\textbf{A reproducible finite-dimensional check.}
+The accompanying Python script uses three nonidentical real trigonometric
+potentials and Fourier modes \(-n,\ldots,n\) on each axis of a cube of
+period \(2\pi\). It directly diagonalizes the matrix for the auxiliary
+equation \((\curl\curl-\operatorname{diag}\sum_j(l_i-l_j)V_j)F=EF\).
+Separately it solves the secular equation in each of the two regular
+parameter intervals for every triple of one-dimensional Galerkin eigenvalue
+indices. It compares the ordered energies with multiplicity.
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Comparison & Energies checked & Largest absolute difference\\
+\hline
+\(n=1\), three generic Bloch vectors & 162 & \(9.77\times10^{-15}\)\\
+\(n=2\), three generic Bloch vectors & 750 & \(5.68\times10^{-14}\)\\
+\(n=2\), embedded modes at the three poles & 75 &
+\(2.13\times10^{-14}\)\\
+\hline
+\end{tabular}
+\end{center}
+The calculation checks the algebra of separation for the auxiliary pencil.
+The continuum gap, the choice of a fixed material at one energy, and the
+infinite-scale limit use the arguments in the main text. The script uses
+NumPy and SciPy and requires no external data.
+\end{document}

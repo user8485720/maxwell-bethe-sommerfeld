@@ -1,0 +1,87 @@
+\heading{One continuous medium with gaps at unbounded energies}
+\textbf{Inserting a single gap.}
+After the preceding construction, a common dilation of the material to the
+unit torus replaces a period \(T\) by period one and multiplies frequencies
+by \(T\). We can therefore choose a scalar seed \(s\) of unit period as
+close to one as desired. Fix a compact frequency interval \([a,b]\), \(0<a<b\),
+inside its gap, with distance \(\gamma>0\) to the signed first-order spectrum
+including zero. Write \(\Sigma_r\) for the open \(r\)-neighborhood of the
+coordinate cell faces on \(\TT^3\). Given a unit-periodic background, replace
+its permittivity by \(s(Nx)\) in \(\Sigma_w\) for a positive integer \(N\)
+and \(w=N^{-1/2}\). Call the composite \(c_N\). Fix common bounds
+\(0<m\le c_N,s\le M\). We show that for all sufficiently large \(N\)
+there is a complete gap inside \([Na,Nb]\).
+
+Dilation and folding of the smaller period into the unit cell put the pure
+seed spectrum at distance at least \(N\gamma\) from this window in every
+fiber. Suppose \(U=(F,H)\) is a normalized eigenfield of the composite at
+\(\omega\in[Na,Nb]\) in some Bloch fiber. For any Lipschitz cutoff \(\chi\)
+supported in \(\Sigma_w\), the seed resolvent and the curl product rule give
+\[
+ \|\chi U\|_{s(N\cdot)}
+ \le (N\gamma)^{-1}\|[\mathcal D_{s(N\cdot)},\chi]U\|_{s(N\cdot)}
+ \le \frac{C}{N\gamma}\big\|\,|\nabla\chi|\,U\big\|_{c_N}.
+\]
+The first-order domain admits the product, including its longitudinal
+part. The two materials agree throughout the support. Take eight nested
+cutoffs between \(\Sigma_{w/2}\) and \(\Sigma_w\), each equal to one on
+the preceding strip with derivative bounded by \(C/w\). Iteration gives
+\[
+     \|\mathbf1_{\Sigma_{w/2}}U\|_{c_N}
+        \le \big(C/(N\gamma w)\big)^8=O_s(N^{-4}).
+\]
+Multiply \(U\) by a cutoff vanishing on \(\Sigma_{w/4}\), equal to one off
+\(\Sigma_{w/2}\), and with gradient bounded by \(C/w\). The result \(u\)
+can be periodically extended from the cell since it vanishes near every
+face. In the periodic fiber \(\|u\|_{c_N}=1-o(1)\) and
+\(\|(\mathcal D_{c_N}(0)-\omega)u\|_{c_N}=O_s(N^{-7/2})\).
+Thus every composite frequency in the window lies within \(O_s(N^{-7/2})\)
+of the periodic-fiber spectrum.
+
+The number of positive frequencies of that periodic fiber below \(Nb\)
+is \(O(N^3)\), uniformly in the background within the material bounds.
+Indeed \(\int c_N^{-1}|\curl H|^2\ge M^{-1}\|\curl H\|_2^2=
+M^{-1}\|\nabla H\|_2^2\) on the periodic solenoidal space. Min--max and
+the Fourier lattice count give the assertion.
+A subinterval of length at least \(c_sN^{-2}\) in \([Na,Nb]\) therefore
+misses the periodic-fiber frequencies. Its middle half has distance at
+least \(c_sN^{-2}/4\) from them. Since \(N^{-7/2}=o(N^{-2})\), this middle
+half misses all Bloch fibers. The construction adapts the cell-boundary
+insertion of \href{https://arxiv.org/html/2611.20188v1}{Ammari, Gao and Qiu, \S3}.
+
+\textbf{Iteration and the \(C^0\) limit.}
+Start with \(b_0=1\). At stage \(j\), the smooth coefficient \(b_{j-1}\)
+equals one on a collar of positive width \(r\). For each earlier compact
+excluded interval \(J_i\), let \(\tau_i>0\) be a sup-norm tolerance around
+\(b_i\) that preserves \(J_i\). Such tolerances follow from the finite-window
+stability proved in the scalar realization. Within fixed material bounds
+that proof works in \(L^1\), which also permits a local smoothing at each step.
+Set
+\[
+ t_j=2^{-j-1}\min(1,\eta,\tau_1,\ldots,\tau_{j-1}),
+\]
+omitting old tolerances for \(j=1\). Choose a scalar seed \(s_j\) with
+\(\|s_j-1\|_\infty<t_j\). Fix this seed first, and then take \(N\) so large
+that \(w<r/2\) and the new gap is above \(j\) and above all earlier chosen
+intervals. The constants in the insertion may depend on the seed at this
+stage. Choose a closed subinterval \(J_j\) of positive length strictly
+inside the new gap. The inserted coefficient differs from \(b_{j-1}\) by
+less than \(t_j\), with support in \(\overline{\Sigma_w}\).
+
+Periodically mollify the difference \(c_N-b_{j-1}\) at radius \(h\) with a
+nonnegative unit-mass kernel. Multiply the result by a smooth cutoff between
+zero and one which is zero on \(\Sigma_h\) and one off \(\Sigma_{2h}\).
+Adding back \(b_{j-1}\) gives a smooth \(b_j\). As \(h\downarrow0\),
+these coefficients tend to \(c_N\) in \(L^1\), since the faces are null
+sets. Select \(h\) small enough that \(J_j\) survives and the entire
+modification stays inside \(\Sigma_r\). Then \(b_j=1\) on a new collar and
+\(\|b_j-b_{j-1}\|_\infty\le t_j\). Choose \(\tau_j\) around this \(b_j\).
+
+The uniform limit \(\varepsilon=\lim_j b_j\) is positive, continuous and
+periodic, with \(\|\varepsilon-1\|_\infty<\eta\). For every \(i\) the
+tail satisfies \(\|\varepsilon-b_i\|_\infty\le\sum_{j>i}t_j<\tau_i\), so
+the final medium excludes every \(J_i\). Its positive spectrum is unbounded
+by magnetic ellipticity and the periodic fiber. Infinitely many distinct gap
+components are therefore necessary to contain the \(J_i\) escaping to
+infinity. Squaring these positive frequency intervals gives the asserted
+gaps of the magnetic operator. \(\square\)

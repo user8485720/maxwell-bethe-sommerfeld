@@ -1,0 +1,6 @@
+Checked unconditional theorem: Maxwell.continuousDielectricCounterexample. Axioms: [propext,
+ Quot.sound,
+ Classical.choice]
+real 10.66
+user 6.88
+sys 3.02
