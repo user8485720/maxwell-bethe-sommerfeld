@@ -1,16 +1,17 @@
-# 3D Maxwell–Bethe–Sommerfeld counterexample for continuous scalar dielectrics
+# Maxwell–Bethe–Sommerfeld counterexamples in every spatial dimension n ≥ 3
 
-**A single continuous scalar dielectric in three dimensions has infinitely many complete Maxwell spectral gaps at arbitrarily high frequencies.** Each gap excludes every Bloch wavevector and polarization of the full vector Maxwell operator on ℝ³ at unit magnetic permeability. For every `α > 0`, the dielectric can be chosen positive, real, ℤ³-periodic and within `α` of vacuum in the uniform norm. Its spectrum therefore contains no half-line. [Lean counterexample](Maxwell/Counterexample.lean)
+**Lean proves that in every spatial dimension $n\ge 3$, a single continuous periodic scalar dielectric can have infinitely many complete Maxwell spectral gaps at arbitrarily high frequencies.** For every $\alpha>0$, the dielectric $\varepsilon$ can be chosen real, positive and $\mathbb Z^n$-periodic with $\|\varepsilon-1\|_\infty<\alpha$. Each gap excludes every Bloch wavevector and polarization, so the whole-space spectrum contains no half-line. The proof uses unit magnetic permeability, an electric one-form and a closed magnetic two-form. [All-dimensional Lean theorem](higher-dimensions/lean/MaxwellND/Counterexample.lean) · [Manuscript (PDF)](higher-dimensions/maxwell-higher-dimensions.pdf) · [Verification](higher-dimensions/lean/audit/README.md)
 
-Ammari, Gao and Qiu developed the thin-layer construction for planar transverse-electric modes and announced a three-dimensional extension. In §1.3(ii) they separately conjectured that every **continuous** positive periodic scalar dielectric in three dimensions has a Maxwell spectrum containing a half-line. This repository gives a Lean proof of the direct negation of that conjecture. Part (i) concerns planar matrix coefficients. [Original conjecture and operator](https://arxiv.org/html/2611.20188v1#S1.SS3)
+**The 3D case settles the original continuous-dielectric conjecture in the negative.** Ammari, Gao and Qiu conjectured in §1.3(ii) that every continuous, positive, periodic scalar dielectric in three dimensions has a Maxwell spectrum containing a half-line. In 3D the Hodge star identifies the differential-form operator with the classical vector operator $\operatorname{curl}(\varepsilon^{-1}\operatorname{curl} H)$ on divergence-free fields. The gaps above therefore give a counterexample for precisely the operator in their conjecture. [Original conjecture](https://arxiv.org/html/2611.20188v1#S1.SS3) · [3D equivalence](higher-dimensions/lean/MaxwellND/Three.lean) · [Direct Lean disproof](Maxwell/Counterexample.lean)
 
-**The counterexample also extends to every spatial dimension $n\ge3$.** In the differential-form Maxwell system, an electric one-form couples to a closed magnetic two-form. For each dimension and contrast tolerance, Lean proves the existence of a single continuous scalar dielectric with infinitely many bounded gaps. The Hodge star recovers the classical 3D operator above. [Higher-dimensional manuscript and proof](higher-dimensions/README.md) · [Final Lean theorem](higher-dimensions/lean/MaxwellND/Counterexample.lean) · [Target audit](higher-dimensions/lean/audit/all-dimensions.txt)
+Ammari, Gao and Qiu developed thin-layer induction for planar transverse-electric modes and announced a three-dimensional extension. Part (i) of their conjecture concerns planar matrix coefficients. [All-dimensional proof guide](higher-dimensions/lean/README.md) · [3D manuscript (PDF)](paper/maxwell-gaps.pdf) · [3D LaTeX source](paper/maxwell-gaps.tex) · [3D audit](audit/README.md) · [Numerical supplement](supplement/README.md) · [Archive](archive/README.md)
 
-Read the [research manuscript (PDF)](paper/maxwell-gaps.pdf) or its [LaTeX source](paper/maxwell-gaps.tex). The [final audit](audit/README.md) records how the mathematical target, clean build, axiom checks and kernel replay were verified. The [supplement](supplement/README.md) describes the numerical diagnostics, and the [archive](archive/README.md) preserves the earlier manuscripts and packaged source.
-
-The two Lean statements are
+The main theorem and the two classical 3D declarations are
 
 ```lean
+MaxwellND.allDimensionsCounterexample :
+  MaxwellND.AllDimensionsCounterexample
+
 Maxwell.continuousDielectricCounterexample :
   Maxwell.ContinuousDielectricCounterexample
 
@@ -20,11 +21,11 @@ Maxwell.not_continuous_scalar_maxwell_halfLine :
     (∀ x, 0 < ε x) → ∃ R : ℝ, Set.Ici R ⊆ Maxwell.RealSpectrum ε
 ```
 
-## What the statement means
+## The classical 3D operator
 
 The operator is curl (ε⁻¹ curl H) with magnetic permeability one. It acts on divergence-free, complex, vector-valued L² fields on all of ℝ³. Its domain uses distributional curls. An energy belongs to the real resolvent precisely when the shifted operator is bijective with a bounded inverse in the physical L² norm. The energy variable is squared angular frequency. Each positive-width interval in positive energy therefore yields a positive-width frequency interval by taking square roots. As a control, the library also proves that the spectrum for every positive constant dielectric is the entire nonnegative half-line. [Operator](Maxwell/Operator.lean) · [Statement](Maxwell/Statement.lean) · [Homogeneous spectrum](Maxwell/SeedScaling.lean)
 
-## Proof guide
+## 3D proof guide
 
 | Step | Result and source |
 |---|---|
