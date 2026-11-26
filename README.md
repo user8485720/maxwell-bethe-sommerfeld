@@ -1,10 +1,12 @@
-# The Maxwell–Bethe–Sommerfeld conjecture for continuous scalar dielectrics
+# 3D Maxwell–Bethe–Sommerfeld counterexample for continuous scalar dielectrics
 
-**The Maxwell–Bethe–Sommerfeld conjecture for continuous scalar dielectrics in three dimensions is false.** For every `α > 0` there exists one positive, continuous, real, ℤ³-periodic dielectric within `α` of vacuum in the uniform norm whose whole-space magnetic Maxwell spectrum has infinitely many distinct gaps at arbitrarily high energies. The proof includes all quasimomenta and polarizations at unit magnetic permeability. Lean also proves the direct negation of the half-line claim in §1.3(ii). Part (i) asks a separate question about planar matrix coefficients. [Original conjecture and operator](https://arxiv.org/html/2611.20188v1#S1.SS3)
+**A single continuous scalar dielectric in three dimensions has infinitely many complete Maxwell spectral gaps at arbitrarily high frequencies.** Each gap excludes every Bloch wavevector and polarization of the full vector Maxwell operator on ℝ³ at unit magnetic permeability. For every `α > 0`, the dielectric can be chosen positive, real, ℤ³-periodic and within `α` of vacuum in the uniform norm. Its spectrum therefore contains no half-line. [Lean counterexample](Maxwell/Counterexample.lean)
+
+Ammari, Gao and Qiu developed the thin-layer construction for planar transverse-electric modes and announced a three-dimensional extension. In §1.3(ii) they separately conjectured that every **continuous** positive periodic scalar dielectric in three dimensions has a Maxwell spectrum containing a half-line. This repository gives a Lean proof of the direct negation of that conjecture. Part (i) concerns planar matrix coefficients. [Original conjecture and operator](https://arxiv.org/html/2611.20188v1#S1.SS3)
 
 Read the [research manuscript (PDF)](paper/maxwell-gaps.pdf) or its [LaTeX source](paper/maxwell-gaps.tex). The [final audit](audit/README.md) records how the mathematical target, clean build, axiom checks and kernel replay were verified. The [supplement](supplement/README.md) describes the numerical diagnostics, and the [archive](archive/README.md) preserves the earlier manuscripts and packaged source.
 
-[Counterexample.lean](Maxwell/Counterexample.lean) contains the unconditional theorem and the direct negation of the conjecture.
+The two Lean statements are
 
 ```lean
 Maxwell.continuousDielectricCounterexample :
