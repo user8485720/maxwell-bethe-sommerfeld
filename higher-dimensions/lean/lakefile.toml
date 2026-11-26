@@ -1,0 +1,11 @@
+name = "maxwellND"
+version = "0.1.0"
+defaultTargets = ["MaxwellND"]
+
+[[require]]
+name = "maxwell"
+git = "https://github.com/user8485720/maxwell-bethe-sommerfeld"
+rev = "981ee416bfb9b23dcac84f236a2ab6e20299e78e"
+
+[[lean_lib]]
+name = "MaxwellND"

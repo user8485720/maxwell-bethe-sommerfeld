@@ -1,0 +1,19 @@
+'MaxwellND.threeDimensionalCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.exists_hill_seed_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.weakCodifferential_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.realSpectrum_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.isClosed_spectrum_graph_of_uniform_ellipticity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.Cell.polynomial_frequency_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.Physical.plane_corrector_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.Cell.diagonalPairRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.Cell.eq_zero_of_diagonalPair_of_smoothRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MaxwellND.Cell.eventually_noPair_oscillatoryMaterial_of_slowMaterial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MaxwellND.Cell.periodic_quasimode_of_sharp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.Cell.exists_periodic_frequency_near_scalar_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.counterexample_of_scalarCellSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.allDimensionsCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellND.not_eventual_halfLine' depends on axioms: [propext, Classical.choice, Quot.sound]

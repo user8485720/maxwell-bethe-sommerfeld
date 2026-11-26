@@ -1,0 +1,125 @@
+ℹ [7890/7905] Built MaxwellND.Symbol (3.5s)
+info: MaxwellND/Symbol.lean:116:0: 'MaxwellND.Symbol.electric_delta_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/Symbol.lean:117:0: 'MaxwellND.Symbol.magnetic_hodge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/Symbol.lean:118:0: 'MaxwellND.Symbol.magnetic_d_delta_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7891/7905] Built MaxwellND.Operator (13s)
+✔ [7892/7907] Built MaxwellND.Insertion (7.8s)
+✔ [7893/7907] Built MaxwellND.Multiplier (5.6s)
+✔ [7894/7913] Built MaxwellND.Separation (19s)
+✔ [7895/7913] Built MaxwellND.Green (7.9s)
+✔ [7897/7920] Built MaxwellND.Resolvent (19s)
+✔ [7899/7920] Built MaxwellND.Cell (30s)
+✔ [7902/7942] Built MaxwellND.Coercive (31s)
+✔ [7903/7942] Built MaxwellND.Floquet (17s)
+✔ [7904/7942] Built MaxwellND.BlochSeparation (44s)
+✔ [7907/7942] Built MaxwellND.Constitutive (9.5s)
+✔ [7908/7942] Built MaxwellND.ScalarCorrector (3.8s)
+✔ [7909/7942] Built MaxwellND.CellCompact (14s)
+✔ [7911/7942] Built MaxwellND.Stability (12s)
+✔ [7912/7942] Built MaxwellND.Chambers (3.3s)
+✔ [7913/7942] Built MaxwellND.Apriori (11s)
+✔ [7914/7942] Built MaxwellND.FloquetForms (7.4s)
+✔ [7915/7942] Built MaxwellND.FloquetCell (7.6s)
+✔ [7917/7942] Built MaxwellND.SpatialFourier (7.5s)
+✔ [7918/7942] Built MaxwellND.Collar (17s)
+✔ [7919/7942] Built MaxwellND.Statement (2.9s)
+ℹ [7920/7942] Built MaxwellND.PhysicalCorrector (8.1s)
+info: MaxwellND/PhysicalCorrector.lean:648:0: 'MaxwellND.Physical.corrector_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/PhysicalCorrector.lean:649:0: 'MaxwellND.Physical.bloch_corrector_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/PhysicalCorrector.lean:650:0: 'MaxwellND.Physical.plane_corrector_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7921/7942] Built MaxwellND.BlochCompression (17s)
+✔ [7922/7942] Built MaxwellND.CellProjection (13s)
+✔ [7924/7942] Built MaxwellND.Unbounded (12s)
+✔ [7925/7942] Built MaxwellND.CompactCore (16s)
+✔ [7926/7942] Built MaxwellND.FiniteInsertion (5.5s)
+✔ [7927/7942] Built MaxwellND.PeriodFolding (12s)
+✔ [7928/7942] Built MaxwellND.FloquetExclusion (8.1s)
+✔ [7929/7942] Built MaxwellND.GapTransfer (10s)
+✔ [7930/7942] Built MaxwellND.PhysicalCellCorrector (12s)
+✔ [7931/7942] Built MaxwellND.Reduction (4.8s)
+✔ [7932/7942] Built MaxwellND.CompressedSeed (8.6s)
+✔ [7933/7970] Built MaxwellND.Smoothing (9.3s)
+✔ [8019/8070] Built MaxwellND.CellEstimate (14s)
+✔ [8020/8070] Built MaxwellND.IntervalCover (5.4s)
+✔ [8021/8070] Built MaxwellND.CellProfiles (11s)
+✔ [8023/8070] Built MaxwellND.RegularCover (11s)
+✔ [8025/8070] Built MaxwellND.Regularity (8.8s)
+✔ [8026/8070] Built MaxwellND.FormRepresentation (5.3s)
+✔ [8027/8070] Built MaxwellND.ScalarDimension (18s)
+✔ [8028/8070] Built MaxwellND.SeedResidual (12s)
+✔ [8029/8070] Built MaxwellND.GaugeTransfer (6.9s)
+✔ [8030/8070] Built MaxwellND.CutoffProduct (18s)
+ℹ [8031/8070] Built MaxwellND.SmoothFourierSeries (15s)
+info: MaxwellND/SmoothFourierSeries.lean:338:0: 'MaxwellND.Cell.exists_smooth_periodic_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/SmoothFourierSeries.lean:339:0: 'MaxwellND.Cell.physicalCoefficients_covD_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8033/8070] Built MaxwellND.PlaneCell (16s)
+info: MaxwellND/PlaneCell.lean:311:0: 'MaxwellND.Cell.moving_correctors_of_oscillatoryMaterial' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8034/8070] Built MaxwellND.CellMass (13s)
+✔ [8035/8070] Built MaxwellND.SmoothComposite (11s)
+✔ [8036/8070] Built MaxwellND.RegularityDifference (15s)
+✔ [8037/8070] Built MaxwellND.ElectricDimension (16s)
+✔ [8039/8073] Built MaxwellND.GaugePair (10s)
+✔ [8040/8073] Built MaxwellND.PeriodicComparison (33s)
+ℹ [8041/8073] Built MaxwellND.ScalarGap (9.2s)
+info: MaxwellND/ScalarGap.lean:178:0: 'MaxwellND.Cell.eventually_noPair_oscillatoryMaterial_of_slowMaterial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8042/8073] Built MaxwellND.PhysicalSeedEstimate (6.0s)
+✔ [8043/8073] Built MaxwellND.NestedCutoff (6.4s)
+✔ [8044/8073] Built MaxwellND.StripFamily (5.5s)
+✔ [8045/8073] Built MaxwellND.RegularitySobolev (9.1s)
+✔ [8047/8075] Built MaxwellND.RegularAdmission (6.9s)
+✔ [8049/8075] Built MaxwellND.RegularityMaterial (9.4s)
+✔ [8051/8075] Built MaxwellND.Gratings (5.8s)
+✔ [8054/8075] Built MaxwellND.SharpCollar (7.8s)
+✔ [8055/8075] Built MaxwellND.CellInsertion (6.2s)
+✔ [8056/8076] Built MaxwellND.SeedBudgets (15s)
+✔ [8059/8076] Built MaxwellND.RegularitySmoothMaterial (18s)
+✔ [8060/8077] Built MaxwellND.PoleCover (15s)
+✔ [8062/8077] Built MaxwellND.SharpQuasimode (62s)
+ℹ [8063/8077] Built MaxwellND.HillSeed (71s)
+info: MaxwellND/HillSeed.lean:151:0: 'MaxwellND.exists_hill_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8084/8099] Built MaxwellND.StripQuasimode (72s)
+✔ [8085/8099] Built MaxwellND.LocalizedPairs (39s)
+ℹ [8086/8099] Built MaxwellND.Three (47s)
+info: MaxwellND/Three.lean:186:0: 'MaxwellND.Three.realSpectrum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8087/8099] Built MaxwellND.JointAdmission (60s)
+✔ [8088/8099] Built MaxwellND.ThreeCounterexample (6.2s)
+✔ [8089/8099] Built MaxwellND.DiagonalCellExclusion (9.5s)
+✔ [8090/8099] Built MaxwellND.Dilation (8.6s)
+✔ [8091/8099] Built MaxwellND.DiagonalWeakExclusion (6.8s)
+✔ [8092/8099] Built MaxwellND.ScalarSeed (5.5s)
+✔ [8093/8099] Built MaxwellND.DiagonalRegularity (6.2s)
+✔ [8094/8099] Built MaxwellND.SeedStrip (6.5s)
+✔ [8095/8099] Built MaxwellND.CompressedScalarCellSeed (6.6s)
+✔ [8096/8099] Built MaxwellND.SeedInsertion (5.0s)
+✔ [8097/8099] Built MaxwellND.Counterexample (4.6s)
+✔ [8098/8099] Built MaxwellND (4.7s)
+Build completed successfully (8099 jobs).
+
+Final verification after removing a trailing space and an empty final line.
+ℹ [7898/8013] Replayed MaxwellND.Symbol
+info: MaxwellND/Symbol.lean:116:0: 'MaxwellND.Symbol.electric_delta_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/Symbol.lean:117:0: 'MaxwellND.Symbol.magnetic_hodge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/Symbol.lean:118:0: 'MaxwellND.Symbol.magnetic_d_delta_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7913/8013] Replayed MaxwellND.PhysicalCorrector
+info: MaxwellND/PhysicalCorrector.lean:648:0: 'MaxwellND.Physical.corrector_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/PhysicalCorrector.lean:649:0: 'MaxwellND.Physical.bloch_corrector_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/PhysicalCorrector.lean:650:0: 'MaxwellND.Physical.plane_corrector_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8033/8099] Replayed MaxwellND.HillSeed
+info: MaxwellND/HillSeed.lean:151:0: 'MaxwellND.exists_hill_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8038/8099] Replayed MaxwellND.PlaneCell
+info: MaxwellND/PlaneCell.lean:311:0: 'MaxwellND.Cell.moving_correctors_of_oscillatoryMaterial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8078/8099] Replayed MaxwellND.Three
+info: MaxwellND/Three.lean:186:0: 'MaxwellND.Three.realSpectrum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8080/8099] Built MaxwellND.GapTransfer (15s)
+ℹ [8087/8099] Replayed MaxwellND.ScalarGap
+info: MaxwellND/ScalarGap.lean:178:0: 'MaxwellND.Cell.eventually_noPair_oscillatoryMaterial_of_slowMaterial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8088/8099] Built MaxwellND.SmoothFourierSeries (15s)
+info: MaxwellND/SmoothFourierSeries.lean:338:0: 'MaxwellND.Cell.exists_smooth_periodic_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MaxwellND/SmoothFourierSeries.lean:339:0: 'MaxwellND.Cell.physicalCoefficients_covD_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8099 jobs).
+
+All 83 compiled module files are byte-for-byte identical across both builds.

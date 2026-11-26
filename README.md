@@ -4,6 +4,8 @@
 
 Ammari, Gao and Qiu developed the thin-layer construction for planar transverse-electric modes and announced a three-dimensional extension. In §1.3(ii) they separately conjectured that every **continuous** positive periodic scalar dielectric in three dimensions has a Maxwell spectrum containing a half-line. This repository gives a Lean proof of the direct negation of that conjecture. Part (i) concerns planar matrix coefficients. [Original conjecture and operator](https://arxiv.org/html/2611.20188v1#S1.SS3)
 
+**The counterexample also extends to every spatial dimension $n\ge3$.** In the differential-form Maxwell system, an electric one-form couples to a closed magnetic two-form. For each dimension and contrast tolerance, Lean proves the existence of a single continuous scalar dielectric with infinitely many bounded gaps. The Hodge star recovers the classical 3D operator above. [Higher-dimensional manuscript and proof](higher-dimensions/README.md) · [Final Lean theorem](higher-dimensions/lean/MaxwellND/Counterexample.lean) · [Target audit](higher-dimensions/lean/audit/all-dimensions.txt)
+
 Read the [research manuscript (PDF)](paper/maxwell-gaps.pdf) or its [LaTeX source](paper/maxwell-gaps.tex). The [final audit](audit/README.md) records how the mathematical target, clean build, axiom checks and kernel replay were verified. The [supplement](supplement/README.md) describes the numerical diagnostics, and the [archive](archive/README.md) preserves the earlier manuscripts and packaged source.
 
 The two Lean statements are
@@ -33,6 +35,8 @@ The operator is curl (ε⁻¹ curl H) with magnetic permeability one. It acts on
 | Retain infinitely many gaps in one medium | At each stage, bound the next perturbation so that all earlier closed resolvent intervals survive. The uniform limit is continuous, periodic and positive. Unboundedness of the physical spectrum places the escaping intervals in infinitely many distinct resolvent components. [Continuity](Maxwell/Continuity.lean) · [HighEnergy](Maxwell/HighEnergy.lean) · [Limit](Maxwell/Limit.lean) · [Statement](Maxwell/Statement.lean) |
 
 ## Reproduce the checks
+
+The commands below run in the repository root and verify the classical 3D result. To check the all-dimensional theorem, change to `higher-dimensions/lean`, run `lake build`, then `lake env lean CheckAllDimensions.lean`. [Full extension audit commands](higher-dimensions/lean/README.md)
 
 Use Lean 4.27.0 and the exact Mathlib and transitive dependency revisions in [lake-manifest.json](lake-manifest.json). With those dependencies available, run the following from the directory containing `lakefile.toml`.
 

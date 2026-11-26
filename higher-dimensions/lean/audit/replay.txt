@@ -1,0 +1,2 @@
+Rechecked 2754 safe MaxwellND declarations in a fresh Mathlib and three-dimensional Maxwell environment. Shared compiler-generated theorems rechecked under fresh names: [AddMemClass.toAddSemigroup.congr_simp,
+ MeasureTheory.Lp.compMeasurePreserving.congr_simp]. Compiler-only unsafe or partial declarations omitted by Lean.Replay: [MaxwellND.Cell.CellSobolev._unsafe_rec]

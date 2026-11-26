@@ -1,0 +1,800 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.05in,top=.87in,bottom=.93in]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164651}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Complete Maxwell gaps in every spatial dimension at least three},pdfauthor={Maxwell formalization project}}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[L]{\footnotesize\color{ink}Maxwell gaps in dimension three and above}\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\refo}{\href{https://github.com/user8485720/maxwell-bethe-sommerfeld/tree/981ee416bfb9b23dcac84f236a2ab6e20299e78e}{audited three-dimensional source}}
+\begin{document}
+\begin{center}
+{\small\scshape Research draft $\cdot$ 26 November 2026}\par\vspace{0.85em}
+{\LARGE\bfseries Complete Maxwell spectral gaps\\[2pt]in every spatial dimension $n\ge3$}\par\vspace{0.55em}
+{\normalsize Electric one-forms, magnetic flux two-forms and a continuous scalar permittivity}
+\end{center}
+\begin{abstract}
+For every fixed spatial dimension $n\ge3$ and every $\alpha>0$, we construct a single positive, continuous, $\Z^n$-periodic scalar permittivity within $\alpha$ of vacuum for which the Maxwell spectrum has infinitely many bounded gaps at arbitrarily high energies. The electric field is a one-form and magnetic flux is a closed two-form. In three dimensions the Hodge star gives the usual vector Maxwell operator. We give the four-dimensional construction in detail and then prove the dimension-dependent bounds. A diagonal auxiliary medium separates into axial Hill equations. A rapidly oscillating scalar medium inherits an excluded interval for all Bloch phases. In a cell compressed by $N$, the periodic frequency count is $O(N^n)$ and localization has frequency error $O(N^{1/2-n})$. These bounds allow successive insertions of gaps that survive in one uniformly convergent sequence of dielectrics. The accompanying Lean proof verifies the whole-space conclusion for every $n\ge3$.
+\end{abstract}
+
+\section{Statement and choice of Maxwell system}
+We keep the electric field $E$ as a one-form and the magnetic flux $B$ as a two-form. Let $d$ denote the exterior derivative and $\delta=d^*$ its Euclidean $L^2$ adjoint, with complex coefficients. For a medium $c$ with $0<m\le c\le M<\infty$, let
+\[
+ \mathcal B=\{ B\in L^2(\R^4;\Lambda^2):dB=0\},\qquad
+ q_c(B)=\int_{\R^4} c^{-1}|\delta B|^2,\qquad
+ \mathcal V=\{B\in\mathcal B:\delta B\in L^2\}.
+\]
+The nonnegative self-adjoint operator of this closed form is denoted by $A_c$. Its differential expression is $d(c^{-1}\delta B)$. All domain conditions use distributions. This is a specialization of the differential-form Maxwell system \cite{forms}. In three spatial dimensions the Hodge star identifies the closed flux two-form with a divergence-free magnetic vector and takes $A_c$ to $\operatorname{curl}(c^{-1}\operatorname{curl})$. In four spatial dimensions a fixed nonzero wave covector has a three-dimensional transverse polarization space. We use the entire Maxwell system.
+
+\begin{theorem}\label{thm:four}
+For every $\alpha>0$ there exists a real, positive, continuous, $\Z^4$-periodic scalar function $c$ with $\|c-1\|_\infty<\alpha$ for which $\R\setminus\sigma(A_c)$ has infinitely many distinct bounded components in $(0,\infty)$ at arbitrarily high energies. Each contains a closed interval of positive length. Equivalently there are infinitely many complete frequency gaps at arbitrarily high frequencies, with energy equal to squared frequency.
+\end{theorem}
+
+Ammari, Gao and Qiu developed thin-layer induction for planar transverse-electric modes and formulated a continuous-dielectric conjecture in $\R^3$ \cite{agq}. The three-dimensional construction \cite{three} provides a one-dimensional grating result with arbitrary polynomial width budgets. Here the proof uses that result as a lemma. Both the auxiliary permittivity and the final scalar medium are constructed on four-dimensional cells. The diagonal separation, passage to scalar permittivity, and frequency count must control every Bloch fiber in four variables.
+
+\section{The cell operator and the physical spectrum}\label{sec:block}
+Let $\T_P^4=(\R/P\Z)^4$. On periodic representatives of Bloch fields with wavevector $k$, set $d_k=d+i k\wedge$ and $\delta_k=d_k^*$. At index $n\in\Z^4$ their symbols are $i\xi\wedge$ and $-i\iota_\xi$, where $\xi=2\pi n/P+k$ and $\iota_\xi$ is contraction. The exterior-algebra identity
+\begin{equation}\label{eq:hodge-four}
+ |\xi\wedge u|^2+|\iota_\xi u|^2=|\xi|^2|u|^2
+\end{equation}
+follows by splitting $u$ into its components parallel and perpendicular to a unit covector. For $\xi\ne0$, the closed two-forms at $\xi$ are $\xi\wedge v$, $v\perp\xi$, with dimension three. At $\xi=0$ all six constant two-form components are retained in the periodic magnetic space.
+
+\begin{lemma}\label{lem:block}
+For a bounded, uniformly positive periodic scalar permittivity $c$, on $L^2_c(\Lambda^1)\oplus L^2(\Lambda^2)$ the full cell operator
+\[
+ M_k(c)(E,B)=(c^{-1}\delta_k B,d_k E),\qquad
+ \|(E,B)\|_c^2=\int\bigl(c|E|^2+|B|^2\bigr),
+\]
+is self-adjoint on the product of the two maximal graph domains. Its nonzero spectrum is discrete and consists of the signed square roots of the positive magnetic eigenvalues on $\ker d_k$. For a compact interval of strictly positive frequencies, exclusion of exact cell modes for every $k$ puts the entire squared interval in the whole-space resolvent. The same conclusions hold for a bounded, uniformly positive symmetric matrix $c$ on one-forms, using its quadratic form for the electric norm.
+\end{lemma}
+\begin{proof}
+As a closed densely defined operator $T=d_k$ from the weighted electric to the unweighted magnetic space, its adjoint is $T^*=c^{-1}\delta_k$. The off-diagonal block with entries $T,T^*$ is self-adjoint (the definition of the adjoint gives the same graph). Its square has entries $T^*T$ and $TT^*$; their positive parts are unitarily equivalent by the polar decomposition of $T$. The range of $T$ lies in $\ker d_k$, and $(\ker d_k)^\perp\subset\ker T^*$. Thus positive magnetic spectral points are captured on $\ker d_k$. There the form norm controls $H^1$ by \eqref{eq:hodge-four}, including the $L^2$ term to control constants. On the torus the form domain embeds compactly into $L^2$, so the magnetic operator on this space has compact resolvent. The involution $(E,B)\mapsto(E,-B)$ gives the sign symmetry. These arguments allow an infinite-dimensional zero eigenspace for the full block.
+
+For fixed $c$, the graph domains on periodic representatives are independent of $k$, and $M_k(c)-M_{k'}(c)$ is bounded by $C(m,M)|k-k'|$ in the weighted norm. On a compact box of representatives and a compact positive interval, pointwise invertibility gives a uniform inverse bound by the resolvent identity. To pass to the whole space, apply Fourier series in the lattice translation to compactly supported smooth pairs, followed by the periodic Bloch gauge. Parseval gives a unitary direct integral, also in the periodic weighted norm, and differentiating intertwines $d,\delta$ with $d_k,\delta_k$. Closure on the maximal domains follows by cutoff and mollification in the unweighted derivative graph norms, which are equivalent to the weighted graph norms here. The uniformly bounded inverse family gives the whole-space inverse. Squaring and restricting to the reducing space of closed two-forms proves the assertion for $A_c$.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+On the unit cell, for $L\ge1$ the number of distinct positive periodic frequencies at most $L$ is bounded by $C(M)(1+L)^4$, uniformly over all $c$ with the given material bounds.
+\end{lemma}
+\begin{proof}
+On the span of magnetic eigenvectors at positive energies $\le L^2$, form orthogonality gives $\|\delta B\|^2\le M L^2\|B\|^2$. Since $dB=0$, \eqref{eq:hodge-four} gives $\|\nabla B\|^2=\|\delta B\|^2$. Projection onto $|2\pi n|^2\le 2ML^2$ is injective on the span by Parseval. The receiving space has dimension at most six times the number of these lattice points, which is $O_M((1+L)^4)$ by enclosing them in a cube.
+\end{proof}
+\section{A four-dimensional diagonal seed}\label{sec:ndseed}
+At positive squared frequency \(z\), an electric eigenform satisfies
+\(\delta_kd_k E=zAE\) for the permittivity \(A\).
+It gives a full Maxwell pair at \(\sqrt z\) by taking \(B=d_kE/\sqrt z\).
+Thus exclusion of all nonzero electric solutions suffices. Here \(A\) acts on electric one-forms as a diagonal permittivity.
+\begin{lemma}\label{lem:ndseed-diagonal}
+For each \(0<v\le 1/1200\) there exist an integer \(P>0\), a real smooth
+\(P\)-periodic profile \(V\) with \(\|V\|_\infty\le v\), and a nontrivial closed
+interval \(J\subset(1,2)\) such that the dielectric
+\[
+ A_{ii}(x)=1+\sum_{j=1}^4(l_i-l_j)V(x_j),\qquad
+ (l_1,l_2,l_3,l_4)=(0,1,2,3)
+\]
+has no nonzero electric solution at any \(z\in J\) and any real \(k\).
+\end{lemma}
+
+\subsection{Separation and necessary axial data}
+
+For a smooth dielectric of the form in Lemma~\ref{lem:ndseed-diagonal},
+write \(L=\operatorname{diag}(l_i)\) and pass to physical Bloch gauge.
+The electric equation implies \(\delta(AE)=0\) in distributions. The
+operator \(D:E\mapsto(dE,\delta(AE))\) has injective principal symbol
+at every real nonzero covector \(\xi\): the equation
+\(\xi\wedge E=0\) gives \(E=a\xi\), and \(\xi\cdot AE=0\) gives \(a=0\)
+by positivity of \(A\). Thus \(D^*D-zA\) is strongly elliptic on the
+compact cell with its Bloch line bundle. The electric solutions belong
+to its kernel since \(\delta(AE)=0\). They are smooth and form a
+finite-dimensional space.
+
+Set
+\[
+ a_0=z\bigl(1-\sum_i l_i V(x_i)\bigr),\qquad
+ C=z\sum_i V(x_i),\qquad
+ f=a_0^{-1}\operatorname{div}(LE).
+\]
+Here \(a_0>0\), \(zA=a_0 I+CL\), and
+\(\partial_i a_0+l_i\partial_i C=0\). The weighted divergence equation
+therefore gives \(\operatorname{div}E=-Cf\).
+On \(1\)-forms \(\delta d=\nabla\operatorname{div}-\Delta\), so
+\[
+ \delta d(LE+\nabla f)
+ =L\delta dE+\nabla(a_0f)+L\nabla(Cf)=zA(LE+\nabla f).
+\]
+The last equality uses the componentwise derivative cancellation.
+The resulting endomorphism \(E\mapsto LE+\nabla f\) of the electric
+solution space is the compression of \(L\) in the \(zA\)-weighted
+Hermitian inner product. Indeed, the gradient term pairs to zero
+against every solution by weighted divergence and integration by parts,
+with conjugate Bloch factors canceling on opposite faces. Since \(L\)
+commutes with \(zA\), this compression is self-adjoint and its Rayleigh
+quotients belong to \([0,3]\). A nonzero solution space therefore contains
+a nonzero eigenvector with eigenvalue \(t\in[0,3]\). Put \(d_i=t-l_i\), so
+\(d_i E_i=\partial_i f\), and set \(A_i=-\partial_i^2-zd_iV(x_i)\).
+
+The identity
+\(a_0f=\operatorname{div}(LE)=t\operatorname{div}E-\Delta f
+=-tCf-\Delta f\) yields \(\sum_i A_i f=zf\).
+If all \(d_i\ne0\), then \(f\ne0\), and substituting
+\(E_i=d_i^{-1}\partial_i f\) into the divergence equation gives
+\(\sum_i A_i f/d_i=0\).
+At \(t=l_m\) one has \(\partial_m f=0\).
+If \(f\ne0\), take \(g=f\), which satisfies \(A_mg=0\) and
+\(\sum_i A_i g=zg\).
+If \(f=0\), then \(E_i=0\) for \(i\ne m\), and
+\(g=E_m\ne0\) satisfies \(\partial_mg=0\) by \(\operatorname{div}E=0\).
+The \(m\)th electric equation is \(-\Delta g=zA_{mm}g\), which gives
+\(\sum_i A_i g=zg\) and \(A_mg=0\) upon substituting the formula for
+\(A_{mm}\).
+
+Use the product basis of the four axial orthonormal eigenbases on their
+respective Bloch circles. Any nonzero coefficient of \(f\) in the
+regular case, or of \(g\) at a pole, gives eigenvalues \(\mu_i\)
+satisfying the same linear relations, by integration by parts on each
+circle. Thus a necessary condition for a mode is
+\begin{equation}\label{eq:ndseed-admission}
+ \Delta_{-zd_iV,P}(\mu_i)=2\cos(Pk_i),\qquad
+ \sum_i\mu_i=z,\qquad
+ \begin{cases}
+   \sum_i\mu_i/d_i=0 & \text{if all }d_i\ne0,\\
+   \mu_m=0 & \text{if } t=l_m.
+ \end{cases}
+\end{equation}
+Here \(\Delta_{U,P}\) is the period-\(P\) Hill discriminant, the trace
+of the transfer matrix for \(-u''+Uu=eu\).
+
+\subsection{Exclusion by a finite interval cover}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ndseed-diagonal}]
+We use the one-dimensional thin-grating result of \cite{three}. Given a
+smooth real profile \(W\) of integer period \(T\), a compact coupling
+range \(c_0\le |c|\le c_*\) with \(c_0>0\), any positive profile-error
+tolerance, and any fixed nonnegative integer exponent \(a\), one can
+find a smooth real profile \(V\) of integer period \(P\in T\mathbb N\)
+within the profile-error tolerance. Uniformly in the coupling range and
+in the ordered axial index, the phase variation of the eigenvalue
+clipped to \([-5,5]\) is at most \(w\), with \((P+3)^a w\) arbitrarily
+small. Write \(\lambda_j(U,P,\theta)\) for the ordered levels with
+multiplicity and initial index zero. Same-phase min--max bounds their
+variation under a potential change by the uniform potential error.
+
+For \(z\in[1,2]\) and \eqref{eq:ndseed-admission}, the kinetic lower bound
+and the sum relation give \(-6v\le\mu_i\le2+18v\) and
+\(\sum_i|\mu_i|\le2+48v\). At any phase and any potential of norm at most
+\(6v\), each axial level at most \(3\) has index less than \(P+3\).
+Indeed its same-index free level is below \(4\), and
+\(|2\pi n+\theta|\le2P\) allows at most \(P+3\) integers \(n\).
+
+Apply the grating to the zero profile using range \(1\le|c|\le6\) and
+exponent \(3\). Obtain period \(P_1\), profile \(V_1\) with
+\(\|V_1\|_\infty\le v/4\), and width \(w_1\) with \(b_1^3 w_1<1/65536\), where
+\(b_1=P_1+3\). Put
+\[
+ \tau=(65536b_1^3)^{-1},\qquad \zeta=\min(v/4,\tau).
+\]
+Apply the grating to \(V_1\) using range \(\tau\le |c|\le6\),
+exponent \(4\), and profile-error tolerance \(\zeta\). Obtain period
+\(P_2\in P_1\mathbb N\), profile \(V_2\) with
+\(\|V_2-V_1\|_\infty\le\zeta\), and width \(w_2<1/32\) with
+\[
+ 3 b_2^4 D_* w_2<1/16,\qquad b_2=P_2+3,\qquad
+ D_*=\frac{8+1152v/\tau}{1-12v-576v^2}.
+\]
+The denominator is positive by the hypothesis on \(v\).
+Use the common profile \(V=V_2\) on the four axes, with
+\(\|V\|_\infty\le v/2\).
+
+\paragraph{Pole neighborhoods.}
+If \(|t-l_m|\le\tau\), then \(|\mu_m|\le4\tau\). At the pole this is
+immediate, and off the pole the reciprocal relation in
+\eqref{eq:ndseed-admission} gives
+\(|\mu_m|\le \tau(2+48v)/(1-\tau)<4\tau\).
+For \(i\ne m\), compare the admitted level at its phase and index on
+the superperiod \(P_2\) to the level for \(-z(l_m-l_i)V_1\).
+The uniform potential error is at most \(\delta_1=2v\tau+6\zeta\).
+The comparison level occurs at a native \(P_1\) phase because
+the superperiod monodromy is a positive integer power of the native
+monodromy and a unit-modulus eigenvalue of the power entails a
+unit-modulus eigenvalue of the matrix. Its energy is at most
+\(2+18v+\delta_1<3\), so the native index is less than \(b_1\).
+Since \(1\le |z(l_m-l_i)|\le 6\), the first grating compares it to the
+same native level at periodic phase with error at most \(w_1\).
+Here the native level and its entire \(w_1\)-neighborhood lie inside
+\((-5,5)\), so the width estimate for the clipped level also bounds
+the actual level.
+
+For each pole and native index triple, let \(S_m(z)\) be the sum of
+its three periodic-phase reference levels. Same-phase min--max gives
+\(\operatorname{Lip} S_m\le6v\) since
+\(\sum_{i\ne m}|l_m-l_i|\le6\). The sum condition implies
+\[
+ |z-S_m(z)|\le e_1=3w_1+(4+6v)\tau+18\zeta<26\tau .
+\]
+The admitted energies for this pole and triple have diameter at most
+\(2e_1/(1-6v)\). Their closed interval hulls have total length at most
+\(4b_1^3(52\tau)/(1-6v)<1/16\).
+
+\paragraph{Regular chambers.}
+The remaining points lie in one of the three intervals
+\([l_i+\tau,l_{i+1}-\tau]\) for \(i=1,2,3\).
+For a fixed chamber and index tuple \(j_i<b_2\), put
+\[
+ \beta_i(t,z)=\lambda_{j_i}(-zd_iV_2,P_2,0),\qquad
+ S=\sum_i\beta_i,\qquad G=\sum_i\beta_i/d_i.
+\]
+At an admitted point \(|\mu_i-\beta_i|\le w_2\), again because the
+admitted levels and their \(w_2\)-neighborhoods are inside the clipping
+window. Hence \(|z-S|\le4w_2\) and \(|G|\le4w_2/\tau\).
+On the whole chamber times \([1,2]\), same-phase min--max gives
+\[
+ \operatorname{Lip}_t S\le8v,\qquad
+ \operatorname{Lip}_z S\le12v,\qquad
+ \operatorname{Lip}_z G\le4v .
+\]
+If the tuple admits any point, these estimates give
+\(S\ge1-4w_2-20v\) on the rectangle, since each coordinate has diameter
+at most one.
+
+Fix \(z\), let \(t_1<t_2\) in the chamber, and abbreviate
+\(d_{ir}=t_r-l_i\), \(\beta_{ir}=\beta_i(t_r,z)\).
+With \(K=-\partial_i^2\ge0\) at periodic phase,
+\(A(d_2)-(d_2/d_1)A(d_1)=(1-d_2/d_1)K\).
+Min--max followed by division by \(d_2\) therefore gives
+\(\beta_{i2}/d_{i2}\le\beta_{i1}/d_{i1}\) for both signs of the
+\(d_{ir}\). In addition
+\(|\beta_{i2}-\beta_{i1}|\le zv(t_2-t_1)\), which directly gives
+\[
+ \frac{\beta_{i2}}{d_{i2}}-\frac{\beta_{i1}}{d_{i1}}
+ \le -(t_2-t_1)\frac{\beta_{i1}-zv|d_{i1}|}{d_{i1}d_{i2}}.
+\]
+Combining the two bounds replaces the numerator by its positive part.
+Every denominator is positive and at most \(9\).
+The sum of these positive parts is at least \(S(t_1,z)-24v>1/2\).
+Thus \(G(t_2,z)-G(t_1,z)\le-(t_2-t_1)/18\).
+For two admitted points of the fixed chamber and tuple,
+\[
+ |\Delta t|\le18(8w_2/\tau+4v|\Delta z|),\qquad
+ |\Delta z|\le8w_2+8v|\Delta t|+12v|\Delta z|.
+\]
+Eliminating the \(t\)-difference bounds the energy diameter by
+\(D_*w_2\). The at most \(3b_2^4\) closed interval hulls therefore
+have total length less than \(1/16\).
+
+In total at most \(N_*=4b_1^3+3b_2^4\) intervals of combined length
+less than \(1/8\) cover the admitted energies. Some open complementary
+interval in \((1,2)\) has length at least \(7/(8(N_*+1))\), so it
+contains a closed interval of radius \(1/(4(N_*+1))\).
+Condition \eqref{eq:ndseed-admission} excludes every electric
+mode there, proving the claim.
+\end{proof}
+\section{Finite-scale scalar realization and gap transfer}
+\label{sec:nd4-scalar}
+Write \(d=4\) in this section. The proof works in each fixed finite
+dimension \(d\ge 2\). The periodic gauge on the torus
+\(T_P^d=(\R/P\Z)^d\) uses \(d_k=d+\mathrm i k\wedge\) for exterior
+differentiation and its adjoint \(\delta_k=\delta-\mathrm i\iota_k\).
+Here \(k\) is identified with its Euclidean covector. A physical field is
+obtained by multiplying its periodic representative by
+\(e^{\mathrm i k\cdot x}\). On periodic forms both \(d_k^2\) and
+\(\delta_k^2\) vanish. We use the complex \(L^2\) product linear in its
+first slot. A positive-frequency electric mode for a material \(A\) at
+\((k,z)\) is a nonzero periodic 1-form \(E\) with \(E,d_k E\in L^2\)
+and \(\delta_k d_k E=zAE\) distributionally.
+
+\subsection{Material and exact correctors}
+
+Let \(A=\operatorname{diag}(\lambda_1,\ldots,\lambda_d)\) be smooth and
+\(P\Z^d\)-periodic, with \(P\) a positive integer and
+\(\sup_{i,x}|\lambda_i(x)-1|\le\eta\) for
+\(0<\eta\le 1/(96d^2)\). For the diagonal ansatz
+\(\lambda_i=1+\sum_j(l_i-l_j)V(x_j)\), one may take any positive upper
+bound \(\eta\) for \(\max_i\sum_j|l_i-l_j|\,\|V\|_\infty\).
+Use the slow variable \(x\) and the fast variable \(y\in T_1^d\). Define
+\[
+\begin{gathered}
+ c=1+2\eta,\qquad s_i=\lambda_i/c,\qquad h_i=(1-s_i^2)^{1/2},\\
+ g_i(x,y_i)=1+h_i(x)\cos(2\pi y_i),\qquad b(x,y)=c\prod_{j=1}^d g_j(x,y_j).
+\end{gathered}
+\]
+We have \(0<s_i<1\), \(h_i^2\le 2(1-s_i)\le 6\eta\), and the
+factors are smooth and strictly positive. For each positive integer \(N\)
+let \(\eps_N(x)=b(x,Nx)\). This is smooth and \(P\Z^d\)-periodic since
+\(NP\) is an integer. With \(a=\sqrt{6\eta}\le1/(4d)\), Bernoulli's
+inequality and \((1+a)^d\le e^{da}\) give
+\[
+ \tfrac34\le (1-a)^d\le\eps_N\le (1+2\eta)e^{da}<2,\qquad
+ |\eps_N-1|\le 3da.
+\]
+Indeed \(1-\eps_N\le da\), whereas
+\(\eps_N-1\le 2\eta+(1+2\eta)(e^{da}-1)\).
+Use \(2\eta\le da\), \(e^{da}-1\le e^{1/4}da\) and
+\((1+2\eta)e^{1/4}<2\) in the second bound.
+In particular \(\eta<\alpha^2/(54d^2)\) yields strict contrast
+\(\|\eps_N-1\|_\infty<\alpha\) at every scale.
+
+Let \(e_i\) denote the \(i\)-th coordinate 1-form.
+The period mean of \(g_i^{-1}\) is \(s_i^{-1}\), as the substitution
+\(t=\tan(\pi y_i)\) over the two half periods gives the integral
+\(\pi^{-1}\int_{\R}((1+h_i)+(1-h_i)t^2)^{-1}\,dt\).
+Consequently
+\[
+ q_i(x,y_i)=\int_0^{y_i}(s_i(x)/g_i(x,u)-1)\,du,\qquad
+ p_j(x,y_j)=h_j(x)\sin(2\pi y_j)/(2\pi)
+\]
+are smooth and periodic. Fix the increasing order of the coordinates.
+Define a 2-form \(S_i\) by skew components
+\[
+ S_i^{ji}=\lambda_i p_j\prod_{\substack{m<j\\m\ne i}}g_m,\qquad
+ S_i^{ij}=-S_i^{ji}\quad(j\ne i)
+\]
+with all other components zero. Use
+\((\operatorname{Div}S)_\ell=\sum_j\partial_j S^{j\ell}\), so
+\(\delta S=-\operatorname{Div}S\). Only the \(i\)-th component of
+\(\operatorname{Div}_y S_i\) can be nonzero, since all the entries are
+independent of \(y_i\). The \(i\)-th component is
+\(\lambda_i(\prod_{j\ne i}g_j-1)\) by telescoping and
+\(\partial_{y_j}p_j=g_j-1\). In particular
+\[
+ b(e_i+d_y q_i)=Ae_i+\operatorname{Div}_y S_i.
+\]
+Set \(Q_i^N(x)=q_i(x,Nx_i)/N\) and \(S_i^N(x)=S_i(x,Nx)/N\).
+The chain rule in periodic gauge gives the exact identity
+\[
+ \eps_N(e_i+d_kQ_i^N)=Ae_i-\delta_k S_i^N+r_{i,k}^N,\qquad
+ r_{i,k}^N=N^{-1}(b\,d_x q_i-\operatorname{Div}_xS_i)(x,Nx)
+             +\mathrm i\eps_N k Q_i^N-\mathrm i\iota_kS_i^N .
+\]
+Here \(x\)-derivatives in the slow-fast functions hold \(y\) fixed.
+The three quantities \(Q_i^N,S_i^N,r_{i,k}^N\) are uniformly
+\(O(N^{-1})\) in supremum norm for \(k\) in a bounded set by compactness
+of the slow-fast torus and boundedness of \(\eps_N\).
+
+\subsection{Uniform exclusion of scalar Bloch modes}
+
+\begin{lemma}
+If the compact interval \(I\subset(0,\infty)\) has no electric mode for
+\(A\) at any wavevector, then for all sufficiently large integers \(N\)
+it has no electric mode for \(\eps_N\) at any wavevector.
+\end{lemma}
+
+\begin{proof}
+If exclusion fails at arbitrarily large \(N\), take such \(N\to\infty\)
+and normalize the modes \(E_N\) to have \(L^2\) norm one. By a
+reciprocal-lattice gauge change take \(k_N\in[-\pi/P,\pi/P]^d\);
+write \(z_N\in I\), \(B_N=d_{k_N}E_N\) and \(J_N=\eps_N E_N\). Here \(B_N\) is \(\sqrt{z_N}\) times the magnetic component of the frequency-normalized block pair.
+Then
+\[
+ \delta_{k_N} B_N=z_N J_N,\quad d_{k_N}B_N=0,\quad
+ \delta_{k_N}J_N=0,\qquad
+ \tfrac34\min I\le\|B_N\|_2^2
+ =z_N\langle\eps_N E_N,E_N\rangle\le2\max I.
+\]
+The coclosed flux identity follows by applying \(\delta_{k_N}\) again
+and using \(z_N>0\). The energy identity is integration by parts in the
+closed graph domains. On a Fourier mode \(\xi=2\pi n/P+k_N\), the
+exterior and interior squares satisfy
+\[
+ |\xi\wedge h|^2+|\iota_\xi h|^2=|\xi|^2|h|^2 .
+\]
+For \(\xi\ne0\) this follows by splitting a form into the components
+with and without the factor \(\xi/|\xi|\); it holds at zero as well.
+It bounds \(\sum_n |2\pi n/P+k_N|^2|\widehat B_N(n)|^2\) by
+\(\|z_N J_N\|_2^2\). With bounded \(k_N\) this is a bound on the ordinary
+periodic \(H^1\) norm. Uniformly small Fourier tails and convergence
+on a subsequence of the finite Fourier coordinates give strong
+\(L^2\) convergence. Pass to a common subsequence with
+\[
+ (k_N,z_N)\longrightarrow(k,z),\qquad B_N\longrightarrow B
+ \text{ strongly},\qquad E_N\rightharpoonup E,\quad
+ J_N\rightharpoonup J\quad\text{weakly in } L^2 .
+\]
+Thus \(B\ne0\). Testing against smooth periodic forms gives
+\(d_k E=B\) and \(\delta_kB=zJ\) distributionally, since \(d_{k_N}-d_k\)
+and \(\delta_{k_N}-\delta_k\) are bounded multipliers tending to zero.
+These identities also give the relevant graph domains. In particular
+\(B=d_k E\) remains exact even if \(k=0\), in which case its zero Fourier
+mode vanishes.
+
+To identify the weak flux, let \(\phi\) be any smooth periodic scalar.
+Since \(d_{k_N}(\phi Q_i^N)=\phi d_{k_N}Q_i^N+Q_i^N d\phi\),
+exact coclosedness gives
+\[
+ \langle J_N,\phi d_{k_N}Q_i^N\rangle
+   =-\langle J_N,Q_i^N d\phi\rangle=O(N^{-1}).
+\]
+On the other hand reality of \(\eps_N\), the corrector identity and
+adjointness imply
+\[
+\begin{split}
+ \langle J_N,\phi(e_i+d_{k_N}Q_i^N)\rangle
+ &=\langle E_N,\phi Ae_i\rangle
+   -\langle d_{k_N}(\overline\phi E_N),S_i^N\rangle\\
+ &\qquad+\langle E_N,\phi r_{i,k_N}^N\rangle.
+\end{split}
+\]
+The exchanged derivative
+\(d_{k_N}(\overline\phi E_N)=\overline\phi B_N+d\overline\phi\wedge E_N\)
+is uniformly bounded in \(L^2\). The last two terms consequently tend
+to zero. Thus \(\langle J,\phi e_i\rangle=\langle E,\phi Ae_i\rangle\)
+for every \(i,\phi\), which gives \(J=AE\). The limit satisfies
+\(\delta_kd_k E=zAE\) and is nonzero since \(d_k E=B\ne0\).
+This contradicts the diagonal exclusion.
+\end{proof}
+
+
+\begin{corollary}\label{cor:4seed}
+For every \(t>0\), there is a positive smooth unit-periodic scalar seed with
+\(\|s-1\|_\infty<t\) and a complete positive-width frequency gap.
+\end{corollary}
+\begin{proof}
+In Lemma~\ref{lem:ndseed-diagonal} take \(v>0\) so small that
+\(v\le1/1200\) and \(\eta=6v<\min(1/(96d^2),t^2/(54d^2))\), with \(d=4\).
+The sum of the four absolute coefficient differences in any row is at most six, so the diagonal tensor satisfies the scalarization hypothesis.
+Choose one finite \(N\) after the preceding lemma. For the integer diagonal period \(P\), set \(s(x)=\eps_N(Px)\). The map from one cell to the other scales both first-order derivatives by \(P\), taking the wavevector \(k\) to \(Pk\). Thus \(s\) is unit-periodic and excludes the entire energy interval \(P^2J\) for every wavevector. Take square roots for the frequency interval and apply Lemma~\ref{lem:block}. The rescaling preserves the contrast.
+\end{proof}
+\section{Insertion at arbitrarily high frequency and the uniform limit}
+\label{sec:nd4-insertion}
+
+For every \(t>0\), Corollary~\ref{cor:4seed} supplies a smooth positive
+unit-periodic scalar seed \(s\) with \(\|s-1\|_\infty<t\) and a closed
+frequency window \([a,b]\), \(0<a<b\), excluded for all quasimomenta. Let \(c_0\) be a smooth positive unit-periodic background
+equal to one on an open neighborhood of the integer coordinate planes.
+Fix the seed for a given \(t\), and choose \(m,M>0\) with
+\(m\le s,c_0\le M\).
+
+\paragraph{Uniform exclusion on full graphs.}
+We use the following compactness argument, which also applies to
+smoothing below. Suppose \(k_j\to k\), \(\omega_j\to\omega>0\), and
+\(c_j\to c\) almost everywhere, with \(m\le c_j,c\le M\). Suppose the
+pairs \((E_j,B_j)\) are on the full weak graphs, have weighted norm one,
+and have defects
+\[
+ f_j=d_{k_j}E_j-\omega_j B_j\longrightarrow0,\qquad
+ g_j=\delta_{k_j}B_j-\omega_j c_j E_j\longrightarrow0
+\]
+in \(L^2\). Let \(Q_{k_j}\) be the orthogonal projection onto
+\(\ker(d_{k_j}:\Lambda^2\to\Lambda^3)\). At a nonzero Fourier symbol
+\(\xi=2\pi n+k_j\) it projects onto \(\xi\wedge\Lambda^1\).
+At \(\xi=0\) it keeps all six constant magnetic components. Since
+\(d_{k_j}E_j\) is closed, \(\|(I-Q_{k_j})B_j\|\le\|f_j\|/\omega_j\).
+The discarded modes lie in the kernel of the codifferential, so
+\(\delta_{k_j}Q_{k_j}B_j=\delta_{k_j}B_j\). On the retained modes the
+contraction identity gives
+\[
+ |\xi|^2|(Q_{k_j}B_j)_n|^2
+    =|\iota_\xi(Q_{k_j}B_j)_n|^2 .
+\]
+In particular \(Q_{k_j}B_j\) is bounded in \(H^1\), by boundedness of
+\(k_j\) and \(\delta_{k_j}B_j\). This argument needs no continuity of
+\(Q_k\) at a zero symbol. Along a subsequence, \(B_j\to B\) strongly
+and \(E_j\rightharpoonup E\) weakly in \(L^2\). The adjoint identity,
+on taking real parts in both equations, gives
+\[
+ \omega_j\bigl(\|B_j\|^2-\|\sqrt{c_j}E_j\|^2\bigr)
+     =O(\|f_j\|+\|g_j\|).
+\]
+Thus \(\|B\|^2=1/2\). Dominated convergence gives strong convergence
+of the multiplication operators on each fixed \(L^2\) vector.
+The equations consequently pass to the distributional limit to
+give a nonzero exact mode. In particular, for a fixed material with
+no modes on a compact positive window, the full pair has a uniform
+lower residual bound on that window and the compact quasimomentum
+box. This follows by contradiction and normalization as above.
+
+\paragraph{Folding the seed.}
+For an integer \(N\) write \(w=N^{-1/2}\) and
+\[
+ \Sigma_w=\{x:\min_i\operatorname{dist}(x_i,\mathbb Z)<w\},
+ \qquad
+ c_N(x)=
+ \begin{cases}
+   s(Nx),&x\in\Sigma_w,\\
+   c_0(x),&x\notin\Sigma_w .
+ \end{cases}
+\]
+Take \(N\) large enough that \(w\le1/2\) and \(c_0=1\) on
+\(\Sigma_w\). Both multipliers in the definition are unit-periodic.
+Take representatives \(k\in[0,2\pi]^4\). For \(n=Nq+r\), \(r\in\{0,\ldots,N-1\}^4\), compressed seed
+multiplication preserves the orthogonal Fourier residue blocks. On
+each block the reindexed multiplier is \(s\), and both weak
+derivatives are \(N\) times the corresponding derivatives at
+\((k+2\pi r)/N\in[0,2\pi]^4\). Applying the seed lower bound at
+\(\omega/N\in[a,b]\) and summing squared bounds over the blocks gives
+\begin{equation}
+ \label{eq:nd4-fold}
+ \|B\|+\|E\|
+ \le \frac{C_s}{N}
+ \bigl(\|d_kE-\omega B\|+\|\delta_kB-\omega s(N\cdot)E\|\bigr).
+\end{equation}
+This holds for every pair on the full graphs and is uniform in
+\(N,k,\omega\) in the indicated ranges. The unweighted norms in
+\eqref{eq:nd4-fold} are equivalent to the seed weighted norm, with
+constants controlled by \(m,M\).
+
+\paragraph{Localization and spectral comparison.}
+Suppose \(c_N\) has an exact pair at \(\omega\in[aN,bN]\) and normalize
+its weighted norm to one. Fix \(r_*=10\). Choose a smooth step
+\(\theta\) taking values in \([0,1]\), zero on \((-\infty,0]\)
+and one on \([1,\infty)\). Put \(p_i=\sin^2(\pi x_i)\),
+\(h=w^2/(r_*+4)\), and
+\[
+ \chi_j=1-\prod_{i=1}^4\theta\bigl((p_i-(j+1)h)/h\bigr),
+ \qquad 0\le j\le r_*+1 .
+\]
+The cutoffs are supported in the strip because
+\(\sin(\pi u)\ge 2u\) for \(0\le u\le1/2\).
+The next cutoff equals one wherever the previous cutoff or its
+gradient is nonzero. The gradients have bound \(C/w\), since on a
+transition \(|\sin(\pi x_i)|\le w\) and hence
+\(|\partial_i p_i|\le 2\pi w\).
+The full-graph product rules have commutators \(d\chi_j\wedge\)
+and \(-\iota_{\nabla\chi_j}\). Applying \eqref{eq:nd4-fold} to
+\((\chi_j E,\chi_j B)\), whose multiplier agrees with the seed
+throughout its support, gives
+\[
+ X_j\le \frac{C}{Nw}X_{j+1},\qquad
+ X_j=\|\chi_jE\|+\|\chi_j B\|,\qquad 1\le j\le r_* .
+\]
+Since \(X_{r_*+1}\) is bounded, \(X_1=O(N^{-5})\). The pair cut by
+\(1-\chi_0\) loses \(O(N^{-5})\) of weighted norm, and its total
+first-order defect is \(O(w^{-1}N^{-5})=O(N^{-9/2})\).
+It vanishes on an open collar of each face. Multiply both fields
+in the cube by \(e^{ik\cdot x}\) and extend periodically. The collar
+makes both weak graph extensions valid without face distributions.
+The phase commutes with the scalar multiplier and converts each
+gauged derivative to the periodic derivative on the extended pair.
+Its weighted norm is at least \(1/2\) for large \(N\), and the
+periodic \(M_0(c_N)-\omega\) residual is \(O(N^{-9/2})\) since
+\(c_N^{-1}\) is bounded. The self-adjoint spectral-distance estimate
+gives a periodic spectral frequency \(\nu\) with
+\[
+ |\nu-\omega|\le C N^{-9/2}.
+\]
+For large \(N\) this point is positive, and by Lemma~\ref{lem:block}
+it is an exact frequency of the same sharp material in the periodic
+fiber.
+
+\paragraph{An excluded bin.}
+Let \(F_N\) consist of distinct positive periodic frequencies of
+\(c_N\) through \((b+1)N\). Lemma~\ref{lem:count} gives
+\(\#F_N\le K N^4\) with \(K\) uniform in \(N\) by the common
+coefficient bounds. Every comparison frequency belongs to this
+set for large \(N\), since the comparison error is less than \(N\).
+Split \([aN,bN]\) into \(\#F_N+1\) equal
+bins, each of width at least \(C_0N^{-3}\). Some open bin contains
+no point of \(F_N\). Its closed middle half lies at distance at
+least a quarter bin width from all of \(F_N\). The estimate
+\(CN^{-9/2}=o(N^{-3})\) excludes a mode at every quasimomentum
+throughout that middle half. Squaring its endpoints yields a closed
+positive-width energy interval \(I\), above any prescribed threshold
+for sufficiently large \(N\).
+
+\paragraph{Smooth retention.}
+Fix a successful \(N\) and its excluded interval before smoothing.
+Write \(P=\sin^2(\pi w)\), take \(\varepsilon_j\downarrow0\) with
+\(2\varepsilon_j<P\), and set
+\[
+ \rho_j=\prod_{i=1}^4\theta((p_i-\varepsilon_j)/\varepsilon_j)
+ \left[1-\prod_{i=1}^4
+       \theta((p_i-P+\varepsilon_j)/\varepsilon_j)\right].
+\]
+These smooth periodic masks take values in \([0,1]\), vanish on
+an open face collar and off the strip, and converge almost
+everywhere to the strip indicator. The blended materials
+\(c_j=(1-\rho_j)c_0+\rho_j s(N\cdot)\) converge almost everywhere to
+\(c_N\), retain \(m,M\), are one near every face, and obey
+\(\|c_j-c_0\|_\infty\le t\) since \(c_0=1\) on the mask support.
+If arbitrarily late approximants had a mode in the chosen
+frequency interval, select normalized exact pairs and convergent
+subsequences of momenta and frequencies. The full-graph
+compactness argument would give an exact mode for \(c_N\) in
+the interval, a contradiction. Thus each sufficiently late
+approximant admits a uniform full-graph estimate there. The
+uniform estimate and Bloch decomposition give a bounded
+whole-space block inverse on this frequency interval. Conjugation
+by \((E,B)\mapsto(E,-B)\) gives exclusion of its reflection.
+Squaring and taking the magnetic closed-field block give
+exclusion on \(I\). This proves finite smooth insertion.
+
+\paragraph{Simultaneous retention in the uniform limit.}
+Let \(A_c\) be the whole-space magnetic operator on \(\ker d\)
+with quadratic form \(\|\sqrt{c^{-1}}\delta B\|^2\) and
+fixed form domain \(\ker d\cap\mathrm{Dom}(\delta)\).
+For \(m\le c,c'\le M\), subtract the coercive variational
+equations for the shifted inverses, testing by the difference of
+the solutions. The shifted form controls both \(\|B\|\) and
+\(\|\delta B\|\), giving
+\[
+ \|(1+A_c)^{-1}-(1+A_{c'})^{-1}\|
+     \le C_{m,M}\|c^{-1}-(c')^{-1}\|_\infty.
+\]
+Exclusion at energy \(\lambda\) is equivalent to bounded
+invertibility of \(I-(1+\lambda)(1+A_c)^{-1}\).
+Openness of invertibility and compactness give a positive
+supremum-norm retention radius for every compact excluded
+energy interval.
+
+Start with \(c_0=1\). Given \(\alpha>0\), set
+\(A_0=\min(1,\alpha)\). At stage \(n\), insert the interval
+\(I_n=[L_n,R_n]\) strictly above both \(n\) and the previous
+right endpoint, with tolerance \(t_n=A_n2^{-n-2}\).
+Choose a retention radius \(\tau_n>0\) for \(I_n\) about
+the new coefficient \(c_{n+1}\), and put
+\(A_{n+1}=\min(A_n,\tau_n)\).
+The increments sum to at most \(A_0/2\); the tail from
+\(c_{n+1}\) is at most \(A_{n+1}2^{-n-2}<\tau_n\).
+The uniform limit is continuous, positive, unit-periodic and
+at distance less than \(\alpha\) from unity. Every \(I_n\)
+is in its magnetic resolvent.
+\paragraph{Distinct gaps.}
+The whole-space magnetic form is unbounded on normalized closed two-forms. Choose a nonzero compactly supported smooth exact two-form $B=d\phi$; then $\delta B\ne0$ by \eqref{eq:hodge-four} and the Fourier transform. The closed fields $B_s(x)=s^2 B(sx)$ have fixed $L^2$ norm in four dimensions and $\|\delta B_s\|=s\|\delta B\|$. The lower form bound $q_c(B_s)\ge M^{-1}\|\delta B_s\|^2$ shows that $\sigma(A_c)$ is unbounded above. Each retained interval consequently belongs to a resolvent component bounded above. Infinitely many distinct components must occur since the left endpoints tend to infinity. After discarding a finite initial segment, a fixed positive spectral point lies below all the remaining intervals, so their components are bounded below by that point as well. This proves Theorem~\ref{thm:four}.
+
+\section{Extension to every fixed dimension \texorpdfstring{\(n\ge3\)}{n >= 3}}
+\label{sec:ndseed-all}
+
+\begin{theorem}\label{thm:alln}
+For every integer \(n\ge3\) and every \(\alpha>0\) there exists a continuous positive \(\Z^n\)-periodic scalar permittivity \(c_{n,\alpha}\) within \(\alpha\) of one in uniform norm such that the self-adjoint operator \(d(c_{n,\alpha}^{-1}\delta)\) on the closed magnetic two-forms of \(\R^n\) has infinitely many distinct bounded positive-energy gaps at arbitrarily high energies.
+\end{theorem}
+
+\begin{proof}
+The diagonal lemma, scalar transfer, and strip insertion extend to a
+fixed number \(n\ge3\) of axes. Keep the electric and magnetic fields
+as \(1\)- and \(2\)-forms, respectively. We give the dimension-dependent
+bounds needed in Lemma~\ref{lem:ndseed-diagonal} and in the insertion.
+
+Put \(l_i=i-1\), \(D=n-1\), and \(0<v\le(100nD)^{-1}\). With the sum
+in the diagonal dielectric taken over all \(n\) axes, the same weighted
+divergence identity and compression proof give
+\eqref{eq:ndseed-admission}, now for \(t\in[0,D]\) and \(n\) axial
+levels. Indeed \(a_0\) and \(A\) are positive since their relative
+deviations from \(z\) and \(I\), respectively, are bounded by \(nDv\).
+The elliptic symbol argument, the identity for \(\delta d\) on
+\(1\)-forms, the exact-pole argument, and the tensor-product
+decomposition all hold in dimension \(n\). For \(z\in[1,2]\),
+\[
+ -2Dv\le\mu_i\le2+2D^2v,\qquad
+ \sum_i|\mu_i|\le2+4nDv.
+\]
+An axial level at most \(3\) for a potential of norm at most \(2Dv\)
+has index less than \(b=P+3\) by the same free comparison as in
+Lemma~\ref{lem:ndseed-diagonal}.
+
+Set \(K=4+D+2D^2\). Apply the one-dimensional grating of \cite{three}
+from zero, with clipping window \([-5,5]\), coupling range
+\(1\le |c|\le2D\), and exponent \(D\). Choose the profile
+\(V_1\) with \(\|V_1\|_\infty\le v/4\) and
+\(b_1^D w_1<(128nK)^{-1}\), where \(b_1=P_1+3\).
+After this choice put
+\[
+ \tau=(128nK b_1^D)^{-1},\qquad \zeta=\min(v/4,\tau),\qquad
+ D_*=\frac{2n+8n^2D^2v/\tau}{1-nDv-4n^2D^2v^2}.
+\]
+The denominator is positive. Apply the grating from \(V_1\) with the
+same window, coupling range \(\tau\le |c|\le2D\), exponent \(n\), and
+profile-error tolerance \(\zeta\). Prescribe
+\[
+ b_2^n w_2 < \min\{(8n)^{-1},(16D D_*)^{-1}\},\qquad b_2=P_2+3.
+\]
+The upper bound is fixed before the second grating chooses \(P_2\).
+The resulting \(V=V_2\) has \(\|V\|_\infty\le v/2\) and
+\(P_2\in P_1\mathbb N\).
+
+For \(|t-l_m|\le\tau\), the reciprocal condition off the pole
+gives \(|\mu_m|\le \tau(2+4nDv)/(1-\tau)<3\tau\), and the
+exact-pole condition gives \(\mu_m=0\). Each \(i\ne m\) admits
+comparison to the potential \(-z(l_m-l_i)V_1\), with error at most
+\(\delta_1=2v\tau+2D\zeta\). Unfolding the superperiod comparison
+level to a native phase gives an index less than \(b_1\), since
+\(2+2D^2v+\delta_1<3\). The level and its \(w_1\)-neighborhood
+are interior to the clipping window, so that the periodic
+native reference differs by at most an additional \(w_1\).
+For each pole and \(D\)-tuple of native indices, the sum \(S_m(z)\)
+of these periodic references is Lipschitz with constant at most
+\(nDv\). Summing the comparisons gives
+\[
+ |z-S_m(z)|\le3\tau+D(\delta_1+w_1)<K\tau .
+\]
+The total length of the at most \(n b_1^D\) closed interval hulls
+is bounded by \(n b_1^D(2K\tau)/(1-nDv)<1/16\).
+
+On each of the \(D\) regular chambers and for each \(n\)-tuple
+of indices below \(b_2\), define \(\beta_i,S,G\) as in the
+four-dimensional cover. At an admitted point
+\[
+ |z-S|\le n w_2,\qquad |G|\le n w_2/\tau.
+\]
+The Lipschitz constants of \(S\) in \(t,z\) are at most \(2nv,nDv\),
+respectively, and that of \(G\) in \(z\) is at most \(nv\).
+If the tuple occurs, \(S\ge1-nw_2-2nv-nDv\) throughout the rectangle
+of \(t,z\) under consideration, since each coordinate diameter is
+at most one. For \(t_1<t_2\) at fixed \(z\), min--max monotonicity
+of \(\beta_i/d_i\) on either fixed-sign chamber and the
+same-phase perturbation bound give
+\[
+ G(t_2,z)-G(t_1,z)
+ \le -(t_2-t_1)
+ \sum_i \frac{(\beta_i(t_1,z)-zv|t_1-l_i|)_+}
+ {(t_1-l_i)(t_2-l_i)} .
+\]
+Specifically, the operator comparison follows by writing
+\(A(d_2)-(d_2/d_1)A(d_1)=(1-d_2/d_1)(-\partial_i^2)\);
+division by \(d_2\) reverses the comparison when \(d_2<0\).
+The bound \(|\beta_i(t_2,z)-\beta_i(t_1,z)|\le zv(t_2-t_1)\)
+gives the estimate with the untruncated numerator. Taking the
+stronger bound gives the positive part.
+Each denominator is positive and at most \(D^2\), and the sum
+of the numerators is at least
+\(S(t_1,z)-2nDv\ge1-nw_2-2nv-3nDv>1/2\).
+The secant slope is therefore at most \(-1/(2D^2)\).
+For two admitted points in the given rectangle and tuple this gives
+\[
+ |\Delta t|\le 2D^2(2nw_2/\tau+nv|\Delta z|),\qquad
+ |\Delta z|\le 2nw_2+2nv|\Delta t|+nDv|\Delta z|.
+\]
+Eliminating \(|\Delta t|\) gives \(|\Delta z|\le D_*w_2\).
+The \(D b_2^n\) regular interval hulls thus have total length
+less than \(1/16\). The two covers together leave a nontrivial
+closed interval in \((1,2)\), proving diagonal exclusion.
+
+For scalar transfer, take \(c=1+2nDv\), \(s_i=A_{ii}/c\),
+\(h_i=(1-s_i^2)^{1/2}\), and the same axial factors \(g_i,p_i,q_i\).
+For any ordering \(j_1,\ldots,j_D\) of the axes other than \(i\),
+the \(2\)-form
+\[
+ -A_{ii}\sum_{a=1}^D p_{j_a}\prod_{b<a}g_{j_b}\,
+               dy_{j_a}\wedge dy_i
+\]
+has \(y\)-codifferential \(A_{ii}(\prod_{j\ne i}g_j-1)e_i\)
+by telescoping. Together with \(\partial_{y_i}q_i=s_i/g_i-1\),
+this is the scalar corrector identity used in the transfer.
+For a prescribed contrast \(t>0\), choose \(v\) before either grating so that \(\eta=nDv<\min\{1/(96n^2),t^2/(54n^2)\}\). The contrast of \(c\prod_i g_i(x,Nx_i)\) tends to zero with \(v\)
+for fixed \(n\), since \(h_i=O_n(\sqrt v)\). All compactness
+arguments for the magnetic field use the identity
+\(|\xi\wedge H|^2+|\iota_\xi H|^2=|\xi|^2|H|^2\),
+valid in every dimension. Thus scalar transfer and rescaling
+give arbitrarily small-contrast scalar seeds.
+
+Finally the periodic positive-frequency count is \(O(N^n)\)
+through frequency \(O(N)\), uniformly under the common
+coefficient bounds. This follows by min--max against the free
+closed magnetic form, on which each nonzero Fourier mode has precisely
+\(n-1\) closed magnetic polarizations and eigenvalue \(|2\pi q|^2\);
+the constant forms contribute only zero modes. The \(n\)-axis
+folding and face-strip cutoffs in the insertion retain the same
+bounds. Use \(r_*=2n\) localization steps with strip width
+\(N^{-1/2}\). They give the strip field bound \(O(N^{-n})\)
+and hence the periodic comparison error \(O(N^{-n+1/2})\).
+The periodic count ensures a bin of width \(\gtrsim N^{1-n}\),
+which dominates this error. Full-graph compactness for smoothing
+and the shifted-resolvent retention argument also hold in
+dimension \(n\). This yields the continuous small-contrast
+coefficient with infinitely many complete magnetic gaps.
+In the unboundedness argument the norm-preserving dilation is now \(B_s(x)=s^{n/2}B(sx)\). Its codifferential norm still grows by \(s\), which proves distinctness of infinitely many bounded components for each fixed \(n\).
+\end{proof}
+\paragraph{Formal proof.}
+The declaration \href{https://github.com/user8485720/maxwell-bethe-sommerfeld/blob/main/higher-dimensions/lean/MaxwellND/Counterexample.lean}{\texttt{MaxwellND.allDimensionsCounterexample}} gives the quantified theorem for every $n\ge3$. It defines the operator by its whole-space distributional graph. In the formalization a skew magnetic coefficient matrix is summed over all ordered pairs, giving twice the usual squared two-form norm. The Green identity and the corresponding form identity include this factor. The formal insertion takes $2n$ nested cutoffs at a fixed width inside the existing vacuum collar. For all sufficiently large $N$, the reciprocal of that width is bounded by $\sqrt N$, which yields the same $O(N^{1/2-n})$ error used above. The one-dimensional grating input and the independent three-dimensional theorem come from the pinned development in \cite{three}.
+
+\begin{thebibliography}{9}
+\bibitem{agq} H. Ammari, Y. Gao and J. Qiu,
+\emph{The Maxwell Bethe--Sommerfeld problem I: Thin-layer induction and results for planar TE modes},
+arXiv:2611.20188v1 (2026). \href{https://arxiv.org/html/2611.20188v1#S1.SS3}{Operator, antecedents and conjecture in section 1.3.}
+\bibitem{forms} D. Pauly and T. Rossi,
+\emph{Theoretical considerations on the computation of generalized time-periodic waves}, arXiv:1105.4095. \href{https://arxiv.org/abs/1105.4095}{Differential-form formulation.}
+\bibitem{three} Maxwell formalization project, \emph{Infinitely many complete Maxwell gaps in a continuous scalar dielectric} (2026), \refo.
+The one-dimensional inputs used here are the arbitrary-power clipped width bound
+(\href{https://github.com/user8485720/maxwell-bethe-sommerfeld/blob/981ee416bfb9b23dcac84f236a2ab6e20299e78e/Maxwell/ThinGrating.lean#L60}{ThinGrating})
+and the correspondence between ordered Bloch levels and the Hill discriminant
+(\href{https://github.com/user8485720/maxwell-bethe-sommerfeld/blob/981ee416bfb9b23dcac84f236a2ab6e20299e78e/Maxwell/HillBandsPhysical.lean}{HillBandsPhysical}).
+\end{thebibliography}
+\end{document}
